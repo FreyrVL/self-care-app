@@ -164,6 +164,23 @@ export default function RegisterScreen() {
         Let's make a little space for you.
       </Text>
 
+    {authMessage ? (
+    <View style={styles.successMessage}>
+      <Text style={styles.successMessageTitle}>You're all set</Text>
+        <Text style={styles.successMessageText}>
+            {authMessage}
+        </Text>
+        <Link style={styles.successButton} href={'/(auth)/login'}>
+          <Pressable>
+            <Text>
+              Continue to log in
+            </Text>
+          </Pressable>
+        </Link>
+    </View>
+) : 
+
+      <>
       <View style={styles.inputGroup}>
         {/* Name */}
         <View
@@ -347,6 +364,8 @@ export default function RegisterScreen() {
           </Link>
         </Text>
       </View>
+</>
+      }
     </View>
   );
 }
@@ -356,7 +375,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.background,
+    backgroundColor: colors.backgroundAlt,
   },
   title: {
     ...typography.display,
@@ -419,4 +438,35 @@ const styles = StyleSheet.create({
     fontSize: 13,
     alignSelf: 'flex-end',
   },
+  successMessage:{
+    marginVertical: 50,
+    borderWidth: 1,
+    height: '30%',
+    paddingHorizontal: 40,
+    justifyContent: 'center',
+    borderRadius: radii.lg,
+    borderColor: colors.border,
+    backgroundColor: colors.background,
+    gap: spacing.md
+  },
+  successMessageText:{
+    ...typography.body,
+    fontSize:18
+
+  },
+  successButton:{
+    ...typography.body,
+    backgroundColor: colors.primary,
+    color: colors.backgroundAlt,
+    paddingVertical: 8,
+    paddingHorizontal: 16,
+    textAlign:'center',
+    borderRadius: radii.full,
+    alignSelf:'center',
+    marginTop: 14
+  },
+  successMessageTitle:{
+    ...typography.heading1,
+    textAlign: 'center'
+  }
 });

@@ -54,6 +54,7 @@ export const colors = {
     primary: '#85866A',
     secondary: '#A4797D',
     background: '#F9E5DC',
+    backgroundAlt: '#fff6f1',
     text: '#4B3439',
     textSecondary: '#775D59',
     border: '#CFA292',
