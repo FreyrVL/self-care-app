@@ -1,4 +1,5 @@
 
+import { supabase } from '@/lib/supabase';
 import { colors, radii, spacing, typography } from '@/theme';
 import logo from '@assets/images/skjol_logo_placeholder.png';
 import { Link } from 'expo-router';
@@ -25,6 +26,12 @@ export default function RegisterScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+
+  // State for Supabase
+  // isSubmitting - wait for register attempt to finish first
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [authError, setAuthError] = useState('');
+  const [authMessage, setAuthMessage] = useState('');
 
   // Validation error state
   const [errors, setErrors] = useState({
@@ -105,10 +112,53 @@ export default function RegisterScreen() {
     return true;
   }
 
+  // Register function
+  async function registerUser(){
+    // Don't submit if validation fails
+    if(!validateForm){
+      return;
+    }
+
+    setIsSubmitting(true);
+    setAuthError('');
+    setAuthMessage('');
+
+    try{
+      const { data, error} = await supabase.auth.signUp({
+        email: email.trim(),
+        password: password,
+        options: {
+          data:{
+            display_name: name.trim()
+          }
+        }
+
+      });
+
+      if(error){
+        setAuthError(error.message);
+        return;
+      }
+
+      if(data.session){
+        setAuthMessage("Your account was created succesfully!");
+      }
+        // Temporarily turned off email verification for development only
+        /* else{
+        setAuthMessage("Registration succesfull! Please check your inbox to verify your account");
+      } */
+    }
+    catch(error){
+      setAuthError("Oops, something went wrong. Please try again");
+      console.log("Registration failed - error: " + error);
+    }
+    finally{
+      setIsSubmitting(false);
+    }
+  }
   return (
     <View style={styles.container}>
       <Image style={styles.image} source={logo} />
-
       <Text style={styles.title}>Create your account</Text>
       <Text style={styles.subtitle}>
         Let's make a little space for you.
@@ -283,10 +333,9 @@ export default function RegisterScreen() {
             styles.buttonPrimary,
           ])}
           onPress={() => {
-            if (validateForm()) {
-              console.log('Registration data valid');
-            }
+            registerUser();
           }}
+          disabled={isSubmitting}
         >
           <Text style={styles.buttonText}>Create an account</Text>
         </Pressable>
