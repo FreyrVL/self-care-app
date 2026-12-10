@@ -8,7 +8,7 @@ import { useEffect } from 'react';
 // Import fonts from Google Fonts
 import { Lora_400Regular, Lora_600SemiBold } from '@expo-google-fonts/lora';
 import { NunitoSans_400Regular, NunitoSans_600SemiBold, NunitoSans_700Bold } from '@expo-google-fonts/nunito-sans';
-
+import '../../../global.css';
 // Keep splash screen visible while fonts load
 SplashScreen.preventAutoHideAsync();
 

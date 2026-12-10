@@ -1,10 +1,14 @@
 import { colors, radii, spacing, typography } from '@/theme';
 import logo from "@assets/images/skjol_logo_placeholder.png";
 import { Link } from 'expo-router';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { KeyRound, Mail } from 'lucide-react-native';
+import { useState } from 'react';
+import { Image, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 
 export default function LoginScreen() {
+  const [mailIsFocused, setMailIsFocused] = useState(false);
+  const [passIsFocused, setPassIsFocused] = useState(false);
   return (
     <View style={styles.container}>
       <Image
@@ -14,12 +18,46 @@ export default function LoginScreen() {
         }
       />
       <Text style={styles.title}>
-        Hi! Welcome to Skjól.
+        Welcome to Skjól!
       </Text>
       <Text style={styles.subtitle}>
-        Your little corner of self-care.
       </Text>
-      <View style={styles.buttonGroup}>
+
+      <View style={styles.inputGroup}>
+        <View style={[styles.inputContainer, mailIsFocused && styles.inputFocused]}>
+          <Mail size={20} color={colors.textSecondary}/>
+          <TextInput
+            secureTextEntry={false}
+            autoComplete='email'
+            style={styles.input}
+            inputMode='email'
+            keyboardType='email-address'
+            placeholder='Enter your email'
+            onFocus={() => setMailIsFocused(true)}
+            onBlur={() => setMailIsFocused(false)}
+          />
+        </View>
+
+        <View style={[styles.inputContainer, passIsFocused && styles.inputFocused]}>
+          <KeyRound size={20} color={colors.textSecondary} />
+          <TextInput
+            secureTextEntry={true}
+            autoComplete='current-password'
+            style={styles.input}
+            placeholder='Enter your password'
+            onFocus={() => setPassIsFocused(true)}
+            onBlur={() => setPassIsFocused(false)}
+          />
+        </View>
+        <Link href='/resetPassword' style={styles.link}>
+          <Text>
+            Forgot password?
+          </Text>
+        </Link>
+      </View>
+
+
+      <View style={styles.inputGroup}>
         <Link href={"/register"} asChild>
           <Pressable style={StyleSheet.flatten([styles.button, styles.buttonPrimary])}>
             <Text style={styles.buttonText}>Create an account</Text>
@@ -60,7 +98,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.lg,
     borderRadius: radii.full,
-    width: '80%',
+    width: '100%',
     alignItems: 'center',
   },
   buttonPrimary: {
@@ -70,13 +108,39 @@ const styles = StyleSheet.create({
     borderColor: colors.primary,
     borderWidth: 2
   },
-  buttonGroup: {
+  buttonText: {
+
+  },
+  link: {
+    alignSelf: 'flex-end',
+    borderBottomWidth: 1,
+  },
+  inputContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: colors.primary,
+    borderRadius: radii.full,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.lg,
     width: '100%',
+  },
+  inputFocused: {
+    borderColor: colors.accent,
+    borderWidth: 2,
+  },
+  inputGroup: {
+    width: '60%',
     alignItems: 'center',
     gap: spacing.sm,
     marginTop: spacing.xl
   },
-  buttonText: {
-
-  }
+  input: {
+    flex: 1,
+    ...typography.body,
+    color: colors.text,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderWidth: 0,
+  },
 });
