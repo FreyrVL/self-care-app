@@ -94,16 +94,16 @@ export default function RegisterScreen() {
 
   // Validate the entire form
   function validateForm() {
-    const newErrors = {
+    const errors = {
       name: validateName(),
       email: validateEmail(),
       password: validatePassword(),
       confirmPassword: validateConfirmPassword(),
     };
 
-    setErrors(newErrors);
+    setErrors(errors);
 
-    for (const error of Object.values(newErrors)) {
+    for (const error of Object.values(errors)) {
       if (error !== '') {
         return false;
       }
@@ -113,9 +113,9 @@ export default function RegisterScreen() {
   }
 
   // Register function
-  async function registerUser(){
+  async function registerUser() {
     // Don't submit if validation fails
-    if(!validateForm){
+    if (!validateForm) {
       return;
     }
 
@@ -123,36 +123,36 @@ export default function RegisterScreen() {
     setAuthError('');
     setAuthMessage('');
 
-    try{
-      const { data, error} = await supabase.auth.signUp({
+    try {
+      const { data, error } = await supabase.auth.signUp({
         email: email.trim(),
         password: password,
         options: {
-          data:{
+          data: {
             display_name: name.trim()
           }
         }
 
       });
 
-      if(error){
+      if (error) {
         setAuthError(error.message);
         return;
       }
 
-      if(data.session){
+      if (data.session) {
         setAuthMessage("Your account was created succesfully!");
       }
-        // Temporarily turned off email verification for development only
-        /* else{
-        setAuthMessage("Registration succesfull! Please check your inbox to verify your account");
-      } */
+      // Temporarily turned off email verification for development only
+      /* else{
+      setAuthMessage("Registration succesfull! Please check your inbox to verify your account");
+    } */
     }
-    catch(error){
+    catch (error) {
       setAuthError("Oops, something went wrong. Please try again");
       console.log("Registration failed - error: " + error);
     }
-    finally{
+    finally {
       setIsSubmitting(false);
     }
   }
@@ -164,207 +164,207 @@ export default function RegisterScreen() {
         Let's make a little space for you.
       </Text>
 
-    {authMessage ? (
-    <View style={styles.successMessage}>
-      <Text style={styles.successMessageTitle}>You're all set</Text>
-        <Text style={styles.successMessageText}>
+      {authMessage ? (
+        <View style={styles.successMessage}>
+          <Text style={styles.successMessageTitle}>You're all set</Text>
+          <Text style={styles.successMessageText}>
             {authMessage}
-        </Text>
-        <Link style={styles.successButton} href={'/(auth)/login'}>
-          <Pressable>
-            <Text>
-              Continue to log in
-            </Text>
-          </Pressable>
-        </Link>
-    </View>
-) : 
-
-      <>
-      <View style={styles.inputGroup}>
-        {/* Name */}
-        <View
-          style={[
-            styles.inputContainer,
-            nameIsFocused && styles.inputFocused,
-          ]}
-        >
-          <UserRound size={20} color={colors.textSecondary} />
-
-          <TextInput
-            style={styles.input}
-            placeholder="Your name"
-            value={name}
-            autoComplete="name"
-            onFocus={() => setNameIsFocused(true)}
-            onBlur={() => {
-              setNameIsFocused(false);
-              setErrors(previous => ({
-                ...previous,
-                name: validateName(),
-              }));
-            }}
-            onChangeText={value => {
-              setName(value);
-              setErrors(previous => ({
-                ...previous,
-                name: '',
-              }));
-            }}
-          />
-        </View>
-
-        {errors.name !== '' && (
-          <Text style={styles.errorText}>{errors.name}</Text>
-        )}
-
-        {/* Email */}
-        <View
-          style={[
-            styles.inputContainer,
-            emailIsFocused && styles.inputFocused,
-          ]}
-        >
-          <Mail size={20} color={colors.textSecondary} />
-
-          <TextInput
-            style={styles.input}
-            placeholder="Your email"
-            value={email}
-            autoComplete="email"
-            inputMode="email"
-            keyboardType="email-address"
-            autoCapitalize="none"
-            onFocus={() => setEmailIsFocused(true)}
-            onBlur={() => {
-              setEmailIsFocused(false);
-              setErrors(previous => ({
-                ...previous,
-                email: validateEmail(),
-              }));
-            }}
-            onChangeText={value => {
-              setEmail(value);
-              setErrors(previous => ({
-                ...previous,
-                email: '',
-              }));
-            }}
-          />
-        </View>
-
-        {errors.email !== '' && (
-          <Text style={styles.errorText}>{errors.email}</Text>
-        )}
-
-        {/* Password */}
-        <View
-          style={[
-            styles.inputContainer,
-            passIsFocused && styles.inputFocused,
-          ]}
-        >
-          <KeyRound size={20} color={colors.textSecondary} />
-
-          <TextInput
-            style={styles.input}
-            placeholder="Create a password"
-            value={password}
-            secureTextEntry
-            autoComplete="new-password"
-            onFocus={() => setPassIsFocused(true)}
-            onBlur={() => {
-              setPassIsFocused(false);
-
-              setErrors(previous => ({
-                ...previous,
-                password: validatePassword(),
-                confirmPassword: confirmPassword
-                  ? validateConfirmPassword()
-                  : previous.confirmPassword,
-              }));
-            }}
-            onChangeText={value => {
-              setPassword(value);
-
-              setErrors(previous => ({
-                ...previous,
-                password: '',
-                confirmPassword: confirmPassword
-                  ? value === confirmPassword
-                    ? ''
-                    : 'Passwords do not match.'
-                  : previous.confirmPassword,
-              }));
-            }}
-          />
-        </View>
-
-        {errors.password !== '' && (
-          <Text style={styles.errorText}>{errors.password}</Text>
-        )}
-
-        {/* Confirm password */}
-        <View
-          style={[
-            styles.inputContainer,
-            confirmPassIsFocused && styles.inputFocused,
-          ]}
-        >
-          <KeyRound size={20} color={colors.textSecondary} />
-
-          <TextInput
-            style={styles.input}
-            placeholder="Confirm your password"
-            value={confirmPassword}
-            secureTextEntry
-            autoComplete="new-password"
-            onFocus={() => setConfirmPassIsFocused(true)}
-            onBlur={() => {
-              setConfirmPassIsFocused(false);
-              setErrors(previous => ({
-                ...previous,
-                confirmPassword: validateConfirmPassword(),
-              }));
-            }}
-            onChangeText={value => {
-              setConfirmPassword(value);
-              setErrors(previous => ({
-                ...previous,
-                confirmPassword: '',
-              }));
-            }}
-          />
-        </View>
-
-        {errors.confirmPassword !== '' && (
-          <Text style={styles.errorText}>{errors.confirmPassword}</Text>
-        )}
-      </View>
-
-      {/* Registration button */}
-      <View style={styles.inputGroup}>
-        <Pressable
-          style={StyleSheet.flatten([
-            styles.button,
-            styles.buttonPrimary,
-          ])}
-          onPress={() => {
-            registerUser();
-          }}
-          disabled={isSubmitting}
-        >
-          <Text style={styles.buttonText}>Create an account</Text>
-        </Pressable>
-
-        <Text>
-          Already have an account?{' '}
-          <Link style={styles.link} href="/login">
-            Log me in
+          </Text>
+          <Link style={styles.successButton} href={'/(auth)/login'}>
+            <Pressable>
+              <Text>
+                Continue to log in
+              </Text>
+            </Pressable>
           </Link>
-        </Text>
-      </View>
-</>
+        </View>
+      ) :
+
+        <>
+          <View style={styles.inputGroup}>
+            {/* Name */}
+            <View
+              style={[
+                styles.inputContainer,
+                nameIsFocused && styles.inputFocused,
+              ]}
+            >
+              <UserRound size={20} color={colors.textSecondary} />
+
+              <TextInput
+                style={styles.input}
+                placeholder="Your name"
+                value={name}
+                autoComplete="name"
+                onFocus={() => setNameIsFocused(true)}
+                onBlur={() => {
+                  setNameIsFocused(false);
+                  setErrors(previous => ({
+                    ...previous,
+                    name: validateName(),
+                  }));
+                }}
+                onChangeText={value => {
+                  setName(value);
+                  setErrors(previous => ({
+                    ...previous,
+                    name: '',
+                  }));
+                }}
+              />
+            </View>
+
+            {errors.name !== '' && (
+              <Text style={styles.errorText}>{errors.name}</Text>
+            )}
+
+            {/* Email */}
+            <View
+              style={[
+                styles.inputContainer,
+                emailIsFocused && styles.inputFocused,
+              ]}
+            >
+              <Mail size={20} color={colors.textSecondary} />
+
+              <TextInput
+                style={styles.input}
+                placeholder="Your email"
+                value={email}
+                autoComplete="email"
+                inputMode="email"
+                keyboardType="email-address"
+                autoCapitalize="none"
+                onFocus={() => setEmailIsFocused(true)}
+                onBlur={() => {
+                  setEmailIsFocused(false);
+                  setErrors(previous => ({
+                    ...previous,
+                    email: validateEmail(),
+                  }));
+                }}
+                onChangeText={value => {
+                  setEmail(value);
+                  setErrors(previous => ({
+                    ...previous,
+                    email: '',
+                  }));
+                }}
+              />
+            </View>
+
+            {errors.email !== '' && (
+              <Text style={styles.errorText}>{errors.email}</Text>
+            )}
+
+            {/* Password */}
+            <View
+              style={[
+                styles.inputContainer,
+                passIsFocused && styles.inputFocused,
+              ]}
+            >
+              <KeyRound size={20} color={colors.textSecondary} />
+
+              <TextInput
+                style={styles.input}
+                placeholder="Create a password"
+                value={password}
+                secureTextEntry
+                autoComplete="new-password"
+                onFocus={() => setPassIsFocused(true)}
+                onBlur={() => {
+                  setPassIsFocused(false);
+
+                  setErrors(previous => ({
+                    ...previous,
+                    password: validatePassword(),
+                    confirmPassword: confirmPassword
+                      ? validateConfirmPassword()
+                      : previous.confirmPassword,
+                  }));
+                }}
+                onChangeText={value => {
+                  setPassword(value);
+
+                  setErrors(previous => ({
+                    ...previous,
+                    password: '',
+                    confirmPassword: confirmPassword
+                      ? value === confirmPassword
+                        ? ''
+                        : 'Passwords do not match.'
+                      : previous.confirmPassword,
+                  }));
+                }}
+              />
+            </View>
+
+            {errors.password !== '' && (
+              <Text style={styles.errorText}>{errors.password}</Text>
+            )}
+
+            {/* Confirm password */}
+            <View
+              style={[
+                styles.inputContainer,
+                confirmPassIsFocused && styles.inputFocused,
+              ]}
+            >
+              <KeyRound size={20} color={colors.textSecondary} />
+
+              <TextInput
+                style={styles.input}
+                placeholder="Confirm your password"
+                value={confirmPassword}
+                secureTextEntry
+                autoComplete="new-password"
+                onFocus={() => setConfirmPassIsFocused(true)}
+                onBlur={() => {
+                  setConfirmPassIsFocused(false);
+                  setErrors(previous => ({
+                    ...previous,
+                    confirmPassword: validateConfirmPassword(),
+                  }));
+                }}
+                onChangeText={value => {
+                  setConfirmPassword(value);
+                  setErrors(previous => ({
+                    ...previous,
+                    confirmPassword: '',
+                  }));
+                }}
+              />
+            </View>
+
+            {errors.confirmPassword !== '' && (
+              <Text style={styles.errorText}>{errors.confirmPassword}</Text>
+            )}
+          </View>
+
+          {/* Registration button */}
+          <View style={styles.inputGroup}>
+            <Pressable
+              style={StyleSheet.flatten([
+                styles.button,
+                styles.buttonPrimary,
+              ])}
+              onPress={() => {
+                registerUser();
+              }}
+              disabled={isSubmitting}
+            >
+              <Text style={styles.buttonText}>Create an account</Text>
+            </Pressable>
+
+            <Text>
+              Already have an account?{' '}
+              <Link style={styles.link} href="/login">
+                Log me in
+              </Link>
+            </Text>
+          </View>
+        </>
       }
     </View>
   );
@@ -438,7 +438,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     alignSelf: 'flex-end',
   },
-  successMessage:{
+  successMessage: {
     marginVertical: 50,
     borderWidth: 1,
     height: '30%',
@@ -449,23 +449,23 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
     gap: spacing.md
   },
-  successMessageText:{
+  successMessageText: {
     ...typography.body,
-    fontSize:18
+    fontSize: 18
 
   },
-  successButton:{
+  successButton: {
     ...typography.body,
     backgroundColor: colors.primary,
     color: colors.backgroundAlt,
     paddingVertical: 8,
     paddingHorizontal: 16,
-    textAlign:'center',
+    textAlign: 'center',
     borderRadius: radii.full,
-    alignSelf:'center',
+    alignSelf: 'center',
     marginTop: 14
   },
-  successMessageTitle:{
+  successMessageTitle: {
     ...typography.heading1,
     textAlign: 'center'
   }
