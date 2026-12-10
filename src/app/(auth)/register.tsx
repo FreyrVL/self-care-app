@@ -1,98 +1,301 @@
+
 import { colors, radii, spacing, typography } from '@/theme';
-import logo from "@assets/images/skjol_logo_placeholder.png";
+import logo from '@assets/images/skjol_logo_placeholder.png';
 import { Link } from 'expo-router';
 import { KeyRound, Mail, UserRound } from 'lucide-react-native';
 import { useState } from 'react';
-import { Image, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import {
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 
-
-export default function LoginScreen() {
-  const [mailIsFocused, setMailIsFocused] = useState(false);
+export default function RegisterScreen() {
+  // Focus state
+  const [emailIsFocused, setEmailIsFocused] = useState(false);
   const [passIsFocused, setPassIsFocused] = useState(false);
   const [nameIsFocused, setNameIsFocused] = useState(false);
   const [confirmPassIsFocused, setConfirmPassIsFocused] = useState(false);
 
+  // Input state
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+
+  // Validation error state
+  const [errors, setErrors] = useState({
+    name: '',
+    email: '',
+    password: '',
+    confirmPassword: '',
+  });
+
+  // Individual validation functions
+  function validateName() {
+    if (!name.trim()) {
+      return 'Please enter your name.';
+    }
+
+    return '';
+  }
+
+  function validateEmail() {
+    if (!email.trim()) {
+      return 'Please enter your email.';
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return 'Please enter a valid email address.';
+    }
+
+    return '';
+  }
+
+  function validatePassword() {
+    if (!password) {
+      return 'Please enter a password.';
+    }
+
+    if (password.length < 8) {
+      return 'Password must be at least 8 characters.';
+    }
+
+    if (
+      !/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9])\S{8,}$/.test(password)
+    ) {
+      return 'Password must contain an uppercase letter, a lowercase letter, a number, and a special character.';
+    }
+
+    return '';
+  }
+
+  function validateConfirmPassword() {
+    if (!confirmPassword) {
+      return 'Please confirm your password.';
+    }
+
+    if (password !== confirmPassword) {
+      return 'Passwords do not match.';
+    }
+
+    return '';
+  }
+
+  // Validate the entire form
+  function validateForm() {
+    const newErrors = {
+      name: validateName(),
+      email: validateEmail(),
+      password: validatePassword(),
+      confirmPassword: validateConfirmPassword(),
+    };
+
+    setErrors(newErrors);
+
+    for (const error of Object.values(newErrors)) {
+      if (error !== '') {
+        return false;
+      }
+    }
+
+    return true;
+  }
+
   return (
     <View style={styles.container}>
-      <Image
-        style={styles.image}
-        source={
-          logo
-        }
-      />
-      <Text style={styles.title}>
-        Welcome to Skjól!
-      </Text>
+      <Image style={styles.image} source={logo} />
+
+      <Text style={styles.title}>Create your account</Text>
       <Text style={styles.subtitle}>
+        Let's make a little space for you.
       </Text>
 
       <View style={styles.inputGroup}>
-        <View style={[styles.inputContainer, nameIsFocused && styles.inputFocused]}>
+        {/* Name */}
+        <View
+          style={[
+            styles.inputContainer,
+            nameIsFocused && styles.inputFocused,
+          ]}
+        >
           <UserRound size={20} color={colors.textSecondary} />
+
           <TextInput
-            secureTextEntry={false}
-            autoComplete='email'
             style={styles.input}
-            inputMode='email'
-            keyboardType='email-address'
-            placeholder='Your name'
+            placeholder="Your name"
+            value={name}
+            autoComplete="name"
             onFocus={() => setNameIsFocused(true)}
-            onBlur={() => setNameIsFocused(false)}
+            onBlur={() => {
+              setNameIsFocused(false);
+              setErrors(previous => ({
+                ...previous,
+                name: validateName(),
+              }));
+            }}
+            onChangeText={value => {
+              setName(value);
+              setErrors(previous => ({
+                ...previous,
+                name: '',
+              }));
+            }}
           />
         </View>
-        <View style={[styles.inputContainer, mailIsFocused && styles.inputFocused]}>
+
+        {errors.name !== '' && (
+          <Text style={styles.errorText}>{errors.name}</Text>
+        )}
+
+        {/* Email */}
+        <View
+          style={[
+            styles.inputContainer,
+            emailIsFocused && styles.inputFocused,
+          ]}
+        >
           <Mail size={20} color={colors.textSecondary} />
+
           <TextInput
-            secureTextEntry={false}
-            autoComplete='email'
             style={styles.input}
-            inputMode='email'
-            keyboardType='email-address'
-            placeholder='Your email'
-            onFocus={() => setMailIsFocused(true)}
-            onBlur={() => setMailIsFocused(false)}
+            placeholder="Your email"
+            value={email}
+            autoComplete="email"
+            inputMode="email"
+            keyboardType="email-address"
+            autoCapitalize="none"
+            onFocus={() => setEmailIsFocused(true)}
+            onBlur={() => {
+              setEmailIsFocused(false);
+              setErrors(previous => ({
+                ...previous,
+                email: validateEmail(),
+              }));
+            }}
+            onChangeText={value => {
+              setEmail(value);
+              setErrors(previous => ({
+                ...previous,
+                email: '',
+              }));
+            }}
           />
         </View>
 
-        <View style={[styles.inputContainer, passIsFocused && styles.inputFocused]}>
+        {errors.email !== '' && (
+          <Text style={styles.errorText}>{errors.email}</Text>
+        )}
+
+        {/* Password */}
+        <View
+          style={[
+            styles.inputContainer,
+            passIsFocused && styles.inputFocused,
+          ]}
+        >
           <KeyRound size={20} color={colors.textSecondary} />
+
           <TextInput
-            secureTextEntry={true}
-            autoComplete='current-password'
             style={styles.input}
-            placeholder='Create a password'
+            placeholder="Create a password"
+            value={password}
+            secureTextEntry
+            autoComplete="new-password"
             onFocus={() => setPassIsFocused(true)}
-            onBlur={() => setPassIsFocused(false)}
+            onBlur={() => {
+              setPassIsFocused(false);
+
+              setErrors(previous => ({
+                ...previous,
+                password: validatePassword(),
+                confirmPassword: confirmPassword
+                  ? validateConfirmPassword()
+                  : previous.confirmPassword,
+              }));
+            }}
+            onChangeText={value => {
+              setPassword(value);
+
+              setErrors(previous => ({
+                ...previous,
+                password: '',
+                confirmPassword: confirmPassword
+                  ? value === confirmPassword
+                    ? ''
+                    : 'Passwords do not match.'
+                  : previous.confirmPassword,
+              }));
+            }}
           />
         </View>
 
-        <View style={[styles.inputContainer, confirmPassIsFocused && styles.inputFocused]}>
+        {errors.password !== '' && (
+          <Text style={styles.errorText}>{errors.password}</Text>
+        )}
+
+        {/* Confirm password */}
+        <View
+          style={[
+            styles.inputContainer,
+            confirmPassIsFocused && styles.inputFocused,
+          ]}
+        >
           <KeyRound size={20} color={colors.textSecondary} />
+
           <TextInput
-            secureTextEntry={true}
-            autoComplete='current-password'
             style={styles.input}
-            placeholder='Confirm your password'
+            placeholder="Confirm your password"
+            value={confirmPassword}
+            secureTextEntry
+            autoComplete="new-password"
             onFocus={() => setConfirmPassIsFocused(true)}
-            onBlur={() => setConfirmPassIsFocused(false)}
+            onBlur={() => {
+              setConfirmPassIsFocused(false);
+              setErrors(previous => ({
+                ...previous,
+                confirmPassword: validateConfirmPassword(),
+              }));
+            }}
+            onChangeText={value => {
+              setConfirmPassword(value);
+              setErrors(previous => ({
+                ...previous,
+                confirmPassword: '',
+              }));
+            }}
           />
         </View>
+
+        {errors.confirmPassword !== '' && (
+          <Text style={styles.errorText}>{errors.confirmPassword}</Text>
+        )}
       </View>
 
-
+      {/* Registration button */}
       <View style={styles.inputGroup}>
-        <Link href={"/register"} asChild>
-          <Pressable style={StyleSheet.flatten([styles.button, styles.buttonPrimary])}>
-            <Text style={styles.buttonText}>Create an account</Text>
-          </Pressable>
-        </Link>
+        <Pressable
+          style={StyleSheet.flatten([
+            styles.button,
+            styles.buttonPrimary,
+          ])}
+          onPress={() => {
+            if (validateForm()) {
+              console.log('Registration data valid');
+            }
+          }}
+        >
+          <Text style={styles.buttonText}>Create an account</Text>
+        </Pressable>
 
         <Text>
-          Already have an account? <Link style={styles.link} href={'/(auth)/login'}>Log me in</Link>
+          Already have an account?{' '}
+          <Link style={styles.link} href="/login">
+            Log me in
+          </Link>
         </Text>
       </View>
     </View>
@@ -112,12 +315,12 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     ...typography.body,
-    color: colors.textSecondary
+    color: colors.textSecondary,
   },
   image: {
     height: 150,
     width: 150,
-    marginBottom: spacing.lg
+    marginBottom: spacing.lg,
   },
   button: {
     paddingVertical: spacing.md,
@@ -129,17 +332,10 @@ const styles = StyleSheet.create({
   buttonPrimary: {
     backgroundColor: colors.primary,
   },
-  buttonSecondary: {
-    borderColor: colors.primary,
-    borderWidth: 2
-  },
-  buttonText: {
-
-  },
+  buttonText: {},
   link: {
-    alignSelf: 'flex-end',
     borderBottomWidth: 1,
-    fontWeight: '600'
+    fontWeight: '600',
   },
   inputContainer: {
     flexDirection: 'row',
@@ -159,7 +355,7 @@ const styles = StyleSheet.create({
     width: '60%',
     alignItems: 'center',
     gap: spacing.sm,
-    marginTop: spacing.xl
+    marginTop: spacing.xl,
   },
   input: {
     flex: 1,
@@ -168,5 +364,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
     borderWidth: 0,
+  },
+  errorText: {
+    color: colors.accent,
+    fontSize: 13,
+    alignSelf: 'flex-end',
   },
 });
