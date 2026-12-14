@@ -162,12 +162,12 @@ export default function RegisterScreen() {
       <Image style={globalStyles.image} source={logo} />
       <Text style={globalStyles.title}>Create your account</Text>
       <Text style={globalStyles.subtitle}>
-        Let's make a little space for you.
+        Let&apos;s make a little space for you.
       </Text>
 
       {authMessage ? (
         <View style={globalStyles.successMessage}>
-          <Text style={globalStyles.successMessageTitle}>You're all set</Text>
+          <Text style={globalStyles.successMessageTitle}>You&apos;re all set</Text>
           <Text style={globalStyles.successMessageText}>
             {authMessage}
           </Text>
