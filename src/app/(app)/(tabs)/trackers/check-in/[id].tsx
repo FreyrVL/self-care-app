@@ -1,0 +1,1 @@
+// Page for a specific check-in entry (id-based)
