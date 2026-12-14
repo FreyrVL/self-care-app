@@ -1,43 +1,9 @@
-
-import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
 
-// Import fonts from Google Fonts
-import { Lora_400Regular, Lora_600SemiBold } from '@expo-google-fonts/lora';
-import { NunitoSans_400Regular, NunitoSans_600SemiBold, NunitoSans_700Bold } from '@expo-google-fonts/nunito-sans';
-
-// Keep splash screen visible while fonts load
-SplashScreen.preventAutoHideAsync();
-
-export default function RootLayout() {
-  const[fontsLoaded, fontError ] = useFonts({
-    Lora_400Regular,
-    Lora_600SemiBold,
-    NunitoSans_400Regular,
-    NunitoSans_600SemiBold,
-    NunitoSans_700Bold
-  });
-
-  useEffect(()=> {
-    if (fontsLoaded || fontError){
-      // Stop showing splash screen once fonts have been loaded/if there's an error while trying to load fonts
-      SplashScreen.hideAsync();
-    }
-  })
-
-  if(!fontsLoaded && !fontError){
-    return null;
-  }
-
+export default function AppLayout() {
   return (
-    <>
-      <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="index" />
-      </Stack>
-    </>
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="index" />
+    </Stack>
   );
 }
