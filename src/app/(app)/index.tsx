@@ -1,9 +1,11 @@
 
-import { colors, typography } from '@/theme';
+import { useAuth } from '@/contexts/AuthContext';
+import { colors, radii, spacing, typography } from '@/theme';
 import logo from "@assets/images/skjol_logo_placeholder.png";
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 export default function HomeScreen() {
+  const {signOut} = useAuth();
   return (
     <View style={styles.container}>
                   <Image
@@ -16,6 +18,10 @@ export default function HomeScreen() {
       <Text style={styles.subtitle}>
         A little space to take care of yourself.
       </Text>
+
+      <Pressable onPress={signOut} style={StyleSheet.flatten([styles.button, styles.buttonPrimary])}>
+        <Text>Log out</Text>
+      </Pressable>
     </View>
   );
 }
@@ -26,6 +32,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.background,
+   
   },
   title: {
     ...typography.display,
@@ -39,5 +46,16 @@ const styles = StyleSheet.create({
   height: 150,
   width: 150,
   resizeMode: 'contain',
-  }
+  },
+    button: {
+      paddingVertical: spacing.md,
+      paddingHorizontal: spacing.lg,
+      borderRadius: radii.full,
+      width: '25%',
+      alignItems: 'center',
+      marginTop: 20
+    },
+    buttonPrimary: {
+      backgroundColor: colors.primary,
+    },
 });
