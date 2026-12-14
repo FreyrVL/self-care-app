@@ -1,4 +1,5 @@
 
+import { AuthProvider } from '@/contexts/AuthContext';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -14,7 +15,7 @@ import { NunitoSans_400Regular, NunitoSans_600SemiBold, NunitoSans_700Bold } fro
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const[fontsLoaded, fontError ] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     Lora_400Regular,
     Lora_600SemiBold,
     NunitoSans_400Regular,
@@ -22,24 +23,24 @@ export default function RootLayout() {
     NunitoSans_700Bold
   });
 
-  useEffect(()=> {
-    if (fontsLoaded || fontError){
+  useEffect(() => {
+    if (fontsLoaded || fontError) {
       // Stop showing splash screen once fonts have been loaded/if there's an error while trying to load fonts
       SplashScreen.hideAsync();
     }
   }, [fontsLoaded, fontError]);
 
-  if(!fontsLoaded && !fontError){
+  if (!fontsLoaded && !fontError) {
     return null;
   }
 
-return (
-  <>
-    <StatusBar style="dark" />
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="(auth)" />
-      <Stack.Screen name="(app)" />
-    </Stack>
-  </>
-);
+  return (
+    <AuthProvider>
+      <StatusBar style="dark" />
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="(auth)" />
+        <Stack.Screen name="(app)" />
+      </Stack>
+    </AuthProvider>
+  );
 }
