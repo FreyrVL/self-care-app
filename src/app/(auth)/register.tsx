@@ -115,7 +115,7 @@ export default function RegisterScreen() {
   // Register function
   async function registerUser() {
     // Don't submit if validation fails
-    if (!validateForm) {
+    if (!validateForm()) {
       return;
     }
 
