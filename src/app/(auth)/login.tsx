@@ -1,5 +1,6 @@
 import { supabase } from '@/lib/supabase';
-import { colors, radii, spacing, typography } from '@/theme';
+import { globalStyles } from '@/styles/globalStyles';
+import { colors } from '@/theme';
 import logo from "@assets/images/skjol_logo_placeholder.png";
 import { Link } from 'expo-router';
 import { KeyRound, Mail } from 'lucide-react-native';
@@ -100,26 +101,26 @@ export default function LoginScreen() {
   }
 
   return (
-    <View style={styles.container}>
+    <View style={globalStyles.container}>
       <Image
-        style={styles.image}
+        style={globalStyles.image}
         source={
           logo
         }
       />
-      <Text style={styles.title}>
+      <Text style={globalStyles.title}>
         Welcome to Skjól!
       </Text>
-      <Text style={styles.subtitle}>
+      <Text style={globalStyles.subtitle}>
       </Text>
 
-      <View style={styles.inputGroup}>
-        <View style={[styles.inputContainer, mailIsFocused && styles.inputFocused]}>
+      <View style={globalStyles.inputGroup}>
+        <View style={[globalStyles.inputContainer, mailIsFocused && globalStyles.inputFocused]}>
           <Mail size={20} color={colors.textSecondary} />
           <TextInput
             secureTextEntry={false}
             autoComplete='email'
-            style={styles.input}
+            style={globalStyles.input}
             inputMode='email'
             keyboardType='email-address'
             placeholder='Enter your email'
@@ -143,15 +144,15 @@ export default function LoginScreen() {
           />
         </View>
         {errors.email !== '' && (
-          <Text style={styles.errorText}>{errors.email}</Text>
+          <Text style={globalStyles.errorText}>{errors.email}</Text>
         )}
 
-        <View style={[styles.inputContainer, passIsFocused && styles.inputFocused]}>
+        <View style={[globalStyles.inputContainer, passIsFocused && globalStyles.inputFocused]}>
           <KeyRound size={20} color={colors.textSecondary} />
           <TextInput
             secureTextEntry={true}
             autoComplete='current-password'
-            style={styles.input}
+            style={globalStyles.input}
             placeholder='Enter your password'
             value={password}
             onFocus={() => setPassIsFocused(true)}
@@ -173,15 +174,15 @@ export default function LoginScreen() {
           />
         </View>
         {errors.password !== '' && (
-          <Text style={styles.errorText}>{errors.password}</Text>
+          <Text style={globalStyles.errorText}>{errors.password}</Text>
         )}
 
                 {authError !== '' && (
-          <Text style={styles.errorText}>
+          <Text style={globalStyles.errorText}>
             {authError}
           </Text>
         )}
-        <Link href='/resetPassword' style={styles.link}>
+        <Link href='/resetPassword' style={globalStyles.link}>
           <Text>
             Forgot password?
           </Text>
@@ -190,18 +191,18 @@ export default function LoginScreen() {
 
 
 
-      <View style={styles.inputGroup}>
-        <Pressable style={StyleSheet.flatten([styles.button, styles.buttonPrimary])}
+      <View style={globalStyles.inputGroup}>
+        <Pressable style={StyleSheet.flatten([globalStyles.button, globalStyles.buttonPrimary])}
           onPress={() => {
             loginUser();
           }}
           disabled={isSubmitting}
         >
-          <Text style={styles.buttonText}>{isSubmitting ? "Logging in..." : "Log me back in"}</Text>
+          <Text style={globalStyles.buttonText}>{isSubmitting ? "Logging in..." : "Log me back in"}</Text>
         </Pressable>
         <Link href={"/register"} asChild>
-          <Pressable style={StyleSheet.flatten([styles.button, styles.buttonSecondary])}>
-            <Text style={styles.buttonText}>Create an account</Text>
+          <Pressable style={StyleSheet.flatten([globalStyles.button, globalStyles.buttonSecondary])}>
+            <Text style={globalStyles.buttonText}>Create an account</Text>
           </Pressable>
         </Link>
       </View>
@@ -210,78 +211,4 @@ export default function LoginScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.background,
-  },
-  title: {
-    ...typography.display,
-    color: colors.text,
-  },
-  subtitle: {
-    ...typography.body,
-    color: colors.textSecondary
-  },
-  image: {
-    height: 150,
-    width: 150,
-    marginBottom: spacing.lg
-  },
-  button: {
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.lg,
-    borderRadius: radii.full,
-    width: '100%',
-    alignItems: 'center',
-  },
-  buttonPrimary: {
-    backgroundColor: colors.primary,
-  },
-  buttonSecondary: {
-    borderColor: colors.primary,
-    borderWidth: 2
-  },
-  buttonText: {
-
-  },
-  link: {
-    alignSelf: 'flex-end',
-    borderBottomWidth: 1,
-  },
-  inputContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: colors.primary,
-    borderRadius: radii.full,
-    paddingVertical: spacing.sm,
-    paddingHorizontal: spacing.lg,
-    width: '100%',
-  },
-  inputFocused: {
-    borderColor: colors.accent,
-    borderWidth: 2,
-  },
-  inputGroup: {
-    width: '60%',
-    alignItems: 'center',
-    gap: spacing.sm,
-    marginTop: spacing.xl
-  },
-  input: {
-    flex: 1,
-    ...typography.body,
-    color: colors.text,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-    borderWidth: 0,
-  },
-  errorText: {
-    color: colors.accent,
-    fontSize: 13,
-    alignSelf: 'flex-end',
-    textAlign: 'right'
-  },
 });

@@ -1,6 +1,7 @@
 
 import { supabase } from '@/lib/supabase';
-import { colors, radii, spacing, typography } from '@/theme';
+import { globalStyles } from '@/styles/globalStyles';
+import { colors } from '@/theme';
 import logo from '@assets/images/skjol_logo_placeholder.png';
 import { Link } from 'expo-router';
 import { KeyRound, Mail, UserRound } from 'lucide-react-native';
@@ -157,20 +158,20 @@ export default function RegisterScreen() {
     }
   }
   return (
-    <View style={styles.container}>
-      <Image style={styles.image} source={logo} />
-      <Text style={styles.title}>Create your account</Text>
-      <Text style={styles.subtitle}>
+    <View style={globalStyles.container}>
+      <Image style={globalStyles.image} source={logo} />
+      <Text style={globalStyles.title}>Create your account</Text>
+      <Text style={globalStyles.subtitle}>
         Let's make a little space for you.
       </Text>
 
       {authMessage ? (
-        <View style={styles.successMessage}>
-          <Text style={styles.successMessageTitle}>You're all set</Text>
-          <Text style={styles.successMessageText}>
+        <View style={globalStyles.successMessage}>
+          <Text style={globalStyles.successMessageTitle}>You're all set</Text>
+          <Text style={globalStyles.successMessageText}>
             {authMessage}
           </Text>
-          <Link style={styles.successButton} href={'/(auth)/login'}>
+          <Link style={globalStyles.successButton} href={'/(auth)/login'}>
             <Pressable>
               <Text>
                 Continue to log in
@@ -181,18 +182,18 @@ export default function RegisterScreen() {
       ) :
 
         <>
-          <View style={styles.inputGroup}>
+          <View style={globalStyles.inputGroup}>
             {/* Name */}
             <View
               style={[
-                styles.inputContainer,
-                nameIsFocused && styles.inputFocused,
+                globalStyles.inputContainer,
+                nameIsFocused && globalStyles.inputFocused,
               ]}
             >
               <UserRound size={20} color={colors.textSecondary} />
 
               <TextInput
-                style={styles.input}
+                style={globalStyles.input}
                 placeholder="Your name"
                 value={name}
                 autoComplete="name"
@@ -215,20 +216,20 @@ export default function RegisterScreen() {
             </View>
 
             {errors.name !== '' && (
-              <Text style={styles.errorText}>{errors.name}</Text>
+              <Text style={globalStyles.errorText}>{errors.name}</Text>
             )}
 
             {/* Email */}
             <View
               style={[
-                styles.inputContainer,
-                emailIsFocused && styles.inputFocused,
+                globalStyles.inputContainer,
+                emailIsFocused && globalStyles.inputFocused,
               ]}
             >
               <Mail size={20} color={colors.textSecondary} />
 
               <TextInput
-                style={styles.input}
+                style={globalStyles.input}
                 placeholder="Your email"
                 value={email}
                 autoComplete="email"
@@ -254,20 +255,20 @@ export default function RegisterScreen() {
             </View>
 
             {errors.email !== '' && (
-              <Text style={styles.errorText}>{errors.email}</Text>
+              <Text style={globalStyles.errorText}>{errors.email}</Text>
             )}
 
             {/* Password */}
             <View
               style={[
-                styles.inputContainer,
-                passIsFocused && styles.inputFocused,
+                globalStyles.inputContainer,
+                passIsFocused && globalStyles.inputFocused,
               ]}
             >
               <KeyRound size={20} color={colors.textSecondary} />
 
               <TextInput
-                style={styles.input}
+                style={globalStyles.input}
                 placeholder="Create a password"
                 value={password}
                 secureTextEntry
@@ -301,20 +302,20 @@ export default function RegisterScreen() {
             </View>
 
             {errors.password !== '' && (
-              <Text style={styles.errorText}>{errors.password}</Text>
+              <Text style={globalStyles.errorText}>{errors.password}</Text>
             )}
 
             {/* Confirm password */}
             <View
               style={[
-                styles.inputContainer,
-                confirmPassIsFocused && styles.inputFocused,
+                globalStyles.inputContainer,
+                confirmPassIsFocused && globalStyles.inputFocused,
               ]}
             >
               <KeyRound size={20} color={colors.textSecondary} />
 
               <TextInput
-                style={styles.input}
+                style={globalStyles.input}
                 placeholder="Confirm your password"
                 value={confirmPassword}
                 secureTextEntry
@@ -338,28 +339,28 @@ export default function RegisterScreen() {
             </View>
 
             {errors.confirmPassword !== '' && (
-              <Text style={styles.errorText}>{errors.confirmPassword}</Text>
+              <Text style={globalStyles.errorText}>{errors.confirmPassword}</Text>
             )}
           </View>
 
           {/* Registration button */}
-          <View style={styles.inputGroup}>
+          <View style={globalStyles.inputGroup}>
             <Pressable
               style={StyleSheet.flatten([
-                styles.button,
-                styles.buttonPrimary,
+                globalStyles.button,
+                globalStyles.buttonPrimary,
               ])}
               onPress={() => {
                 registerUser();
               }}
               disabled={isSubmitting}
             >
-              <Text style={styles.buttonText}>Create an account</Text>
+              <Text style={globalStyles.buttonText}>Create an account</Text>
             </Pressable>
 
             <Text>
               Already have an account?{' '}
-              <Link style={styles.link} href="/login">
+              <Link style={globalStyles.link} href="/login">
                 Log me in
               </Link>
             </Text>
@@ -371,102 +372,5 @@ export default function RegisterScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.backgroundAlt,
-  },
-  title: {
-    ...typography.display,
-    color: colors.text,
-  },
-  subtitle: {
-    ...typography.body,
-    color: colors.textSecondary,
-  },
-  image: {
-    height: 150,
-    width: 150,
-    marginBottom: spacing.lg,
-  },
-  button: {
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.lg,
-    borderRadius: radii.full,
-    width: '100%',
-    alignItems: 'center',
-  },
-  buttonPrimary: {
-    backgroundColor: colors.primary,
-  },
-  buttonText: {},
-  link: {
-    borderBottomWidth: 1,
-    fontWeight: '600',
-  },
-  inputContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: colors.primary,
-    borderRadius: radii.full,
-    paddingVertical: spacing.sm,
-    paddingHorizontal: spacing.lg,
-    width: '100%',
-  },
-  inputFocused: {
-    borderColor: colors.accent,
-    borderWidth: 2,
-  },
-  inputGroup: {
-    width: '60%',
-    alignItems: 'center',
-    gap: spacing.sm,
-    marginTop: spacing.xl,
-  },
-  input: {
-    flex: 1,
-    ...typography.body,
-    color: colors.text,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.sm,
-    borderWidth: 0,
-  },
-  errorText: {
-    color: colors.accent,
-    fontSize: 13,
-    alignSelf: 'flex-end',
-  },
-  successMessage: {
-    marginVertical: 50,
-    borderWidth: 1,
-    height: '30%',
-    paddingHorizontal: 40,
-    justifyContent: 'center',
-    borderRadius: radii.lg,
-    borderColor: colors.border,
-    backgroundColor: colors.background,
-    gap: spacing.md
-  },
-  successMessageText: {
-    ...typography.body,
-    fontSize: 18
 
-  },
-  successButton: {
-    ...typography.body,
-    backgroundColor: colors.primary,
-    color: colors.backgroundAlt,
-    paddingVertical: 8,
-    paddingHorizontal: 16,
-    textAlign: 'center',
-    borderRadius: radii.full,
-    alignSelf: 'center',
-    marginTop: 14
-  },
-  successMessageTitle: {
-    ...typography.heading1,
-    textAlign: 'center'
-  }
 });
