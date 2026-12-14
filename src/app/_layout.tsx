@@ -1,5 +1,5 @@
 
-import { AuthProvider } from '@/contexts/AuthContext';
+import { AuthProvider, useAuth } from '@/contexts/AuthContext';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -37,10 +37,31 @@ export default function RootLayout() {
   return (
     <AuthProvider>
       <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="(auth)" />
-        <Stack.Screen name="(app)" />
-      </Stack>
+      <RootProtection/>
     </AuthProvider>
   );
+}
+
+export function RootProtection(){
+  const {session, isLoading} = useAuth();
+
+  if(isLoading){
+    return;
+  }
+
+  return(
+    // Protect routes depending on session
+    <Stack screenOptions={{ headerShown: false }}>
+      // If user is logged out (no session), (auth) routes are available
+      <Stack.Protected guard={!session}>
+        <Stack.Screen name="(auth)" />
+      </Stack.Protected>
+
+      // If user is logged in (session exists), (app) routes are available
+      <Stack.Protected guard={!!session}>
+        <Stack.Screen name="(app)" />
+      </Stack.Protected>
+    </Stack>
+  );
+
 }
