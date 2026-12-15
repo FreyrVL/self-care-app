@@ -6,7 +6,7 @@ import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 export default function WelcomeScreen() {
   return (
-    <View style={globalStyles.container}>
+    <View style={globalStyles.centeredContainer}>
       <Image
         style={globalStyles.image}
         source={

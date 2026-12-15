@@ -3,13 +3,15 @@ import { StyleSheet } from "react-native";
 
 export const globalStyles = StyleSheet.create({
   // Containers
-    container: {
+  centeredContainer: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.background,
   },
-
+  screenContainer: {
+    backgroundColor: colors.background,
+  },
   // Typography
   title: {
     ...typography.display,
@@ -46,7 +48,7 @@ export const globalStyles = StyleSheet.create({
     ...typography.bodySmall,
     color: colors.text
   },
-    buttonGroup: {
+  buttonGroup: {
     width: '100%',
     alignItems: 'center',
     gap: spacing.sm,
@@ -130,27 +132,27 @@ export const globalStyles = StyleSheet.create({
 
   // Sizing classes
   // Width
-    fullWidth:{
-        width: '100%'
-    },
-    w25: {
-        width: '25%'
-    },
-    w50: {
-        width: '50%'
-    },
-    w75: {
-        width: '75%'
-    },
-    w80:{
-        width: '80%'
-    },
-    wfull:{
-        width: '100%'
-    },
+  fullWidth: {
+    width: '100%'
+  },
+  w25: {
+    width: '25%'
+  },
+  w50: {
+    width: '50%'
+  },
+  w75: {
+    width: '75%'
+  },
+  w80: {
+    width: '80%'
+  },
+  wfull: {
+    width: '100%'
+  },
 
-    // Bold text
-    bold: {
+  // Bold text
+  bold: {
     fontWeight: '600',
   },
 });

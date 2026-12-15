@@ -158,7 +158,7 @@ export default function RegisterScreen() {
     }
   }
   return (
-    <View style={globalStyles.container}>
+    <View style={globalStyles.centeredContainer}>
       <Image style={globalStyles.image} source={logo} />
       <Text style={globalStyles.title}>Create your account</Text>
       <Text style={globalStyles.subtitle}>

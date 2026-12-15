@@ -8,7 +8,7 @@ import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 export default function HomeScreen() {
     const { signOut } = useAuth();
     return (
-        <View style={globalStyles.container}>
+        <View style={globalStyles.centeredContainer}>
             <Image
                 style={globalStyles.image}
                 source={

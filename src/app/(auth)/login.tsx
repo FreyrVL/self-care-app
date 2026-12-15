@@ -101,7 +101,7 @@ export default function LoginScreen() {
   }
 
   return (
-    <View style={globalStyles.container}>
+    <View style={globalStyles.centeredContainer}>
       <Image
         style={globalStyles.image}
         source={
@@ -177,7 +177,7 @@ export default function LoginScreen() {
           <Text style={globalStyles.errorText}>{errors.password}</Text>
         )}
 
-                {authError !== '' && (
+        {authError !== '' && (
           <Text style={globalStyles.errorText}>
             {authError}
           </Text>
