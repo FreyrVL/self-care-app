@@ -6,7 +6,9 @@ import AddButton from "@/components/ui/AddButton";
 import BackButton from "@/components/ui/BackButton";
 
 export default function SleepScreen() {
-    <ScreenContainer>
-        <ScreenHeader title="Sleep" variant="detail" leftAction={<BackButton />} rightAction={<AddButton />} />
-    </ScreenContainer>
+    return (
+        <ScreenContainer>
+            <ScreenHeader title="Sleep" variant="detail" leftAction={<BackButton />} rightAction={<AddButton />} />
+        </ScreenContainer>
+    );
 }

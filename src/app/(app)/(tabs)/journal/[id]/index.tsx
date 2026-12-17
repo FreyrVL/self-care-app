@@ -6,7 +6,9 @@ import BackButton from "@/components/ui/BackButton";
 import MoreMenu from "@/components/ui/MoreMenu";
 
 export default function JournalEntry() {
-    <ScreenContainer>
-        <ScreenHeader title="Journal entry" variant="page" leftAction={<BackButton />} rightAction={<MoreMenu />} />
-    </ScreenContainer>
+    return (
+        <ScreenContainer>
+            <ScreenHeader title="Journal entry" variant="page" leftAction={<BackButton />} rightAction={<MoreMenu />} />
+        </ScreenContainer>
+    );
 }

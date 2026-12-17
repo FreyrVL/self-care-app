@@ -5,7 +5,9 @@ import ScreenHeader from "@/components/layout/ScreenHeader";
 import BackButton from "@/components/ui/BackButton";
 
 export default function JournalEntryEdit() {
-    <ScreenContainer>
-        <ScreenHeader title="Journal entry" variant="page" leftAction={<BackButton />} />
-    </ScreenContainer>
+    return (
+        <ScreenContainer>
+            <ScreenHeader title="Journal entry" variant="page" leftAction={<BackButton />} />
+        </ScreenContainer>
+    );
 }

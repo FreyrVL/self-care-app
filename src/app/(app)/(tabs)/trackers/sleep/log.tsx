@@ -5,7 +5,9 @@ import ScreenHeader from "@/components/layout/ScreenHeader";
 import BackButton from "@/components/ui/BackButton";
 
 export default function SleepLog() {
-    <ScreenContainer>
-        <ScreenHeader title="Log sleep" variant="detail" leftAction={<BackButton />} />
-    </ScreenContainer>
+    return (
+        <ScreenContainer>
+            <ScreenHeader title="Log sleep" variant="detail" leftAction={<BackButton />} />
+        </ScreenContainer>
+    );
 }

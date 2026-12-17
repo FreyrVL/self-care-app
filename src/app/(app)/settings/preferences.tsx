@@ -5,7 +5,9 @@ import ScreenHeader from "@/components/layout/ScreenHeader";
 import BackButton from "@/components/ui/BackButton";
 
 export default function PreferencesSettings() {
-    <ScreenContainer>
-        <ScreenHeader title="Preferences" variant="page" leftAction={<BackButton />} />
-    </ScreenContainer>
+    return (
+        <ScreenContainer>
+            <ScreenHeader title="Preferences" variant="page" leftAction={<BackButton />} />
+        </ScreenContainer>
+    );
 }

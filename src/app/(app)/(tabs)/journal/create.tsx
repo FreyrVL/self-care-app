@@ -6,7 +6,9 @@ import BackButton from "@/components/ui/BackButton";
 
 
 export default function JournalEntryCreate() {
-    <ScreenContainer>
-        <ScreenHeader title="New journal entry" variant="page" leftAction={<BackButton />} />
-    </ScreenContainer>
+    return (
+        <ScreenContainer>
+            <ScreenHeader title="New journal entry" variant="page" leftAction={<BackButton />} />
+        </ScreenContainer>
+    );
 }

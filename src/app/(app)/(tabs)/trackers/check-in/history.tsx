@@ -5,7 +5,9 @@ import ScreenHeader from "@/components/layout/ScreenHeader";
 import BackButton from "@/components/ui/BackButton";
 
 export default function CheckInHistory() {
-    <ScreenContainer>
-        <ScreenHeader title="Check-in history" variant="detail" leftAction={<BackButton />} />
-    </ScreenContainer>
+    return (
+        <ScreenContainer>
+            <ScreenHeader title="Check-in history" variant="detail" leftAction={<BackButton />} />
+        </ScreenContainer>
+    );
 }
