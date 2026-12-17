@@ -2,8 +2,10 @@ import { colors, spacing } from '@/theme';
 import { Tabs } from 'expo-router';
 import { Activity, BookOpen, Gift, House } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function TabsLayout() {
+    const insets = useSafeAreaInsets();
     return (
         <Tabs screenOptions={{
             headerShown: false,
@@ -22,9 +24,12 @@ export default function TabsLayout() {
                 borderTopWidth: 0,
                 borderTopLeftRadius: 24,
                 borderTopRightRadius: 24,
-                height: 72,
                 paddingTop: spacing.sm,
-                paddingBottom: spacing.sm,
+
+                // Fixes navigation bar being behind Android's navigation bar
+                paddingBottom: insets.bottom,
+                height: 72 + insets.bottom,
+                // ----------------------------------------------------------
 
                 elevation: 8,
                 shadowColor: '#000000',
