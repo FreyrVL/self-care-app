@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "self-care-app",
-    "slug": "self-care-app",
+    "name": "Skjól",
+    "slug": "skjol",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
