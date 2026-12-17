@@ -5,7 +5,9 @@ import ScreenHeader from "@/components/layout/ScreenHeader";
 import BackButton from "@/components/ui/BackButton";
 
 export default function RewardCreate() {
-    <ScreenContainer>
-        <ScreenHeader title="New reward" variant="page" leftAction={<BackButton />} />
-    </ScreenContainer>
+    return (
+        <ScreenContainer>
+            <ScreenHeader title="New reward" variant="page" leftAction={<BackButton />} />
+        </ScreenContainer>
+    );
 }

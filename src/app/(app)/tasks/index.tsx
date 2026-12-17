@@ -5,7 +5,9 @@ import ScreenHeader from "@/components/layout/ScreenHeader";
 import AddButton from "@/components/ui/AddButton";
 
 export default function TasksScreen() {
-    <ScreenContainer>
-        <ScreenHeader title="Tasks" variant="page" rightAction={<AddButton />} />
-    </ScreenContainer>
+    return (
+        <ScreenContainer>
+            <ScreenHeader title="Tasks" variant="page" rightAction={<AddButton />} />
+        </ScreenContainer>
+    );
 }
