@@ -1,8 +1,8 @@
 // Overview page with details for a specific medication (id)
 
+import ScreenContainer from "@/components/layout/ScreenContainer";
 import ScreenHeader from "@/components/layout/ScreenHeader";
 import BackButton from "@/components/ui/BackButton";
-import { ScreenContainer } from "react-native-screens";
 
 export default function MedicationEntry() {
     <ScreenContainer>

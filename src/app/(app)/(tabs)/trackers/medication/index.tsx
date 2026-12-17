@@ -1,9 +1,9 @@
 // Medication dashboard
 
+import ScreenContainer from "@/components/layout/ScreenContainer";
 import ScreenHeader from "@/components/layout/ScreenHeader";
 import AddButton from "@/components/ui/AddButton";
 import BackButton from "@/components/ui/BackButton";
-import { ScreenContainer } from "react-native-screens";
 
 export default function MedicationScreen() {
     <ScreenContainer>

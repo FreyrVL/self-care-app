@@ -1,8 +1,8 @@
 // Overview page for sleep history
 
+import ScreenContainer from "@/components/layout/ScreenContainer";
 import ScreenHeader from "@/components/layout/ScreenHeader";
 import BackButton from "@/components/ui/BackButton";
-import { ScreenContainer } from "react-native-screens";
 
 export default function SleepHistory() {
     <ScreenContainer>
