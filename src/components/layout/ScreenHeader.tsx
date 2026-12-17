@@ -26,31 +26,36 @@ type ScreenHeaderProps =
         variant: 'page',
         title: string,
         subtitle?: string,
+        leftAction?: ReactNode,
         rightAction?: ReactNode
     }
     | {
         variant: 'detail',
         title: string,
         leftAction?: ReactNode,
-        rightAction: ReactNode
+        rightAction?: ReactNode
     }
 
 export default function ScreenHeader(props: ScreenHeaderProps) {
     const { variant, title, rightAction } = props;
-    const leftAction = props.variant === 'detail' ? props.leftAction : undefined;
+    const leftAction = variant !== 'home' ? props.leftAction : undefined;
 
     return (
         <View
             style={[
                 styles.container,
-                variant === 'home' && styles.brandContainer,
+                variant === 'home' && styles.homeContainer,
             ]}>
-            {leftAction}
+            {leftAction && (
+                <View style={styles.leftAction}>
+                    {leftAction}
+                </View>
+            )}
             <View style={styles.titleContainer}>
                 <Text
                     style={[
                         styles.title,
-                        variant === 'home' && styles.brandTitle,
+                        variant === 'home' && styles.homeTitle,
                     ]}
                     numberOfLines={2}>
                     {title}
@@ -62,7 +67,11 @@ export default function ScreenHeader(props: ScreenHeaderProps) {
                     </Text>
                 )}
             </View>
-            {rightAction}
+            {rightAction && (
+                <View style={styles.rightAction}>
+                    {rightAction}
+                </View>
+            )}
         </View>
     );
 }
@@ -75,10 +84,16 @@ const styles = StyleSheet.create({
         paddingVertical: spacing.md,
     },
 
-    brandContainer: {
+    homeContainer: {
         justifyContent: 'space-between',
     },
 
+    leftAction: {
+        flexShrink: 0
+    },
+    rightAction: {
+        flexShrink: 0
+    },
     titleContainer: {
         flex: 1,
         gap: spacing.xs,
@@ -88,11 +103,9 @@ const styles = StyleSheet.create({
         ...typography.heading1,
         color: colors.text,
     },
-
-    brandTitle: {
+    homeTitle: {
         ...typography.display,
     },
-
     subtitle: {
         ...typography.bodySmall,
         color: colors.textSecondary,
