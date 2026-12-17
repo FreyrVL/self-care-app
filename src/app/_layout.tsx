@@ -37,19 +37,19 @@ export default function RootLayout() {
   return (
     <AuthProvider>
       <StatusBar style="dark" />
-      <RootProtection/>
+      <RootProtection />
     </AuthProvider>
   );
 }
 
-export function RootProtection(){
-  const {session, isLoading} = useAuth();
+export function RootProtection() {
+  const { session, isLoading } = useAuth();
 
-  if(isLoading){
-    return;
+  if (isLoading) {
+    return null;
   }
 
-  return(
+  return (
     // Protect routes depending on session
     <Stack screenOptions={{ headerShown: false }}>
       {/* If user is logged out (no session), (auth) routes are available*/}

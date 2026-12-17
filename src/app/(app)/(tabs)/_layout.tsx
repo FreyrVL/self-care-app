@@ -1,0 +1,116 @@
+import { colors, spacing } from '@/theme';
+import { Tabs } from 'expo-router';
+import { Activity, BookOpen, Gift, House } from 'lucide-react-native';
+import { StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+export default function TabsLayout() {
+    const insets = useSafeAreaInsets();
+    return (
+        <Tabs screenOptions={{
+            headerShown: false,
+
+            tabBarActiveTintColor: colors.text,
+            tabBarInactiveTintColor: colors.textSecondary,
+
+            tabBarLabelStyle: {
+                fontSize: 11,
+                fontWeight: '600',
+                marginTop: spacing.xs,
+            },
+
+            tabBarStyle: {
+                backgroundColor: colors.background,
+                borderTopWidth: 0,
+                borderTopLeftRadius: 24,
+                borderTopRightRadius: 24,
+                paddingTop: spacing.sm,
+
+                // Fixes navigation bar being behind Android's navigation bar
+                paddingBottom: insets.bottom,
+                height: 72 + insets.bottom,
+                // ----------------------------------------------------------
+
+                elevation: 8,
+                shadowColor: '#000000',
+                shadowOffset: { width: 0, height: -3 },
+                shadowOpacity: 0.08,
+                shadowRadius: 8,
+            },
+        }}>
+            <Tabs.Screen
+                name="index"
+                options={{
+                    title: 'Home',
+                    tabBarIcon: ({ focused, color }) => (
+                        <View style={[
+                            styles.iconContainer,
+                            focused && styles.activeIcon,
+                        ]}>
+                            <House size={20} color={color} />
+                        </View>
+                    ),
+                }}
+            />
+
+            <Tabs.Screen
+                name="trackers"
+                options={{
+                    title: 'Trackers',
+                    tabBarIcon: ({ focused, color }) => (
+                        <View style={[
+                            styles.iconContainer,
+                            focused && styles.activeIcon,
+                        ]}>
+                            <Activity size={20} color={color} />
+                        </View>
+                    ),
+                }}
+            />
+
+            <Tabs.Screen
+                name="journal"
+                options={{
+                    title: 'Journal',
+                    tabBarIcon: ({ focused, color }) => (
+                        <View style={[
+                            styles.iconContainer,
+                            focused && styles.activeIcon,
+                        ]}>
+                            <BookOpen size={20} color={color} />
+                        </View>
+                    ),
+                }}
+            />
+
+            <Tabs.Screen
+                name="rewards"
+                options={{
+                    title: 'Rewards',
+                    tabBarIcon: ({ focused, color }) => (
+                        <View style={[
+                            styles.iconContainer,
+                            focused && styles.activeIcon,
+                        ]}>
+                            <Gift size={20} color={color} />
+                        </View>
+                    ),
+                }}
+            />
+        </Tabs>
+    );
+}
+
+const styles = StyleSheet.create({
+    iconContainer: {
+        width: 40,
+        height: 32,
+        alignItems: 'center',
+        justifyContent: 'center',
+        borderRadius: 12,
+    },
+
+    activeIcon: {
+        backgroundColor: colors.primary,
+    },
+});

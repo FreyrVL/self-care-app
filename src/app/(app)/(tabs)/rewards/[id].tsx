@@ -1,0 +1,12 @@
+// Page for a specific reward (id)
+
+import ScreenContainer from "@/components/layout/ScreenContainer";
+import ScreenHeader from "@/components/layout/ScreenHeader";
+import BackButton from "@/components/ui/BackButton";
+import MoreMenu from "@/components/ui/MoreMenu";
+
+export default function Reward() {
+    <ScreenContainer>
+        <ScreenHeader title="<reward name>" variant="page" leftAction={<BackButton />} rightAction={<MoreMenu />} />
+    </ScreenContainer>
+}
