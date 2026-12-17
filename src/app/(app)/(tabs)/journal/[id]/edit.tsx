@@ -1,5 +1,11 @@
 // Page for editing a journal entry
 
+import ScreenHeader from "@/components/layout/ScreenHeader";
+import BackButton from "@/components/ui/BackButton";
+import { ScreenContainer } from "react-native-screens";
+
 export default function JournalEntryEdit() {
-    return null;
+    <ScreenContainer>
+        <ScreenHeader title="Journal entry" variant="page" leftAction={<BackButton />} />
+    </ScreenContainer>
 }

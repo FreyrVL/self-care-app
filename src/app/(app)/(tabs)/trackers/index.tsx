@@ -1,5 +1,10 @@
 // Trackers overview page
 
+import ScreenHeader from "@/components/layout/ScreenHeader";
+import { ScreenContainer } from "react-native-screens";
+
 export default function TrackersScreen() {
-    return null;
+    <ScreenContainer>
+        <ScreenHeader title="Trackers" variant="page" />
+    </ScreenContainer>
 }

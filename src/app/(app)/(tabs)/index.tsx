@@ -12,8 +12,8 @@ export default function HomeScreen() {
     const { signOut } = useAuth();
     return (
         <>
-            <ScreenHeader title='Skjól' variant='home' rightAction={<HomeActions />} />
             <ScreenContainer style={globalStyles.centeredContainer}>
+                <ScreenHeader title='Skjól' variant='home' rightAction={<HomeActions />} />
                 <Image
                     style={globalStyles.image}
                     source={logo}
