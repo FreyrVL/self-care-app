@@ -3,8 +3,8 @@ interface JournalEntry {
     user_id: string;
     title: string | null;
     content: string;
-    created_at: Date;
-    edited_at: Date;
+    created_at: string;
+    edited_at: string;
 }
 
 interface CreateJournalEntry {
