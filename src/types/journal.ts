@@ -1,4 +1,4 @@
-interface JournalEntry {
+export interface JournalEntry {
     id: string;
     user_id: string;
     title: string | null;
@@ -7,11 +7,11 @@ interface JournalEntry {
     edited_at: string;
 }
 
-interface CreateJournalEntry {
+export interface CreateJournalEntry {
     title?: string | null;
     content: string;
 }
-interface EditJournalEntry {
+export interface EditJournalEntry {
     title?: string | null;
     content?: string;
 }
