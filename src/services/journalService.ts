@@ -95,13 +95,10 @@ export async function deleteJournalEntry(userId: string, entryId: string) {
         .from("journal_entries")
         .delete()
         .eq("user_id", userId)
-        .eq("id", entryId)
-        .select()
-        .single();
+        .eq("id", entryId);
 
     if (error) {
         console.log("Error deleting journal entry: ", error.message);
         throw error;
     }
-    return (data as JournalEntry) ?? null;
 }
