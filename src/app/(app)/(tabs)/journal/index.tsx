@@ -29,11 +29,14 @@ export default function JournalScreen() {
                 setError("Failed to fetch journal entries.");
                 console.error("Failed to fetch entries:", error);
             }
+            finally {
+                setIsLoading(false);
+                setError(null);
+            }
         };
 
         setIsLoading(true);
         fetchEntries();
-        setIsLoading(false);
 
     }, [userId]);
 

@@ -17,8 +17,10 @@ export default function JournalEntryCard({ entry }: CardProps) {
                 pathname: "/(app)/(tabs)/journal/[id]",
                 params: { id: entry.id }
             }}>
-                <Pressable style={{ gap: 5 }}>
-                    <Text style={styles.title}>{entry.title}</Text>
+                <Pressable style={{ gap: spacing.xs }}>
+                    {entry.title && (
+                        <Text style={styles.title}>{entry.title}</Text>
+                    )}
                     <Text style={styles.content}>{entry.content}</Text>
                     <Text style={styles.smallText}>{dateString}</Text>
                 </Pressable>

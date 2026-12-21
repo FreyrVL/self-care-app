@@ -30,11 +30,14 @@ export default function JournalEntryDetails() {
                 setError("Failed to fetch journal entry");
                 console.error("Failed to fetch entry:", error);
             }
+            finally {
+                setIsLoading(false);
+                setError(null);
+            }
         };
 
         setIsLoading(true);
         fetchEntry();
-        setIsLoading(false);
 
     }, [userId, id]);
 

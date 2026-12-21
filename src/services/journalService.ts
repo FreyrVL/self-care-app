@@ -27,7 +27,7 @@ export async function getJournalEntry(userId: string, entryId: string): Promise<
         console.log("Error fetching journal entry: ", error.message);
         throw error;
     }
-    return (data as JournalEntry) ?? null;
+    return data as JournalEntry;
 }
 
 export async function createJournalEntry(userId: string, journalEntry: CreateJournalEntry): Promise<JournalEntry> {
@@ -45,10 +45,10 @@ export async function createJournalEntry(userId: string, journalEntry: CreateJou
         .single();
 
     if (error) {
-        console.log("Error fetching journal entries: ", error.message);
+        console.log("Error creating journal entry: ", error.message);
         throw error;
     }
-    return (data as JournalEntry);
+    return data as JournalEntry;
 }
 
 
