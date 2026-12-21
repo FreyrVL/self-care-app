@@ -22,6 +22,8 @@ export default function JournalEntryDetails() {
 
     useEffect(() => {
         if (!userId) return;
+        setError(null);
+
         const fetchEntry = async () => {
             try {
                 const data = await getJournalEntry(userId, id);
@@ -32,7 +34,6 @@ export default function JournalEntryDetails() {
             }
             finally {
                 setIsLoading(false);
-                setError(null);
             }
         };
 

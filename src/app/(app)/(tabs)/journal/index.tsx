@@ -20,6 +20,7 @@ export default function JournalScreen() {
 
     useEffect(() => {
         if (!userId) return;
+        setError(null);
 
         const fetchEntries = async () => {
             try {
@@ -31,7 +32,6 @@ export default function JournalScreen() {
             }
             finally {
                 setIsLoading(false);
-                setError(null);
             }
         };
 
