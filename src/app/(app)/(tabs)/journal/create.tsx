@@ -43,7 +43,7 @@ export default function JournalEntryCreate() {
             const createdEntry = await createJournalEntry(userId, journalEntry);
 
             if (createdEntry) {
-                router.replace("/(app)/(tabs)/journal");
+                router.dismissTo("/(app)/(tabs)/journal");
             }
         }
         catch (error) {

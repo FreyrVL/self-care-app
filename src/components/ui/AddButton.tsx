@@ -1,9 +1,13 @@
 import { CirclePlus } from "lucide-react-native";
 import { Pressable } from "react-native";
 
-export default function AddButton() {
+type AddButtonProps = {
+    onPress: () => void
+}
+
+export default function AddButton({ onPress }: AddButtonProps) {
     return (
-        <Pressable>
+        <Pressable onPress={onPress}>
             <CirclePlus size={20} />
         </Pressable>
     );

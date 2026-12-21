@@ -9,7 +9,7 @@ import { getJournalEntries } from "@/services/journalService";
 import { globalStyles } from "@/styles/globalStyles";
 import { colors, spacing } from "@/theme";
 import { JournalEntry } from "@/types/journal";
-import { Link } from "expo-router";
+import { Link, router } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 
@@ -42,9 +42,13 @@ export default function JournalScreen() {
 
     }, [userId]);
 
+    function redirectCreate() {
+        router.push("/(app)/(tabs)/journal/create")
+    }
+
     return (
         <ScreenContainer scrollable={false}>
-            <ScreenHeader title="Journal" variant="page" rightAction={<AddButton />} />
+            <ScreenHeader title="Journal" variant="page" rightAction={<AddButton onPress={redirectCreate} />} />
             {error && (
                 <View style={globalStyles.errorContainer}>
                     <Text style={globalStyles.errorText}>{error}</Text>
@@ -71,7 +75,7 @@ export default function JournalScreen() {
                 )
             }
             {
-                journalEntries.length === 0 && (
+                !isLoading && !error && journalEntries.length === 0 && (
                     <View style={styles.container}>
                         <Text style={styles.infoText}>You have no journal entries yet!<br />
                             Create your first one using the button below and it will show up here.
