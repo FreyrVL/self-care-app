@@ -3,23 +3,13 @@
 import ScreenContainer from "@/components/layout/ScreenContainer";
 import ScreenHeader from "@/components/layout/ScreenHeader";
 import AddButton from "@/components/ui/AddButton";
+import JournalEntryCard from "@/components/ui/JournalEntryCard";
 import { useAuth } from "@/contexts/AuthContext";
 import { getJournalEntries } from "@/services/journalService";
+import { spacing } from "@/theme";
 import { JournalEntry } from "@/types/journal";
 import { useEffect, useState } from "react";
-import { FlatList, Text, View } from "react-native";
-
-type ItemProps = {
-    title: string;
-    content: string;
-};
-
-const JournalItem = ({ title, content }: ItemProps) => (
-    <View>
-        <Text>{title}</Text>
-        <Text>{content}</Text>
-    </View>
-);
+import { FlatList } from "react-native";
 
 export default function JournalScreen() {
     const { session } = useAuth();
@@ -45,9 +35,12 @@ export default function JournalScreen() {
         <ScreenContainer>
             <ScreenHeader title="Journal" variant="page" rightAction={<AddButton />} />
             <FlatList
+                contentContainerStyle={{
+                    gap: spacing.md
+                }}
                 data={journalEntries}
                 renderItem={({ item }) => (
-                    <JournalItem title={item.title || ""} content={item.content} />
+                    <JournalEntryCard title={item.title || ""} content={item.content} id={item.id} />
                 )}
                 keyExtractor={(item) => item.id.toString()}
             />

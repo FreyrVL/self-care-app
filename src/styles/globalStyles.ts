@@ -155,4 +155,10 @@ export const globalStyles = StyleSheet.create({
   bold: {
     fontWeight: '600',
   },
+
+  // Gaps for spacing
+  gapSm: {
+    flex: 1,
+    gap: spacing.sm
+  }
 });
