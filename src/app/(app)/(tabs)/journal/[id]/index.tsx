@@ -10,36 +10,52 @@ import { colors, radii, spacing, typography } from "@/theme";
 import { JournalEntry } from "@/types/journal";
 import { useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { StyleSheet, Text } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { StyleSheet, Text, View } from "react-native";
 
 export default function JournalEntryDetails() {
     const { session } = useAuth();
     const userId = session?.user.id;
     const [journalEntry, setJournalEntry] = useState<JournalEntry>();
     const { id } = useLocalSearchParams<{ id: string }>();
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
         if (!userId) return;
-
         const fetchEntry = async () => {
             try {
                 const data = await getJournalEntry(userId, id);
                 setJournalEntry(data);
             } catch (error) {
+                setError("Failed to fetch journal entry");
                 console.error("Failed to fetch entry:", error);
             }
         };
 
+        setIsLoading(true);
         fetchEntry();
-    }, [userId]);
+        setIsLoading(false);
+
+    }, [userId, id]);
+
+    var entryCreatedAt: Date;
+    var dateString = "";
+
+    if (journalEntry) {
+        entryCreatedAt = new Date(journalEntry.created_at);
+        dateString = entryCreatedAt.toLocaleDateString();
+    }
+
     return (
         <ScreenContainer>
             <ScreenHeader title="Journal entry" variant="page" leftAction={<BackButton />} rightAction={<MoreMenu />} />
-            <SafeAreaView style={[styles.container]}>
-                <Text style={styles.title}>{journalEntry?.title}</Text>
+            <View style={styles.container}>
+                {journalEntry?.title && (
+                    <Text style={styles.title}>{journalEntry?.title}</Text>
+                )}
+                <Text style={styles.smallText}>{dateString}</Text>
                 <Text style={styles.content}>{journalEntry?.content}</Text>
-            </SafeAreaView>
+            </View>
         </ScreenContainer>
     );
 }
@@ -58,5 +74,9 @@ const styles = StyleSheet.create({
     },
     content: {
         ...typography.bodySmall
+    },
+    smallText: {
+        ...typography.label,
+        color: colors.textSecondary
     }
 });

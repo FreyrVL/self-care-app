@@ -15,6 +15,8 @@ export default function JournalScreen() {
     const { session } = useAuth();
     const userId = session?.user.id;
     const [journalEntries, setJournalEntries] = useState<JournalEntry[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
+    const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
         if (!userId) return;
@@ -24,23 +26,28 @@ export default function JournalScreen() {
                 const data = await getJournalEntries(userId);
                 setJournalEntries(data);
             } catch (error) {
+                setError("Failed to fetch journal entries.");
                 console.error("Failed to fetch entries:", error);
             }
         };
 
+        setIsLoading(true);
         fetchEntries();
+        setIsLoading(false);
+
     }, [userId]);
 
     return (
-        <ScreenContainer>
+        <ScreenContainer scrollable={false}>
             <ScreenHeader title="Journal" variant="page" rightAction={<AddButton />} />
             <FlatList
+                showsVerticalScrollIndicator={false}
                 contentContainerStyle={{
                     gap: spacing.md
                 }}
                 data={journalEntries}
                 renderItem={({ item }) => (
-                    <JournalEntryCard title={item.title || ""} content={item.content} id={item.id} />
+                    <JournalEntryCard entry={item} />
                 )}
                 keyExtractor={(item) => item.id.toString()}
             />
