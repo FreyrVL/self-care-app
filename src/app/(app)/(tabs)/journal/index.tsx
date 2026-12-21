@@ -9,8 +9,9 @@ import { getJournalEntries } from "@/services/journalService";
 import { globalStyles } from "@/styles/globalStyles";
 import { colors, spacing } from "@/theme";
 import { JournalEntry } from "@/types/journal";
+import { Link } from "expo-router";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, FlatList, Text, View } from "react-native";
+import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function JournalScreen() {
     const { session } = useAuth();
@@ -55,7 +56,7 @@ export default function JournalScreen() {
                 )
             }
             {
-                !isLoading && (
+                !isLoading && !error && journalEntries.length !== 0 && (
                     <FlatList
                         showsVerticalScrollIndicator={false}
                         contentContainerStyle={{
@@ -69,7 +70,37 @@ export default function JournalScreen() {
                     />
                 )
             }
+            {
+                journalEntries.length === 0 && (
+                    <View style={styles.container}>
+                        <Text style={styles.infoText}>You have no journal entries yet!<br />
+                            Create your first one using the button below and it will show up here.
+                        </Text>
+                        <Link href={{
+                            pathname: "/(app)/(tabs)/journal/create",
+                        }}>
+                            <Pressable style={[globalStyles.button, globalStyles.buttonPrimary]}>
+                                <Text>
+                                    New journal entry
+                                </Text>
+                            </Pressable>
+                        </Link>
+                    </View>
+                )
+            }
 
         </ScreenContainer>
     );
 }
+
+const styles = StyleSheet.create({
+    container: {
+        padding: spacing.sm,
+        gap: spacing.lg
+    },
+    infoText: {
+        lineHeight: 20,
+        width: '80%',
+        alignSelf: 'center'
+    }
+});

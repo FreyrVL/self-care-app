@@ -65,7 +65,7 @@ export default function JournalEntryDetails() {
                 )
             }
             {
-                !isLoading && (
+                !isLoading && !error && (
                     <View style={styles.container}>
                         {journalEntry?.title && (
                             <Text style={styles.title}>{journalEntry?.title}</Text>
