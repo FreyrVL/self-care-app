@@ -6,10 +6,11 @@ import AddButton from "@/components/ui/AddButton";
 import JournalEntryCard from "@/components/ui/JournalEntryCard";
 import { useAuth } from "@/contexts/AuthContext";
 import { getJournalEntries } from "@/services/journalService";
-import { spacing } from "@/theme";
+import { globalStyles } from "@/styles/globalStyles";
+import { colors, spacing } from "@/theme";
 import { JournalEntry } from "@/types/journal";
 import { useEffect, useState } from "react";
-import { FlatList } from "react-native";
+import { ActivityIndicator, FlatList, Text, View } from "react-native";
 
 export default function JournalScreen() {
     const { session } = useAuth();
@@ -43,17 +44,32 @@ export default function JournalScreen() {
     return (
         <ScreenContainer scrollable={false}>
             <ScreenHeader title="Journal" variant="page" rightAction={<AddButton />} />
-            <FlatList
-                showsVerticalScrollIndicator={false}
-                contentContainerStyle={{
-                    gap: spacing.md
-                }}
-                data={journalEntries}
-                renderItem={({ item }) => (
-                    <JournalEntryCard entry={item} />
-                )}
-                keyExtractor={(item) => item.id.toString()}
-            />
+            {error && (
+                <View style={globalStyles.errorContainer}>
+                    <Text style={globalStyles.errorText}>{error}</Text>
+                </View>
+            )}
+            {
+                isLoading && (
+                    <ActivityIndicator size={'large'} color={colors.primary} />
+                )
+            }
+            {
+                !isLoading && (
+                    <FlatList
+                        showsVerticalScrollIndicator={false}
+                        contentContainerStyle={{
+                            gap: spacing.md
+                        }}
+                        data={journalEntries}
+                        renderItem={({ item }) => (
+                            <JournalEntryCard entry={item} />
+                        )}
+                        keyExtractor={(item) => item.id.toString()}
+                    />
+                )
+            }
+
         </ScreenContainer>
     );
 }

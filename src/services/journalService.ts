@@ -52,7 +52,7 @@ export async function createJournalEntry(userId: string, journalEntry: CreateJou
 }
 
 
-export async function updateJournalEntry(userId: string, entryId: string, journalEdits: EditJournalEntry): Promise<JournalEntry> {
+export async function editJournalEntry(userId: string, entryId: string, journalEdits: EditJournalEntry): Promise<JournalEntry> {
     const editData: EditJournalEntry = {};
 
     if (journalEdits.content !== undefined) {

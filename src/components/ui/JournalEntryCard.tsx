@@ -21,7 +21,9 @@ export default function JournalEntryCard({ entry }: CardProps) {
                     {entry.title && (
                         <Text style={styles.title}>{entry.title}</Text>
                     )}
-                    <Text style={styles.content}>{entry.content}</Text>
+                    <Text style={styles.content}
+                        numberOfLines={2}>{entry.content}
+                    </Text>
                     <Text style={styles.smallText}>{dateString}</Text>
                 </Pressable>
             </Link>

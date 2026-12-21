@@ -6,11 +6,12 @@ import BackButton from "@/components/ui/BackButton";
 import MoreMenu from "@/components/ui/MoreMenu";
 import { useAuth } from "@/contexts/AuthContext";
 import { getJournalEntry } from "@/services/journalService";
+import { globalStyles } from "@/styles/globalStyles";
 import { colors, radii, spacing, typography } from "@/theme";
 import { JournalEntry } from "@/types/journal";
 import { useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 
 export default function JournalEntryDetails() {
     const { session } = useAuth();
@@ -53,20 +54,35 @@ export default function JournalEntryDetails() {
     return (
         <ScreenContainer>
             <ScreenHeader title="Journal entry" variant="page" leftAction={<BackButton />} rightAction={<MoreMenu />} />
-            <View style={styles.container}>
-                {journalEntry?.title && (
-                    <Text style={styles.title}>{journalEntry?.title}</Text>
-                )}
-                <Text style={styles.smallText}>{dateString}</Text>
-                <Text style={styles.content}>{journalEntry?.content}</Text>
-            </View>
+            {error && (
+                <View style={globalStyles.errorContainer}>
+                    <Text style={globalStyles.errorText}>{error}</Text>
+                </View>
+            )}
+            {
+                isLoading && (
+                    <ActivityIndicator size={'large'} color={colors.primary} />
+                )
+            }
+            {
+                !isLoading && (
+                    <View style={styles.container}>
+                        {journalEntry?.title && (
+                            <Text style={styles.title}>{journalEntry?.title}</Text>
+                        )}
+                        <Text style={styles.smallText}>{dateString}</Text>
+                        <Text style={styles.content}>{journalEntry?.content}</Text>
+                    </View>
+                )
+            }
+
         </ScreenContainer>
     );
 }
 
 const styles = StyleSheet.create({
     container: {
-        height: '100%',
+        flexGrow: 1,
         gap: spacing.md,
         borderWidth: 2,
         borderColor: colors.border,

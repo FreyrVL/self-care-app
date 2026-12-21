@@ -98,6 +98,11 @@ export const globalStyles = StyleSheet.create({
     alignSelf: 'flex-end',
     textAlign: 'right'
   },
+  errorContainer: {
+    borderWidth: 2,
+    padding: spacing.xs,
+    borderColor: colors.accent,
+  },
   successMessage: {
     marginVertical: 50,
     borderWidth: 1,
