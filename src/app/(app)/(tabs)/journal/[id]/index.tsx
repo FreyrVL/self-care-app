@@ -52,10 +52,10 @@ export default function JournalEntryDetails() {
         dateString = entryCreatedAt.toLocaleDateString();
     }
 
-    function handleEdit(id: string) {
+    function handleEdit() {
         router.push({
             pathname: "/(app)/(tabs)/journal/[id]/edit",
-            params: { id: id },
+            params: { id: journalEntry!.id },
         });
     }
 
