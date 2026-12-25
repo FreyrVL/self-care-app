@@ -3,13 +3,14 @@
 import ScreenContainer from "@/components/layout/ScreenContainer";
 import ScreenHeader from "@/components/layout/ScreenHeader";
 import BackButton from "@/components/ui/BackButton";
+import EditButton from "@/components/ui/EditButton";
 import MoreMenu from "@/components/ui/MoreMenu";
 import { useAuth } from "@/contexts/AuthContext";
 import { getJournalEntry } from "@/services/journalService";
 import { globalStyles } from "@/styles/globalStyles";
 import { colors, radii, spacing, typography } from "@/theme";
 import { JournalEntry } from "@/types/journal";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 
@@ -51,6 +52,13 @@ export default function JournalEntryDetails() {
         dateString = entryCreatedAt.toLocaleDateString();
     }
 
+    function handleEdit(id: string) {
+        router.push({
+            pathname: "/(app)/(tabs)/journal/[id]/edit",
+            params: { id: id },
+        });
+    }
+
     return (
         <ScreenContainer>
             <ScreenHeader title="Journal entry" variant="page" leftAction={<BackButton />} rightAction={<MoreMenu />} />
@@ -67,9 +75,15 @@ export default function JournalEntryDetails() {
             {
                 !isLoading && !error && (
                     <View style={styles.container}>
-                        {journalEntry?.title && (
-                            <Text style={styles.title}>{journalEntry?.title}</Text>
-                        )}
+                        <View style={styles.row}>
+                            {journalEntry?.title && (
+                                <Text style={styles.title}>{journalEntry?.title}</Text>
+                            )}
+                            {journalEntry && (
+                                <EditButton onPress={() => { handleEdit(journalEntry?.id) }} />
+                            )
+                            }
+                        </View>
                         <Text style={styles.smallText}>{dateString}</Text>
                         <Text style={styles.content}>{journalEntry?.content}</Text>
                     </View>
@@ -98,5 +112,10 @@ const styles = StyleSheet.create({
     smallText: {
         ...typography.label,
         color: colors.textSecondary
+    },
+    row: {
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between",
     }
 });
