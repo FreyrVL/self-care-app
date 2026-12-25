@@ -80,7 +80,7 @@ export default function JournalEntryDetails() {
                                 <Text style={styles.title}>{journalEntry?.title}</Text>
                             )}
                             {journalEntry && (
-                                <EditButton onPress={() => { handleEdit(journalEntry?.id) }} />
+                                <EditButton onPress={() => { handleEdit() }} />
                             )
                             }
                         </View>
