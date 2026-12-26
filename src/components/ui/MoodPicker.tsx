@@ -1,17 +1,18 @@
 import { colors, radii, spacing, typography } from "@/theme";
+import { Mood } from "@/types/check-in";
 import { Cloud, CloudLightning, CloudRain, CloudSun, Sun } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function MoodPicker() {
 
-    const [mood, setMood] = useState("");
+    const [mood, setMood] = useState<Mood | null>(null);
 
     return (
         <>
             <View style={styles.moodpicker}>
-                <Pressable style={styles.mood} onPress={() => { setMood("very low") }}>
-                    <CloudLightning style={[styles.moodIcon, mood === "very low" && styles.selectedMood]} size={20} color={colors.text} />
+                <Pressable style={styles.mood} onPress={() => { setMood("very_low") }}>
+                    <CloudLightning style={[styles.moodIcon, mood === "very_low" && styles.selectedMood]} size={20} color={colors.text} />
                     <Text style={styles.moodText}>Very low</Text>
                 </Pressable>
                 <Pressable style={styles.mood} onPress={() => { setMood("low") }}>
@@ -26,8 +27,8 @@ export default function MoodPicker() {
                     <CloudSun style={[styles.moodIcon, mood === "good" && styles.selectedMood]} size={20} color={colors.text} />
                     <Text style={styles.moodText}>Good</Text>
                 </Pressable>
-                <Pressable style={styles.mood} onPress={() => { setMood("very good") }}>
-                    <Sun style={[styles.moodIcon, mood === "very good" && styles.selectedMood]} size={20} color={colors.text} />
+                <Pressable style={styles.mood} onPress={() => { setMood("very_good") }}>
+                    <Sun style={[styles.moodIcon, mood === "very_good" && styles.selectedMood]} size={20} color={colors.text} />
                     <Text style={styles.moodText}>Very good</Text>
                 </Pressable>
             </View>
