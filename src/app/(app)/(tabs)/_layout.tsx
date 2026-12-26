@@ -72,6 +72,7 @@ export default function TabsLayout() {
                 name="journal"
                 options={{
                     title: 'Journal',
+                    popToTopOnBlur: true,
                     tabBarIcon: ({ focused, color }) => (
                         <View style={[
                             styles.iconContainer,

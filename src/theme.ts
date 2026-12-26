@@ -1,5 +1,5 @@
 import type { TextStyle } from 'react-native';
- 
+
 export const typography = {
   display: {
     fontFamily: 'Lora_400Regular',
@@ -51,38 +51,40 @@ export const typography = {
 } satisfies Record<string, TextStyle>;
 
 export const colors = {
-    primary: '#85866A',
-    secondary: '#A4797D',
-    background: '#F9E5DC',
-    backgroundAlt: '#fff6f1',
-    text: '#4B3439',
-    textSecondary: '#775D59',
-    border: '#CFA292',
-    accent: '#D99A45',
+  primary: '#85866A',
+  secondary: '#A4797D',
+  background: '#F9E5DC',
+  backgroundAlt: '#fff6f1',
+  text: '#4B3439',
+  textSecondary: '#775D59',
+  border: '#CFA292',
+  accent: '#D99A45',
+  error: '#A52A2A',
+  success: '#4F7942'
 }
 
 // Values for spacing, expressed in dp and always multiples of 4
 // Used for padding, margin, gap, ...
 export const spacing = {
-    xs: 4,
-    sm: 8,
-    md: 12,
-    base: 16,
-    lg: 20,
-    xl: 24,
-    xxl: 28,
-    xxxl: 32
+  xs: 4,
+  sm: 8,
+  md: 12,
+  base: 16,
+  lg: 20,
+  xl: 24,
+  xxl: 28,
+  xxxl: 32
 }
 
 // Values for the radius of buttons, cards, ... 
 export const radii = {
-    sm: 12,
-    md: 20,
-    lg: 28,
-    full: 999 // Completely rounded (circles, pill buttons)
+  sm: 12,
+  md: 20,
+  lg: 28,
+  full: 999 // Completely rounded (circles, pill buttons)
 }
 
 export const shadows = {
-    // TO DO
+  // TO DO
 }
 
