@@ -1,5 +1,5 @@
 import { colors, radii, spacing, typography } from "@/theme";
-import { Href } from "expo-router";
+import { Href, router } from "expo-router";
 import { ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
@@ -10,7 +10,10 @@ type IconCardProps = {
 }
 export default function IconCard({ title, icon, link }: IconCardProps) {
     return (
-        <Pressable style={styles.card}>
+        <Pressable style={styles.card}
+            onPress={() => {
+                router.navigate(link)
+            }}>
             <View style={styles.cardIcon}>{icon}</View>
             <Text style={styles.cardTitle}>{title}</Text>
         </Pressable>
