@@ -4,12 +4,40 @@ import ScreenContainer from "@/components/layout/ScreenContainer";
 import ScreenHeader from "@/components/layout/ScreenHeader";
 import BackButton from "@/components/ui/BackButton";
 import MoodPicker from "@/components/ui/MoodPicker";
+import NumberPicker from "@/components/ui/NumberPicker";
+import { spacing, typography } from "@/theme";
+import { StyleSheet, Text, View } from "react-native";
 
 export default function CheckInScreen() {
     return (
         <ScreenContainer>
             <ScreenHeader title="Check-in" variant="detail" leftAction={<BackButton />} />
-            <MoodPicker />
+            <View style={styles.checkinForm}>
+                <View style={styles.category}>
+                    <Text style={styles.categoryTitle}>Mood</Text>
+                    <MoodPicker key={"mood"} />
+                </View>
+                <View style={styles.category}>
+                    <Text style={styles.categoryTitle}>Energy</Text>
+                    <NumberPicker key={"energy"} />
+                </View>
+                <View style={styles.category}>
+                    <Text style={styles.categoryTitle}>Physical wellbeing</Text>
+                    <NumberPicker key={"wellbeing"} />
+                </View>
+            </View>
         </ScreenContainer>
     );
 }
+
+const styles = StyleSheet.create({
+    checkinForm: {
+        gap: spacing.sm
+    },
+    categoryTitle: {
+        ...typography.heading3
+    },
+    category: {
+        gap: spacing.xs
+    }
+});
