@@ -1,10 +1,100 @@
-import { Ellipsis } from "lucide-react-native";
-import { Pressable } from "react-native";
+
+import { colors, radii, spacing, typography } from "@/theme";
+import { Ellipsis, X } from "lucide-react-native";
+import { useState } from "react";
+import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function MoreMenu() {
+    const [menuVisible, setMenuVisible] = useState(false);
+
+    function closeMenu() {
+        setMenuVisible(false);
+    }
+
     return (
-        <Pressable>
-            <Ellipsis size={20} />
-        </Pressable>
+        <>
+            {/* More menu button to open menu */}
+            {!menuVisible && (
+                <Pressable onPress={() => setMenuVisible(true)}>
+                    <Ellipsis size={20} color={colors.text} />
+                </Pressable>
+            )}
+
+            <Modal
+                animationType="fade"
+                transparent={true}
+                visible={menuVisible}
+                onRequestClose={closeMenu}
+            >
+                <View style={styles.menuModal}>
+                    {/* Invisible backdrop to darken screen when menu open & to close menu if tapped */}
+                    <Pressable
+                        onPress={closeMenu}
+                        style={styles.invisibleBackdrop}
+                    />
+
+                    {/* Menu box with more menu options */}
+                    <View style={styles.menu}>
+                        <View style={styles.menuHeader}>
+                            <Text style={styles.menuTitle}>
+                                More options
+                            </Text>
+
+                            <Pressable onPress={closeMenu}>
+                                <X size={20} color={colors.text} />
+                            </Pressable>
+                        </View>
+
+                        <View style={styles.divider} />
+
+                        <Text style={styles.menuText}>
+                            More options coming soon
+                        </Text>
+                    </View>
+                </View>
+            </Modal>
+        </>
     );
 }
+
+const styles = StyleSheet.create({
+    menuModal: {
+        flex: 1,
+    },
+    invisibleBackdrop: {
+        ...StyleSheet.absoluteFill,
+        backgroundColor: "rgba(72, 57, 57, 0.15)",
+    },
+    menu: {
+        position: "absolute",
+        top: spacing.xl,
+        right: spacing.sm,
+        backgroundColor: colors.background,
+        borderWidth: 2,
+        borderRadius: radii.sm,
+        borderColor: colors.border,
+        padding: spacing.md,
+        width: 220,
+        elevation: 6,
+    },
+    menuHeader: {
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between",
+    },
+    menuTitle: {
+        ...typography.heading3,
+        fontSize: 14,
+        fontWeight: '600',
+        color: colors.text,
+    },
+    divider: {
+        height: 1,
+        backgroundColor: colors.border,
+        marginVertical: spacing.sm,
+    },
+    menuText: {
+        ...typography.bodySmall,
+        color: colors.text,
+    },
+});

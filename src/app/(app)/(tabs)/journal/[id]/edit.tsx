@@ -26,11 +26,10 @@ export default function JournalEntryEdit() {
 
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
+
     const [journalEntry, setJournalEntry] = useState<JournalEntry | undefined>(undefined);
-    //const [saveDisabled, setSaveDisabled] = useState(false);
     const saveDisabled = content.trim().length === 0;
     const [error, setError] = useState<string | null>(null);
-
 
     async function handleSave() {
         if (!userId || !content.trim()) {
@@ -70,7 +69,6 @@ export default function JournalEntryEdit() {
                 const data = await getJournalEntry(userId!, id);
                 setJournalEntry(data);
 
-                setJournalEntry(data);
                 setTitle(data.title ?? '');
                 setContent(data.content);
 
