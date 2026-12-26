@@ -43,7 +43,7 @@ export default function JournalEntryCreate() {
             const createdEntry = await createJournalEntry(userId, journalEntry);
 
             if (createdEntry) {
-                router.dismissTo("/(app)/(tabs)/journal");
+                router.navigate("/(app)/(tabs)/journal");
             }
         }
         catch (error) {
@@ -61,7 +61,7 @@ export default function JournalEntryCreate() {
                 <ScreenHeader
                     title="New journal entry"
                     variant="page"
-                    leftAction={<BackButton />}
+                    leftAction={<BackButton fallBackRoute={"/(app)/(tabs)/journal"} />}
                     rightAction={<SaveButton onPress={handleSave} isSubmitting={isSubmitting} disabled={saveDisabled} />}
                 />
 

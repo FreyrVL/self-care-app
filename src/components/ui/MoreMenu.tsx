@@ -3,12 +3,38 @@ import { colors, radii, spacing, typography } from "@/theme";
 import { Ellipsis, X } from "lucide-react-native";
 import { useState } from "react";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
+import DeleteButton from "./DeleteButton";
+import DeleteConfirmation from "./DeleteConfirmation";
 
-export default function MoreMenu() {
+type MoreMenuProps = {
+    // Let the parent screen handle the deletion
+    onDelete: () => void;
+}
+
+export default function MoreMenu({ onDelete }: MoreMenuProps) {
     const [menuVisible, setMenuVisible] = useState(false);
+    const [deleteDialogVisible, setDeleteDialogVisible] = useState(false);
 
     function closeMenu() {
+        // Close the more menu
         setMenuVisible(false);
+    }
+
+    function handleDelete() {
+        // Close the more menu so we have one modal open at a time
+        setMenuVisible(false);
+        // Open the delete confirm modal
+        setDeleteDialogVisible(true);
+    }
+    function cancelDelete() {
+        // Close the delete confirm modal
+        setDeleteDialogVisible(false);
+    }
+    function confirmDelete() {
+        // Close the delete confirm modal
+        setDeleteDialogVisible(false);
+        // Let the parent handle the confirmed deletion
+        onDelete();
     }
 
     return (
@@ -47,12 +73,22 @@ export default function MoreMenu() {
 
                         <View style={styles.divider} />
 
+                        <DeleteButton onPress={handleDelete} />
+
                         <Text style={styles.menuText}>
                             More options coming soon
                         </Text>
                     </View>
                 </View>
             </Modal>
+            {
+                deleteDialogVisible && (
+                    <DeleteConfirmation typeOfDeletion={"journal"}
+                        visible={true}
+                        onCancel={cancelDelete}
+                        onConfirm={confirmDelete} />
+                )
+            }
         </>
     );
 }

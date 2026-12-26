@@ -6,7 +6,7 @@ import BackButton from "@/components/ui/BackButton";
 import EditButton from "@/components/ui/EditButton";
 import MoreMenu from "@/components/ui/MoreMenu";
 import { useAuth } from "@/contexts/AuthContext";
-import { getJournalEntry } from "@/services/journalService";
+import { deleteJournalEntry, getJournalEntry } from "@/services/journalService";
 import { globalStyles } from "@/styles/globalStyles";
 import { colors, radii, spacing, typography } from "@/theme";
 import { JournalEntry } from "@/types/journal";
@@ -59,9 +59,26 @@ export default function JournalEntryDetails() {
         });
     }
 
+    async function handleDelete() {
+        if (!userId || !journalEntry) return
+
+        try {
+            await deleteJournalEntry(userId!, journalEntry!.id);
+            router.navigate("/(app)/(tabs)/journal");
+        }
+        catch (error) {
+            setError("Failed to delete the journal entry");
+            console.error("Failed to delete the journal entry: ", error);
+        }
+    }
+
+    function handleBack() {
+        router.dismissTo("/(app)/(tabs)/journal");
+    }
+
     return (
         <ScreenContainer>
-            <ScreenHeader title="Journal entry" variant="page" leftAction={<BackButton />} rightAction={<MoreMenu />} />
+            <ScreenHeader title="Journal entry" variant="page" leftAction={<BackButton fallBackRoute={"/(app)/(tabs)/journal"} />} rightAction={<MoreMenu onDelete={handleDelete} />} />
             {error && (
                 <View style={globalStyles.errorContainer}>
                     <Text style={globalStyles.errorText}>{error}</Text>

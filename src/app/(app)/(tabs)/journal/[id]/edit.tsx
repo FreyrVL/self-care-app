@@ -83,13 +83,17 @@ export default function JournalEntryEdit() {
         fetchEntry();
     }, [userId, id]);
 
+    function handleBack() {
+        router.dismissTo("/(app)/(tabs)/journal");
+    }
+
     return (
         <ScreenContainer>
             <View style={styles.screenContent}>
                 <ScreenHeader
                     title="Edit journal entry"
                     variant="page"
-                    leftAction={<BackButton />}
+                    leftAction={<BackButton fallBackRoute={"/(app)/(tabs)/journal"} />}
                     rightAction={<SaveButton onPress={handleSave} isSubmitting={isSubmitting} disabled={saveDisabled} />}
                 />
 
