@@ -64,16 +64,12 @@ export default function JournalEntryDetails() {
 
         try {
             await deleteJournalEntry(userId!, journalEntry!.id);
-            router.navigate("/(app)/(tabs)/journal");
+            router.dismissTo("/(app)/(tabs)/journal");
         }
         catch (error) {
             setError("Failed to delete the journal entry");
             console.error("Failed to delete the journal entry: ", error);
         }
-    }
-
-    function handleBack() {
-        router.dismissTo("/(app)/(tabs)/journal");
     }
 
     return (

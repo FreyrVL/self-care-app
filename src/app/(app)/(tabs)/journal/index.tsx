@@ -9,8 +9,8 @@ import { getJournalEntries } from "@/services/journalService";
 import { globalStyles } from "@/styles/globalStyles";
 import { colors, spacing } from "@/theme";
 import { JournalEntry } from "@/types/journal";
-import { Link, router } from "expo-router";
-import { useEffect, useState } from "react";
+import { Link, router, useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function JournalScreen() {
@@ -20,27 +20,29 @@ export default function JournalScreen() {
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
-    useEffect(() => {
-        if (!userId) return;
-        setError(null);
+    // Refetch journal items after a router.dismissTo (replacing useEffect)
+    useFocusEffect(
+        useCallback(() => {
+            if (!userId) return;
 
-        const fetchEntries = async () => {
-            try {
-                const data = await getJournalEntries(userId);
-                setJournalEntries(data);
-            } catch (error) {
-                setError("Failed to fetch journal entries.");
-                console.error("Failed to fetch entries:", error);
+            async function fetchEntries() {
+                try {
+                    setIsLoading(true);
+                    setError(null);
+
+                    const data = await getJournalEntries(userId!);
+                    setJournalEntries(data);
+                } catch (error) {
+                    setError("Failed to fetch journal entries");
+                    console.error("Failed to fetch journal entries:", error);
+                } finally {
+                    setIsLoading(false);
+                }
             }
-            finally {
-                setIsLoading(false);
-            }
-        };
 
-        setIsLoading(true);
-        fetchEntries();
-
-    }, [userId]);
+            fetchEntries();
+        }, [userId])
+    );
 
     function redirectCreate() {
         router.push("/(app)/(tabs)/journal/create")

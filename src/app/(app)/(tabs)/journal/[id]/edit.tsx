@@ -83,10 +83,6 @@ export default function JournalEntryEdit() {
         fetchEntry();
     }, [userId, id]);
 
-    function handleBack() {
-        router.dismissTo("/(app)/(tabs)/journal");
-    }
-
     return (
         <ScreenContainer>
             <View style={styles.screenContent}>

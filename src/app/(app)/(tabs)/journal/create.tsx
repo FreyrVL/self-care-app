@@ -27,7 +27,6 @@ export default function JournalEntryCreate() {
     const saveDisabled = content.trim().length === 0;
     const [error, setError] = useState<string | null>(null);
 
-
     async function handleSave() {
         if (!userId || !content.trim()) {
             return;
@@ -43,7 +42,7 @@ export default function JournalEntryCreate() {
             const createdEntry = await createJournalEntry(userId, journalEntry);
 
             if (createdEntry) {
-                router.navigate("/(app)/(tabs)/journal");
+                router.dismissTo("/(app)/(tabs)/journal");
             }
         }
         catch (error) {
