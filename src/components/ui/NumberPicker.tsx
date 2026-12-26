@@ -10,7 +10,7 @@ export default function NumberPicker() {
         <>
             <View style={styles.numberpicker}>
                 {numberOptions.map((option) => (
-                    <Pressable style={styles.number} onPress={() => { setNumber(option) }}>
+                    <Pressable key={option} style={styles.number} onPress={() => { setNumber(option) }}>
                         <Text style={[styles.numberText, number === option && styles.selectedNumber]}>{option}</Text>
                     </Pressable>
                 ))}

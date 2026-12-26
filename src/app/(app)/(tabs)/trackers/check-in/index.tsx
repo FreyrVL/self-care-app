@@ -5,6 +5,7 @@ import ScreenHeader from "@/components/layout/ScreenHeader";
 import BackButton from "@/components/ui/BackButton";
 import MoodPicker from "@/components/ui/MoodPicker";
 import NumberPicker from "@/components/ui/NumberPicker";
+import TagInput from "@/components/ui/TagInput";
 import { spacing, typography } from "@/theme";
 import { StyleSheet, Text, View } from "react-native";
 
@@ -14,16 +15,20 @@ export default function CheckInScreen() {
             <ScreenHeader title="Check-in" variant="detail" leftAction={<BackButton />} />
             <View style={styles.checkinForm}>
                 <View style={styles.category}>
+                    <Text style={styles.categoryTitle}>How are you feeling?</Text>
+                    <TagInput />
+                </View>
+                <View style={styles.category}>
                     <Text style={styles.categoryTitle}>Mood</Text>
-                    <MoodPicker key={"mood"} />
+                    <MoodPicker />
                 </View>
                 <View style={styles.category}>
                     <Text style={styles.categoryTitle}>Energy</Text>
-                    <NumberPicker key={"energy"} />
+                    <NumberPicker />
                 </View>
                 <View style={styles.category}>
                     <Text style={styles.categoryTitle}>Physical wellbeing</Text>
-                    <NumberPicker key={"wellbeing"} />
+                    <NumberPicker />
                 </View>
             </View>
         </ScreenContainer>

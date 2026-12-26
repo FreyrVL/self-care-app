@@ -4,6 +4,9 @@ import { Activity, BookOpen, Gift, House } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import '../../../../global.css';
+
+
 export default function TabsLayout() {
     const insets = useSafeAreaInsets();
     return (
