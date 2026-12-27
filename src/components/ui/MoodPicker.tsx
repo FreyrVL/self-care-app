@@ -12,23 +12,33 @@ export default function MoodPicker() {
         <>
             <View style={styles.moodpicker}>
                 <Pressable style={styles.mood} onPress={() => { setMood("very_low") }}>
-                    <CloudLightning style={[styles.moodIcon, mood === "very_low" && styles.selectedMood]} size={20} color={colors.text} />
+                    <View style={[styles.moodIcon, mood === "very_low" && styles.selectedMood]}>
+                        <CloudLightning />
+                    </View>
                     <Text style={styles.moodText}>Very low</Text>
                 </Pressable>
                 <Pressable style={styles.mood} onPress={() => { setMood("low") }}>
-                    <CloudRain style={[styles.moodIcon, mood === "low" && styles.selectedMood]} size={20} color={colors.text} />
+                    <View style={[styles.moodIcon, mood === "low" && styles.selectedMood]}>
+                        <CloudRain />
+                    </View>
                     <Text style={styles.moodText}>Low</Text>
                 </Pressable>
                 <Pressable style={styles.mood} onPress={() => { setMood("okay") }}>
-                    <Cloud style={[styles.moodIcon, mood === "okay" && styles.selectedMood]} size={20} color={colors.text} />
+                    <View style={[styles.moodIcon, mood === "okay" && styles.selectedMood]}>
+                        <Cloud />
+                    </View>
                     <Text style={styles.moodText}>Okay</Text>
                 </Pressable>
                 <Pressable style={styles.mood} onPress={() => { setMood("good") }}>
-                    <CloudSun style={[styles.moodIcon, mood === "good" && styles.selectedMood]} size={20} color={colors.text} />
+                    <View style={[styles.moodIcon, mood === "good" && styles.selectedMood]}>
+                        <CloudSun />
+                    </View>
                     <Text style={styles.moodText}>Good</Text>
                 </Pressable>
                 <Pressable style={styles.mood} onPress={() => { setMood("very_good") }}>
-                    <Sun style={[styles.moodIcon, mood === "very_good" && styles.selectedMood]} size={20} color={colors.text} />
+                    <View style={[styles.moodIcon, mood === "very_good" && styles.selectedMood]}>
+                        <Sun />
+                    </View>
                     <Text style={styles.moodText}>Very good</Text>
                 </Pressable>
             </View>
@@ -62,6 +72,6 @@ const styles = StyleSheet.create({
     },
     selectedMood: {
         backgroundColor: colors.primary,
-        color: colors.background
+        borderRadius: radii.sm
     }
 });
