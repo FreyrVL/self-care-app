@@ -2,7 +2,7 @@ import { colors, radii, spacing, typography } from "@/theme";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 type NumberPickerProps = {
-    value: number | null,
+    value: number | undefined,
     onChange: (number: number) => void
 }
 

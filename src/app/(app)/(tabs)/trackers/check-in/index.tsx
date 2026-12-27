@@ -7,21 +7,52 @@ import MoodPicker from "@/components/ui/MoodPicker";
 import NumberPicker from "@/components/ui/NumberPicker";
 import TagInput from "@/components/ui/TagInput";
 import { useAuth } from "@/contexts/AuthContext";
+import { createCheckin } from "@/services/checkinService";
 import { colors, radii, spacing, typography } from "@/theme";
-import { Mood } from "@/types/check-in";
+import { CreateCheckIn, Mood } from "@/types/check-in";
+import { router } from "expo-router";
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function CheckInScreen() {
     const { session } = useAuth();
+    const userId = session?.user.id;
+
     const [emotions, setEmotions] = useState<string[]>([]);
-    const [mood, setMood] = useState<Mood | null>(null);
-    const [energy, setEnergy] = useState<number | null>(null);
-    const [stress, setStress] = useState<number | null>(null);
-    const [wellbeing, setWellbeing] = useState<number | null>(null);
+    const [mood, setMood] = useState<Mood | undefined>();
+    const [energy, setEnergy] = useState<number | undefined>();
+    const [stress, setStress] = useState<number | undefined>();
+    const [wellbeing, setWellbeing] = useState<number | undefined>();
 
-    function handleCheckin() {
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [error, setError] = useState<string | null>(null);
 
+
+    async function handleCheckin() {
+        if (!userId || emotions.length == 0 || !mood || !stress || !wellbeing || !energy) {
+            return
+        }
+
+        setIsSubmitting(true);
+
+        try {
+            const createCheckinData: CreateCheckIn = {
+                mood: mood,
+                emotions: emotions,
+                energy: energy,
+                stress: stress,
+                physical_wellbeing: wellbeing
+            }
+            const data = await createCheckin(userId, createCheckinData);
+            if (data) { router.dismissTo("/(app)/(tabs)/trackers/check-in/history") };
+        }
+        catch (error) {
+            console.log("Error creating a new check-in: ", error);
+            throw error;
+        }
+        finally {
+            setIsSubmitting(false);
+        }
     }
 
     return (

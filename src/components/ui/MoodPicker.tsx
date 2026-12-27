@@ -4,7 +4,7 @@ import { Cloud, CloudLightning, CloudRain, CloudSun, Sun } from "lucide-react-na
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 type TagInputProps = {
-    value: string | null,
+    value: string | undefined,
     onChange: (mood: Mood) => void
 }
 
