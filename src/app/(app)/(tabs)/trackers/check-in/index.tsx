@@ -8,15 +8,17 @@ import NumberPicker from "@/components/ui/NumberPicker";
 import TagInput from "@/components/ui/TagInput";
 import { useAuth } from "@/contexts/AuthContext";
 import { colors, radii, spacing, typography } from "@/theme";
+import { Mood } from "@/types/check-in";
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function CheckInScreen() {
     const { session } = useAuth();
     const [emotions, setEmotions] = useState<string[]>([]);
-    const [energy, setEnergy] = useState();
-    const [stress, setStress] = useState();
-    const [wellbeing, setWellbeing] = useState();
+    const [mood, setMood] = useState<Mood | null>(null);
+    const [energy, setEnergy] = useState<number | null>(null);
+    const [stress, setStress] = useState<number | null>(null);
+    const [wellbeing, setWellbeing] = useState<number | null>(null);
 
     function handleCheckin() {
 
@@ -33,22 +35,22 @@ export default function CheckInScreen() {
                 </View>
                 <View style={styles.category}>
                     <Text style={styles.categoryTitle}>Mood</Text>
-                    <MoodPicker />
+                    <MoodPicker value={mood} onChange={setMood} />
                 </View>
                 <View style={styles.category}>
                     <Text style={styles.categoryTitle}>Energy</Text>
-                    <NumberPicker />
+                    <NumberPicker value={energy} onChange={setEnergy} />
                 </View>
                 <View style={styles.category}>
                     <Text style={styles.categoryTitle}>Stress</Text>
-                    <NumberPicker />
+                    <NumberPicker value={stress} onChange={setStress} />
                 </View>
                 <View style={styles.category}>
                     <Text style={styles.categoryTitle}>Physical wellbeing</Text>
-                    <NumberPicker />
+                    <NumberPicker value={wellbeing} onChange={setWellbeing} />
                 </View>
 
-                <Pressable style={styles.checkinButton}>
+                <Pressable style={styles.checkinButton} onPress={handleCheckin}>
                     <Text style={styles.buttonText}>Check-in</Text>
                 </Pressable>
             </View>
