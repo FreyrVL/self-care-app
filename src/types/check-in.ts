@@ -21,10 +21,10 @@ export interface CheckIn {
 
 export interface CreateCheckIn {
     mood: Mood;
-    emotions?: string[];
-    energy?: number;
-    stress?: number;
-    physical_wellbeing?: number;
+    emotions: string[];
+    energy: number;
+    stress: number;
+    physical_wellbeing: number;
 }
 
 
