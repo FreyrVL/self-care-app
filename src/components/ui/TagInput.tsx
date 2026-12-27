@@ -3,8 +3,13 @@ import { X } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View, } from "react-native";
 
-export default function TagInput() {
-    const [tags, setTags] = useState<string[]>([]);
+type TagInputProps = {
+    value: string[],
+    onChange: (tags: string[]) => void
+}
+
+export default function TagInput({ value, onChange }: TagInputProps) {
+    //const [tags, setTags] = useState<string[]>([]);
     const [inputText, setInputText] = useState("");
 
     function addTag() {
@@ -14,7 +19,7 @@ export default function TagInput() {
         if (!newTag) return;
 
         // don't allow duplicate tags (case-insensitive)
-        const tagExists = tags.some(
+        const tagExists = value.some(
             tag => tag.toLowerCase() === newTag.toLowerCase()
         );
 
@@ -25,15 +30,12 @@ export default function TagInput() {
         }
 
         // add the new tag to the existing tags & clear input field
-        setTags(currentTags => [...currentTags, newTag]);
+        onChange([...value, newTag]);
         setInputText("");
     }
 
     function removeTag(tagToRemove: string) {
-        // if tag is found, filter it out to remove it
-        setTags(currentTags =>
-            currentTags.filter(tag => tag !== tagToRemove)
-        );
+        onChange(value.filter(tag => tag !== tagToRemove));
     }
 
     function handleTextChange(text: string) {
@@ -42,12 +44,12 @@ export default function TagInput() {
             const newTag = text.trim();
 
             if (newTag) {
-                const alreadyExists = tags.some(
+                const alreadyExists = value.some(
                     tag => tag.toLowerCase() === newTag.toLowerCase()
                 );
 
                 if (!alreadyExists) {
-                    setTags(currentTags => [...currentTags, newTag]);
+                    onChange([...value, newTag]);
                 }
             }
 
@@ -61,7 +63,7 @@ export default function TagInput() {
     return (
         <View style={styles.container}>
             <View style={styles.tagContainer}>
-                {tags.map(tag => (
+                {value.map(tag => (
                     <View key={tag} style={styles.tag}>
                         <Text style={styles.tagText}>{tag}</Text>
                         <Pressable

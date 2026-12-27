@@ -8,10 +8,19 @@ import NumberPicker from "@/components/ui/NumberPicker";
 import TagInput from "@/components/ui/TagInput";
 import { useAuth } from "@/contexts/AuthContext";
 import { colors, radii, spacing, typography } from "@/theme";
+import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function CheckInScreen() {
     const { session } = useAuth();
+    const [emotions, setEmotions] = useState<string[]>([]);
+    const [energy, setEnergy] = useState();
+    const [stress, setStress] = useState();
+    const [wellbeing, setWellbeing] = useState();
+
+    function handleCheckin() {
+
+    }
 
     return (
         <ScreenContainer>
@@ -20,7 +29,7 @@ export default function CheckInScreen() {
             <View style={styles.checkinForm}>
                 <View style={styles.category}>
                     <Text style={styles.categoryTitle}>How are you feeling?</Text>
-                    <TagInput />
+                    <TagInput value={emotions} onChange={setEmotions} />
                 </View>
                 <View style={styles.category}>
                     <Text style={styles.categoryTitle}>Mood</Text>
@@ -28,6 +37,10 @@ export default function CheckInScreen() {
                 </View>
                 <View style={styles.category}>
                     <Text style={styles.categoryTitle}>Energy</Text>
+                    <NumberPicker />
+                </View>
+                <View style={styles.category}>
+                    <Text style={styles.categoryTitle}>Stress</Text>
                     <NumberPicker />
                 </View>
                 <View style={styles.category}>
