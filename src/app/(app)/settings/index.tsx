@@ -6,7 +6,7 @@ import BackButton from "@/components/ui/BackButton";
 
 import DateTimePicker from '@expo/ui/community/datetime-picker';
 
-import { StyleSheet, Switch, Text, View } from "react-native";
+import { Platform, StyleSheet, Switch, Text, View } from "react-native";
 
 import { useEffect, useState } from "react";
 
@@ -62,6 +62,18 @@ export default function SettingsScreen() {
         }
     }
 
+    // DateTimePicker for android/ios doesn't show in browser
+    // The app should normally always be used on a mobile device using the installed app,
+    // However this serves as a fallback for web so there can never be no time picker
+    function handleWebTimeChange(e: React.ChangeEvent<HTMLInputElement>) {
+        const [hours, minutes] = e.target.value.split(":").map(Number);
+        if (isNaN(hours) || isNaN(minutes)) return;
+
+        const webtime = new Date(time);
+        webtime.setHours(hours, minutes, 0, 0);
+        handleTimeChange(webtime);
+    }
+
     function handleReminderToggle(value: boolean) {
         setRemindersActive(value);
 
@@ -72,6 +84,7 @@ export default function SettingsScreen() {
             })
         }
     }
+
 
     return (
         <ScreenContainer>
@@ -86,13 +99,21 @@ export default function SettingsScreen() {
                 remindersActive && (
                     <View>
                         <Text style={styles.label}>Pick a reminder time</Text>
-                        <DateTimePicker
-                            value={time}
-                            onValueChange={(event, selectedTime) => {
-                                handleTimeChange(selectedTime);
-                            }}
-                            mode="time"
-                        />
+                        {Platform.OS === "web" ? (
+                            <input
+                                type="time"
+                                value={"20:00"}
+                                onChange={handleWebTimeChange}
+                            />
+                        ) : (
+                            <DateTimePicker
+                                value={time}
+                                onValueChange={() => {
+                                    handleTimeChange(time)
+                                }}
+                                mode="time"
+                            />
+                        )}
                     </View>
                 )
             }
