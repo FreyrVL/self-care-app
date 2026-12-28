@@ -11,7 +11,7 @@ import { Platform, StyleSheet, Switch, Text, View } from "react-native";
 import { useEffect, useState } from "react";
 
 import { getPreferences, savePreferences, UserPreferences } from "@/services/preferencesService";
-import { colors, typography } from "@/theme";
+import { colors, spacing, typography } from "@/theme";
 
 
 export default function SettingsScreen() {
@@ -26,7 +26,13 @@ export default function SettingsScreen() {
     useEffect(() => {
         async function loadSettings() {
             const savedPreferences = await getPreferences();
-            setPreferences(savedPreferences);
+
+            if (savedPreferences) {
+                setPreferences(savedPreferences);
+                setTime(new Date(savedPreferences.dailyReminderTime));
+                setRemindersActive(savedPreferences.dailyReminderEnabled);
+            }
+
             setIsLoading(false);
         }
 
@@ -54,10 +60,13 @@ export default function SettingsScreen() {
 
         setTime(selectedTime);
 
+        const hours = String(selectedTime.getHours()).padStart(2, "0");
+        const minutes = String(selectedTime.getMinutes()).padStart(2, "0");
+
         if (preferences) {
             updatePreferences({
                 ...preferences,
-                dailyReminderTime: selectedTime.toISOString()
+                dailyReminderTime: `${hours}:${minutes}`
             });
         }
     }
@@ -89,34 +98,37 @@ export default function SettingsScreen() {
     return (
         <ScreenContainer>
             <ScreenHeader title="Settings" variant="page" leftAction={<BackButton />} />
-            <View>
-                <Text style={styles.label}>Enable reminders for daily check-in</Text>
-                <Switch value={remindersActive} onValueChange={(value) => {
-                    handleReminderToggle(value);
-                }} />
+            <Text style={styles.categoryTitle}>Daily check-in</Text>
+            <View style={styles.container}>
+                <View style={styles.settingContainer}>
+                    <Text style={styles.label}>Enable reminders for daily check-in</Text>
+                    <Switch value={remindersActive} onValueChange={(value) => {
+                        handleReminderToggle(value);
+                    }} />
+                </View>
+                {
+                    remindersActive && (
+                        <View style={styles.settingContainer}>
+                            <Text style={styles.label}>Pick a reminder time</Text>
+                            {Platform.OS === "web" ? (
+                                <input
+                                    type="time"
+                                    value={"20:00"}
+                                    onChange={handleWebTimeChange}
+                                />
+                            ) : (
+                                <DateTimePicker
+                                    value={time}
+                                    onValueChange={(event, timePicked) => {
+                                        handleTimeChange(timePicked)
+                                    }}
+                                    mode="time"
+                                />
+                            )}
+                        </View>
+                    )
+                }
             </View>
-            {
-                remindersActive && (
-                    <View>
-                        <Text style={styles.label}>Pick a reminder time</Text>
-                        {Platform.OS === "web" ? (
-                            <input
-                                type="time"
-                                value={"20:00"}
-                                onChange={handleWebTimeChange}
-                            />
-                        ) : (
-                            <DateTimePicker
-                                value={time}
-                                onValueChange={() => {
-                                    handleTimeChange(time)
-                                }}
-                                mode="time"
-                            />
-                        )}
-                    </View>
-                )
-            }
 
         </ScreenContainer>
     );
@@ -126,5 +138,19 @@ const styles = StyleSheet.create({
     label: {
         ...typography.label,
         color: colors.text
+    },
+
+    categoryTitle: {
+        ...typography.heading2,
+        color: colors.text
+    },
+
+    container: {
+        flex: 1,
+        gap: spacing.sm
+    },
+    settingContainer: {
+        maxWidth: '80%',
+        gap: spacing.xs
     }
 });
