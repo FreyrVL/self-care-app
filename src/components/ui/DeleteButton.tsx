@@ -3,14 +3,15 @@ import { Trash } from "lucide-react-native";
 import { Pressable, StyleSheet, Text } from "react-native";
 
 type DeleteButtonProps = {
-    onPress: () => void
+    onPress: () => void,
+    text?: string
 }
 
-export default function DeleteButton({ onPress }: DeleteButtonProps) {
+export default function DeleteButton({ onPress, text }: DeleteButtonProps) {
     return (
         <Pressable onPress={onPress} style={styles.optionContainer}>
             <Trash color={colors.text} size={18} />
-            <Text style={styles.optionText}>Delete journal</Text>
+            {text && <Text style={styles.optionText}>Delete {text}</Text>}
         </Pressable>
     );
 }

@@ -27,7 +27,6 @@ export default function CheckInScreen() {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-
     async function handleCheckin() {
         if (!userId || emotions.length == 0 || !mood || !stress || !wellbeing || !energy) {
             return

@@ -74,7 +74,7 @@ export default function JournalEntryDetails() {
 
     return (
         <ScreenContainer>
-            <ScreenHeader title="Journal entry" variant="page" leftAction={<BackButton fallBackRoute={"/(app)/(tabs)/journal"} />} rightAction={<MoreMenu onDelete={handleDelete} />} />
+            <ScreenHeader title="Journal entry" variant="page" leftAction={<BackButton fallBackRoute={"/(app)/(tabs)/journal"} />} rightAction={<MoreMenu onDelete={handleDelete} screenCategory="journal" />} />
             {error && (
                 <View style={globalStyles.errorContainer}>
                     <Text style={globalStyles.errorText}>{error}</Text>
