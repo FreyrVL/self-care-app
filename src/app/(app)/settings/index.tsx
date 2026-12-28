@@ -6,7 +6,7 @@ import BackButton from "@/components/ui/BackButton";
 
 import DateTimePicker from '@expo/ui/community/datetime-picker';
 
-import { Platform, StyleSheet, Switch, Text, View } from "react-native";
+import { ActivityIndicator, Platform, StyleSheet, Switch, Text, View } from "react-native";
 
 import { useEffect, useState } from "react";
 
@@ -101,41 +101,42 @@ export default function SettingsScreen() {
         return date;
     }
 
-
     return (
         <ScreenContainer>
             <ScreenHeader title="Settings" variant="page" leftAction={<BackButton />} />
             <Text style={styles.categoryTitle}>Daily check-in</Text>
-            <View style={styles.container}>
-                <View style={styles.settingContainer}>
-                    <Text style={styles.label}>Enable reminders for daily check-in</Text>
-                    <Switch value={preferences?.dailyReminderEnabled ?? false} onValueChange={(value) => {
-                        handleReminderToggle(value);
-                    }} />
+            {isLoading ? <ActivityIndicator size="large" color={colors.primary} /> : (
+                <View style={styles.container}>
+                    <View style={styles.settingContainer}>
+                        <Text style={styles.label}>Enable reminders for daily check-in</Text>
+                        <Switch value={preferences?.dailyReminderEnabled ?? false} onValueChange={(value) => {
+                            handleReminderToggle(value);
+                        }} />
+                    </View>
+                    {
+                        preferences?.dailyReminderEnabled && (
+                            <View style={styles.settingContainer}>
+                                <Text style={styles.label}>Pick a reminder time</Text>
+                                {Platform.OS === "web" ? (
+                                    <input
+                                        type="time"
+                                        value={preferences.dailyReminderTime}
+                                        onChange={handleWebTimeChange}
+                                    />
+                                ) : (
+                                    <DateTimePicker
+                                        value={getPickerDate(preferences.dailyReminderTime)}
+                                        onValueChange={(event, timePicked) => {
+                                            handleTimeChange(timePicked)
+                                        }}
+                                        mode="time"
+                                    />
+                                )}
+                            </View>
+                        )
+                    }
                 </View>
-                {
-                    preferences?.dailyReminderEnabled && (
-                        <View style={styles.settingContainer}>
-                            <Text style={styles.label}>Pick a reminder time</Text>
-                            {Platform.OS === "web" ? (
-                                <input
-                                    type="time"
-                                    value={preferences.dailyReminderTime}
-                                    onChange={handleWebTimeChange}
-                                />
-                            ) : (
-                                <DateTimePicker
-                                    value={getPickerDate(preferences.dailyReminderTime)}
-                                    onValueChange={(event, timePicked) => {
-                                        handleTimeChange(timePicked)
-                                    }}
-                                    mode="time"
-                                />
-                            )}
-                        </View>
-                    )
-                }
-            </View>
+            )}
 
         </ScreenContainer>
     );
