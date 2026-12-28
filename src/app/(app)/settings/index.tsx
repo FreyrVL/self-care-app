@@ -15,11 +15,10 @@ import { colors, spacing, typography } from "@/theme";
 
 
 export default function SettingsScreen() {
-    const [isLoading, setIsLoading] = useState<boolean>(true);
+    const [isLoading, setIsLoading] = useState<boolean>(false);
+    const [isSaving, setIsSaving] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
     const [preferences, setPreferences] = useState<UserPreferences>();
-    const [time, setTime] = useState<Date>(new Date());
-    const [remindersActive, setRemindersActive] = useState<boolean>(false);
 
     // Load preferences when opening page
     useEffect(() => {
@@ -29,8 +28,6 @@ export default function SettingsScreen() {
                 const savedPreferences = await getPreferences();
                 if (savedPreferences) {
                     setPreferences(savedPreferences);
-                    setTime(new Date(savedPreferences.dailyReminderTime));
-                    setRemindersActive(savedPreferences.dailyReminderEnabled);
                 }
             }
             catch (error) {
@@ -63,8 +60,6 @@ export default function SettingsScreen() {
     function handleTimeChange(selectedTime?: Date) {
         if (!selectedTime) return;
 
-        setTime(selectedTime);
-
         const hours = String(selectedTime.getHours()).padStart(2, "0");
         const minutes = String(selectedTime.getMinutes()).padStart(2, "0");
 
@@ -83,20 +78,27 @@ export default function SettingsScreen() {
         const [hours, minutes] = e.target.value.split(":").map(Number);
         if (isNaN(hours) || isNaN(minutes)) return;
 
-        const webtime = new Date(time);
+        const webtime = new Date();
         webtime.setHours(hours, minutes, 0, 0);
         handleTimeChange(webtime);
     }
 
     function handleReminderToggle(value: boolean) {
-        setRemindersActive(value);
-
         if (preferences) {
             updatePreferences({
                 ...preferences,
                 dailyReminderEnabled: value
             })
         }
+    }
+
+    function getPickerDate(time: string): Date {
+        const [hours, minutes] = time.split(":").map(Number);
+
+        const date = new Date();
+        date.setHours(hours, minutes, 0, 0);
+
+        return date;
     }
 
 
@@ -107,23 +109,23 @@ export default function SettingsScreen() {
             <View style={styles.container}>
                 <View style={styles.settingContainer}>
                     <Text style={styles.label}>Enable reminders for daily check-in</Text>
-                    <Switch value={remindersActive} onValueChange={(value) => {
+                    <Switch value={preferences?.dailyReminderEnabled ?? false} onValueChange={(value) => {
                         handleReminderToggle(value);
                     }} />
                 </View>
                 {
-                    remindersActive && (
+                    preferences?.dailyReminderEnabled && (
                         <View style={styles.settingContainer}>
                             <Text style={styles.label}>Pick a reminder time</Text>
                             {Platform.OS === "web" ? (
                                 <input
                                     type="time"
-                                    value={"20:00"}
+                                    value={preferences.dailyReminderTime}
                                     onChange={handleWebTimeChange}
                                 />
                             ) : (
                                 <DateTimePicker
-                                    value={time}
+                                    value={getPickerDate(preferences.dailyReminderTime)}
                                     onValueChange={(event, timePicked) => {
                                         handleTimeChange(timePicked)
                                     }}
