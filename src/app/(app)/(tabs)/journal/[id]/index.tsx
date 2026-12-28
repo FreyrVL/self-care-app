@@ -24,9 +24,11 @@ export default function JournalEntryDetails() {
 
     useEffect(() => {
         if (!userId) return;
-        setError(null);
 
         const fetchEntry = async () => {
+            setError(null);
+            setIsLoading(false);
+
             try {
                 const data = await getJournalEntry(userId, id);
                 setJournalEntry(data);
@@ -44,8 +46,8 @@ export default function JournalEntryDetails() {
 
     }, [userId, id]);
 
-    var entryCreatedAt: Date;
-    var dateString = "";
+    let entryCreatedAt: Date;
+    let dateString = "";
 
     if (journalEntry) {
         entryCreatedAt = new Date(journalEntry.created_at);

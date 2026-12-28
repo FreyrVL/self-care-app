@@ -37,19 +37,19 @@ export async function createCheckin(userId: string, checkin: CreateCheckIn): Pro
     const stress = checkin.stress;
     const wellbeing = checkin.physical_wellbeing;
 
-    if (emotions == undefined) {
+    if (emotions === undefined) {
         throw new Error("Please enter at least one emotion");
     }
-    if (stress == undefined) {
+    if (stress === undefined) {
         throw new Error("Please pick today's stress level");
     }
-    if (mood == undefined) {
+    if (mood === undefined) {
         throw new Error("Please pick today's mood");
     }
-    if (energy == undefined) {
+    if (energy === undefined) {
         throw new Error("Please pick today's energy level");
     }
-    if (wellbeing == undefined) {
+    if (wellbeing === undefined) {
         throw new Error("Please pick today's level of wellbeing");
     }
 
@@ -70,7 +70,7 @@ export async function createCheckin(userId: string, checkin: CreateCheckIn): Pro
 export async function editCheckin(userId: string, checkinId: string, checkinEdits: EditCheckIn): Promise<CheckIn> {
     const editData: EditCheckIn = {};
 
-    if (checkinEdits.mood !== undefined && checkinEdits.emotions != undefined && checkinEdits.energy != undefined && checkinEdits.physical_wellbeing != undefined && checkinEdits.stress != undefined) {
+    if (checkinEdits.mood !== undefined && checkinEdits.emotions !== undefined && checkinEdits.energy !== undefined && checkinEdits.physical_wellbeing !== undefined && checkinEdits.stress !== undefined) {
         if (checkinEdits.emotions.length === 0) {
             throw new Error("Please enter at least one emotion");
         };
@@ -96,7 +96,7 @@ export async function editCheckin(userId: string, checkinId: string, checkinEdit
 }
 
 export async function deleteCheckin(userId: string, checkinId: string) {
-    const { data, error } = await supabase
+    const { error } = await supabase
         .from("checkins")
         .delete()
         .eq("user_id", userId)

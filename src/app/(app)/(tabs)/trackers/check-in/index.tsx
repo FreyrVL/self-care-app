@@ -12,7 +12,7 @@ import { colors, radii, spacing, typography } from "@/theme";
 import { CreateCheckIn, Mood } from "@/types/check-in";
 import { router } from "expo-router";
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function CheckInScreen() {
     const { session } = useAuth();
@@ -28,7 +28,7 @@ export default function CheckInScreen() {
     const [error, setError] = useState<string | null>(null);
 
     async function handleCheckin() {
-        if (!userId || emotions.length == 0 || !mood || !stress || !wellbeing || !energy) {
+        if (!userId || emotions.length === 0 || !mood || !stress || !wellbeing || !energy) {
             return
         }
 
@@ -57,7 +57,7 @@ export default function CheckInScreen() {
     return (
         <ScreenContainer>
             <ScreenHeader title="Check-in" variant="detail" leftAction={<BackButton />} />
-            <Text style={styles.greeting}>Hey {session!.user.user_metadata["display_name"]}, let's check-in for a moment</Text>
+            <Text style={styles.greeting}>Hey {session!.user.user_metadata["display_name"]}, let&apos;s check-in for a moment</Text>
             <View style={styles.checkinForm}>
                 <View style={styles.category}>
                     <Text style={styles.categoryTitle}>How are you feeling?</Text>
@@ -80,9 +80,11 @@ export default function CheckInScreen() {
                     <NumberPicker value={wellbeing} onChange={setWellbeing} />
                 </View>
 
-                <Pressable style={styles.checkinButton} onPress={handleCheckin}>
-                    <Text style={styles.buttonText}>Check-in</Text>
-                </Pressable>
+                {isSubmitting ?
+                    <ActivityIndicator size={"small"} color={colors.primary} /> :
+                    <Pressable style={styles.checkinButton} onPress={handleCheckin}>
+                        <Text style={styles.buttonText}>Check-in</Text>
+                    </Pressable>}
             </View>
         </ScreenContainer>
     );
