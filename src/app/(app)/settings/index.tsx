@@ -105,6 +105,11 @@ export default function SettingsScreen() {
         <ScreenContainer>
             <ScreenHeader title="Settings" variant="page" leftAction={<BackButton />} />
             <Text style={styles.categoryTitle}>Daily check-in</Text>
+            {error && (
+                <Text style={{ color: colors.error }}>
+                    {error}
+                </Text>
+            )}
             {isLoading ? <ActivityIndicator size="large" color={colors.primary} /> : (
                 <View style={styles.container}>
                     <View style={styles.settingContainer}>
