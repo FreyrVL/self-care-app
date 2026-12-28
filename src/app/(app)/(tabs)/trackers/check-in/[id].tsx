@@ -53,8 +53,9 @@ export default function CheckInEntry() {
             setMenuIsVisible(false);
             router.dismissTo("/(app)/(tabs)/trackers/check-in/history");
         } catch (error) {
-            console.error("Error deleting check-in:", error);
             setError("Could not delete check-in. Please try again.");
+            console.error("Error deleting check-in:", error);
+
         } finally {
             setIsDeleting(false);
         }

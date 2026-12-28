@@ -75,11 +75,11 @@ export default function CheckInHistory() {
             {
                 !isLoading && !error && checkins.length === 0 && (
                     <View style={styles.container}>
-                        <Text style={styles.infoText}>You have no journal entries yet!<br />
+                        <Text style={styles.infoText}>You have no check-in entries yet!<br />
                             Create your first one using the button below and it will show up here.
                         </Text>
                         <Link href={{
-                            pathname: "/(app)/(tabs)/journal/create",
+                            pathname: "/(app)/(tabs)/trackers/check-in",
                         }}>
                             <Pressable style={[globalStyles.button, globalStyles.buttonPrimary]}>
                                 <Text>

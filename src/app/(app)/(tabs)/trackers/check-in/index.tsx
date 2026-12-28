@@ -46,8 +46,8 @@ export default function CheckInScreen() {
             if (data) { router.dismissTo("/(app)/(tabs)/trackers/check-in/history") };
         }
         catch (error) {
+            setError("Error creating a new check-in, please try again.")
             console.log("Error creating a new check-in: ", error);
-            throw error;
         }
         finally {
             setIsSubmitting(false);
