@@ -24,7 +24,7 @@ export default function ScreenContainer({
         <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
             {
                 scrollable ? (
-                    <ScrollView contentContainerStyle={contentStyle}>
+                    <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={contentStyle}>
                         {children}
                     </ScrollView>)
                     : (
