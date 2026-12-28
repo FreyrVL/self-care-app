@@ -2,11 +2,53 @@
 
 import ScreenContainer from "@/components/layout/ScreenContainer";
 import ScreenHeader from "@/components/layout/ScreenHeader";
+import IconCard from "@/components/ui/IconCard";
+import { colors, spacing } from "@/theme";
+import { Bed, ChartLine, Droplet, FaceSlightlySmiling, Pill } from "lucide-react-native";
+import { StyleSheet, View } from "react-native";
 
 export default function TrackersScreen() {
     return (
         <ScreenContainer>
             <ScreenHeader title="Trackers" variant="page" />
+
+            <View style={styles.cardsContainer}>
+                <IconCard
+                    title="Check-in"
+                    icon={<FaceSlightlySmiling size={30} />}
+                    link={"/(app)/(tabs)/trackers/check-in"} />
+                <IconCard
+                    title="Cycle"
+                    icon={<Droplet size={30} fill={colors.error} />}
+                    link={"/(app)/(tabs)/trackers/cycle"} />
+                <IconCard
+                    title="Hydration"
+                    icon={<Droplet size={30} />}
+                    link={"/(app)/(tabs)/trackers/hydration"} />
+                <IconCard
+                    title="Medication"
+                    icon={<Pill size={30} />}
+                    link={"/(app)/(tabs)/trackers/medication"} />
+                <IconCard
+                    title="Sleep"
+                    icon={<Bed size={30} />}
+                    link={"/(app)/(tabs)/trackers/sleep"} />
+                <IconCard
+                    title="Stats"
+                    icon={<ChartLine size={30} />}
+                    link={"/(app)/(tabs)/trackers/statistics"} />
+            </View>
         </ScreenContainer>
     );
 }
+
+const styles = StyleSheet.create({
+    cardsContainer: {
+        flex: 1,
+        alignContent: 'space-around',
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        padding: spacing.sm,
+        gap: spacing.md
+    }
+});

@@ -1,0 +1,109 @@
+import { supabase } from "@/lib/supabase";
+import { CheckIn, CreateCheckIn, EditCheckIn } from "@/types/check-in";
+
+export async function getCheckins(userId: string): Promise<CheckIn[]> {
+    const { data, error } = await supabase
+        .from("checkins")
+        .select()
+        .eq("user_id", userId)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.log("Error fetching check-ins: ", error.message);
+        throw error;
+    }
+    return (data as CheckIn[]) ?? [];
+}
+
+export async function getCheckin(userId: string, checkinId: string): Promise<CheckIn> {
+    const { data, error } = await supabase
+        .from("checkins")
+        .select()
+        .eq("user_id", userId)
+        .eq("id", checkinId)
+        .single();
+
+    if (error) {
+        console.log("Error fetching check-in: ", error.message);
+        throw error;
+    }
+    return data as CheckIn;
+}
+
+export async function createCheckin(userId: string, checkin: CreateCheckIn): Promise<CheckIn> {
+    const emotions = checkin.emotions;
+    const mood = checkin.mood;
+    const energy = checkin.energy;
+    const stress = checkin.stress;
+    const wellbeing = checkin.physical_wellbeing;
+
+    if (emotions === undefined) {
+        throw new Error("Please enter at least one emotion");
+    }
+    if (stress === undefined) {
+        throw new Error("Please pick today's stress level");
+    }
+    if (mood === undefined) {
+        throw new Error("Please pick today's mood");
+    }
+    if (energy === undefined) {
+        throw new Error("Please pick today's energy level");
+    }
+    if (wellbeing === undefined) {
+        throw new Error("Please pick today's level of wellbeing");
+    }
+
+    const { data, error } = await supabase
+        .from("checkins")
+        .insert({ "user_id": userId, "emotions": emotions, "energy": energy, "stress": stress, "physical_wellbeing": wellbeing, "mood": mood })
+        .select()
+        .single();
+
+    if (error) {
+        console.log("Error creating check-in: ", error.message);
+        throw error;
+    }
+    return data as CheckIn;
+}
+
+
+export async function editCheckin(userId: string, checkinId: string, checkinEdits: EditCheckIn): Promise<CheckIn> {
+    const editData: EditCheckIn = {};
+
+    if (checkinEdits.mood !== undefined && checkinEdits.emotions !== undefined && checkinEdits.energy !== undefined && checkinEdits.physical_wellbeing !== undefined && checkinEdits.stress !== undefined) {
+        if (checkinEdits.emotions.length === 0) {
+            throw new Error("Please enter at least one emotion");
+        };
+    }
+    else {
+        throw new Error("Please fill in all fields")
+    }
+
+    const { data, error } = await supabase
+        .from("checkins")
+        .update(editData)
+        .eq("user_id", userId)
+        .eq("id", checkinId)
+        .select()
+        .single();
+
+    if (error) {
+        console.log("Error editing check-in: ", error.message);
+        throw error;
+    }
+
+    return data as CheckIn;
+}
+
+export async function deleteCheckin(userId: string, checkinId: string) {
+    const { error } = await supabase
+        .from("checkins")
+        .delete()
+        .eq("user_id", userId)
+        .eq("id", checkinId);
+
+    if (error) {
+        console.log("Error deleting check-in: ", error.message);
+        throw error;
+    }
+}

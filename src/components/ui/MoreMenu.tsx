@@ -9,9 +9,10 @@ import DeleteConfirmation from "./DeleteConfirmation";
 type MoreMenuProps = {
     // Let the parent screen handle the deletion
     onDelete: () => void;
+    screenCategory: string
 }
 
-export default function MoreMenu({ onDelete }: MoreMenuProps) {
+export default function MoreMenu({ onDelete, screenCategory }: MoreMenuProps) {
     const [menuVisible, setMenuVisible] = useState(false);
     const [deleteDialogVisible, setDeleteDialogVisible] = useState(false);
 
@@ -73,7 +74,7 @@ export default function MoreMenu({ onDelete }: MoreMenuProps) {
 
                         <View style={styles.divider} />
 
-                        <DeleteButton onPress={handleDelete} />
+                        <DeleteButton onPress={handleDelete} text={screenCategory} />
 
                         <Text style={styles.menuText}>
                             More options coming soon

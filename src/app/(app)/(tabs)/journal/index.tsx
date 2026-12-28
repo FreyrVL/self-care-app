@@ -33,7 +33,7 @@ export default function JournalScreen() {
                     const data = await getJournalEntries(userId!);
                     setJournalEntries(data);
                 } catch (error) {
-                    setError("Failed to fetch journal entries");
+                    setError("Failed to fetch journal entries.");
                     console.error("Failed to fetch journal entries:", error);
                 } finally {
                     setIsLoading(false);

@@ -9,19 +9,19 @@ export const typography = {
 
   heading1: {
     fontFamily: 'Lora_600SemiBold',
-    fontSize: 24,
+    fontSize: 22,
     lineHeight: 32,
   },
 
   heading2: {
     fontFamily: 'Lora_600SemiBold',
-    fontSize: 20,
+    fontSize: 18,
     lineHeight: 28,
   },
 
   heading3: {
     fontFamily: 'Lora_400Regular',
-    fontSize: 18,
+    fontSize: 16,
     lineHeight: 26,
   },
 
