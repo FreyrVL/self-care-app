@@ -10,6 +10,7 @@ import { ActivityIndicator, Platform, StyleSheet, Switch, Text, View } from "rea
 
 import { useEffect, useState } from "react";
 
+import { cancelDailyCheckinReminder, scheduleDailyCheckinReminder } from "@/services/notificationService";
 import { getPreferences, savePreferences, UserPreferences } from "@/services/preferencesService";
 import { colors, spacing, typography } from "@/theme";
 
@@ -42,17 +43,34 @@ export default function SettingsScreen() {
     }, []);
 
     async function updatePreferences(updatedPreferences: UserPreferences) {
-        setPreferences(updatedPreferences);
         setError(null);
+        setIsSaving(true);
 
         try {
-            setIsSaving(true);
+            // If user turns on reminders: schedule a notification
+            if (updatedPreferences.dailyReminderEnabled) {
+                const scheduled = await scheduleDailyCheckinReminder(
+                    updatedPreferences.dailyReminderTime
+                );
+
+                if (!scheduled) {
+                    setError(
+                        "Notifications are disabled. Please allow notifications in your device settings to enable reminders."
+                    );
+                    return;
+                }
+            } else {
+                // If user turns off reminders, get rid of all queued notifications for check-in
+                await cancelDailyCheckinReminder();
+            }
+
             await savePreferences(updatedPreferences);
-        }
-        catch (error) {
+            setPreferences(updatedPreferences);
+
+        } catch (error) {
+            console.error("Could not update preferences:", error);
             setError("Error updating preferences, please try again");
-        }
-        finally {
+        } finally {
             setIsSaving(false);
         }
     }
