@@ -107,3 +107,27 @@ export async function deleteCheckin(userId: string, checkinId: string) {
         throw error;
     }
 }
+
+export async function hasCheckedInToday(userId: string): Promise<boolean> {
+    // Calculate start and end of day to avoid timezone issues
+    const startOfDay = new Date();
+    startOfDay.setHours(0, 0, 0, 0);
+
+    const endOfDay = new Date(startOfDay);
+    endOfDay.setDate(endOfDay.getDate() + 1);
+
+    // Check if a user has done a check-in after the start of today, but before the end of today
+    const { data, error } = await supabase
+        .from("checkins")
+        .select("id")
+        .eq("user_id", userId)
+        .gte("created_at", startOfDay.toISOString())
+        .lt("created_at", endOfDay.toISOString())
+        .limit(1);
+
+    if (error) {
+        throw error;
+    }
+
+    return data.length > 0;
+}

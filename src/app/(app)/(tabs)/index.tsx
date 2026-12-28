@@ -5,15 +5,36 @@ import ScreenHeader from '@/components/layout/ScreenHeader';
 import HomeActions from '@/components/ui/HomeActions';
 import IconCard from "@/components/ui/IconCard";
 import { useAuth } from '@/contexts/AuthContext';
+import { hasCheckedInToday } from "@/services/checkinService";
 import { colors, radii, spacing, typography } from "@/theme";
 import logo from "@assets/images/skjol_logo_placeholder.png";
-import { Link } from "expo-router";
+import { Link, useFocusEffect } from "expo-router";
 import { Bed, ChartLine, Droplet, FaceSlightlySmiling, Heart, Pill } from "lucide-react-native";
+import { useCallback, useState } from "react";
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
-
 export default function HomeScreen() {
-    const { signOut } = useAuth();
+    const [checkedInToday, setCheckedInToday] = useState<boolean>(false);
+    const { signOut, session } = useAuth();
+    const [error, setError] = useState<string>();
+    const [isLoading, setIsLoading] = useState<boolean>(false);
+    const userId = session?.user.id;
+
+    useFocusEffect(
+        useCallback(() => {
+            (async () => {
+                try {
+                    setIsLoading(true);
+                    setCheckedInToday(await hasCheckedInToday(userId!));
+                } catch (error) {
+                    setError("Problem getting check-in status for today");
+                } finally {
+                    setIsLoading(false);
+                }
+            })();
+        }, [userId])
+    );
+
     return (
         <>
             <ScreenContainer>
@@ -23,16 +44,19 @@ export default function HomeScreen() {
                         style={styles.logo}
                         source={logo}
                     />
-                    <View style={styles.checkinContainer}>
-                        <Text style={styles.checkinTitle}>How are you feeling today?</Text>
-                        <Text style={styles.checkinText}>Take a moment to check-in with yourself.</Text>
-                        <Link asChild={true} href={"/(app)/(tabs)/trackers/check-in"}>
-                            <Pressable style={styles.checkinButton}>
-                                <Heart size={12} color={colors.backgroundAlt} />
-                                <Text style={styles.checkinButtonText}>Start daily check-in</Text>
-                            </Pressable>
-                        </Link>
-                    </View>
+                    {
+                        !checkedInToday && !isLoading ?
+                            <View style={styles.checkinContainer}>
+                                <Text style={styles.checkinTitle}>How are you feeling today?</Text>
+                                <Text style={styles.checkinText}>Take a moment to check-in with yourself.</Text>
+                                <Link asChild={true} href={"/(app)/(tabs)/trackers/check-in"}>
+                                    <Pressable style={styles.checkinButton}>
+                                        <Heart size={12} color={colors.backgroundAlt} />
+                                        <Text style={styles.checkinButtonText}>Start daily check-in</Text>
+                                    </Pressable>
+                                </Link>
+                            </View> : null
+                    }
 
                     {/* Quick access to the different trackers */}
                     <Text style={styles.category}>Quick log</Text>
@@ -91,7 +115,6 @@ const styles = StyleSheet.create({
         borderColor: colors.border,
         padding: spacing.md,
         borderRadius: radii.md,
-        flex: 1,
         marginTop: spacing.md
     },
     checkinTitle: {
