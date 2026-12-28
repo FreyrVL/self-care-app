@@ -16,7 +16,6 @@ import { colors, spacing, typography } from "@/theme";
 
 export default function SettingsScreen() {
     const [isLoading, setIsLoading] = useState<boolean>(true);
-    const [isSaving, setIsSaving] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
     const [preferences, setPreferences] = useState<UserPreferences>();
     const [time, setTime] = useState<Date>(new Date());
@@ -25,15 +24,21 @@ export default function SettingsScreen() {
     // Load preferences when opening page
     useEffect(() => {
         async function loadSettings() {
-            const savedPreferences = await getPreferences();
-
-            if (savedPreferences) {
-                setPreferences(savedPreferences);
-                setTime(new Date(savedPreferences.dailyReminderTime));
-                setRemindersActive(savedPreferences.dailyReminderEnabled);
+            setIsLoading(true);
+            try {
+                const savedPreferences = await getPreferences();
+                if (savedPreferences) {
+                    setPreferences(savedPreferences);
+                    setTime(new Date(savedPreferences.dailyReminderTime));
+                    setRemindersActive(savedPreferences.dailyReminderEnabled);
+                }
             }
-
-            setIsLoading(false);
+            catch (error) {
+                setError("Couldn't load your preferences");
+            }
+            finally {
+                setIsLoading(false);
+            }
         }
 
         loadSettings();
