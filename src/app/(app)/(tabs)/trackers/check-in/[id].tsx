@@ -24,7 +24,7 @@ export default function CheckInEntry() {
     const [loading, setLoading] = useState(true);
     const [isDeleting, setIsDeleting] = useState(false);
     const [error, setError] = useState<string | null>(null);
-    const [menuIsVisible, setMenuIsVisible] = useState<boolean>(true);
+    const [menuIsVisible, setMenuIsVisible] = useState<boolean>(false);
 
     useEffect(() => {
         async function fetchCheckin() {
@@ -43,25 +43,26 @@ export default function CheckInEntry() {
     }, [id, userId]);
 
     async function handleDelete() {
-        if (!checkin || isDeleting) return;
+        if (!checkin || !userId || isDeleting) return;
+
+        setIsDeleting(true);
+        setError(null);
 
         try {
-            await deleteCheckin(userId!, id);
+            await deleteCheckin(userId, checkin.id);
             setMenuIsVisible(false);
-            router.dismissTo("/(app)/(tabs)/trackers/check-in");
-        }
-        catch (error) {
-            console.log("Error deleting check-in: ", error);
-            throw error;
-        }
-        finally {
+            router.dismissTo("/(app)/(tabs)/trackers/check-in/history");
+        } catch (error) {
+            console.error("Error deleting check-in:", error);
+            setError("Could not delete check-in. Please try again.");
+        } finally {
             setIsDeleting(false);
         }
     }
 
-    const entryCreatedAt: Date = new Date(checkin!.created_at);
-    const dateString = entryCreatedAt.toLocaleDateString();
-    const timeString = entryCreatedAt.toLocaleTimeString();
+    const entryCreatedAt = checkin ? new Date(checkin.created_at) : null;
+    const dateString = entryCreatedAt?.toLocaleDateString() ?? "";
+    const timeString = entryCreatedAt?.toLocaleTimeString() ?? "";
 
     return (
         <ScreenContainer>

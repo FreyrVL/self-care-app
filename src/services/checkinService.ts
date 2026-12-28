@@ -97,7 +97,7 @@ export async function editCheckin(userId: string, checkinId: string, checkinEdit
 
 export async function deleteCheckin(userId: string, checkinId: string) {
     const { data, error } = await supabase
-        .from("journal_entries")
+        .from("checkins")
         .delete()
         .eq("user_id", userId)
         .eq("id", checkinId);
