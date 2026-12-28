@@ -132,7 +132,7 @@ export default function SettingsScreen() {
                 <View style={styles.container}>
                     <View style={styles.settingContainer}>
                         <Text style={styles.label}>Enable reminders for daily check-in</Text>
-                        <Switch value={preferences?.dailyReminderEnabled ?? false} onValueChange={(value) => {
+                        <Switch disabled={isLoading || isSaving} value={preferences?.dailyReminderEnabled ?? false} onValueChange={(value) => {
                             handleReminderToggle(value);
                         }} />
                     </View>
@@ -145,9 +145,11 @@ export default function SettingsScreen() {
                                         type="time"
                                         value={preferences.dailyReminderTime}
                                         onChange={handleWebTimeChange}
+                                        disabled={isLoading || isSaving}
                                     />
                                 ) : (
                                     <DateTimePicker
+                                        disabled={isLoading || isSaving}
                                         value={getPickerDate(preferences.dailyReminderTime)}
                                         onValueChange={(event, timePicked) => {
                                             handleTimeChange(timePicked)
