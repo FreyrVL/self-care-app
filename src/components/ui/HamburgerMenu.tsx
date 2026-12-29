@@ -21,22 +21,6 @@ export default function HamburgerMenu({ }: MoreMenuProps) {
         setMenuVisible(false);
     }
 
-    function handleDelete() {
-        // Close the more menu so we have one modal open at a time
-        setMenuVisible(false);
-        // Open the delete confirm modal
-        setDeleteDialogVisible(true);
-    }
-    function cancelDelete() {
-        // Close the delete confirm modal
-        setDeleteDialogVisible(false);
-    }
-    function confirmDelete() {
-        // Close the delete confirm modal
-        setDeleteDialogVisible(false);
-        // Let the parent handle the confirmed deletion
-    }
-
     async function signOut() {
         await supabase.auth.signOut();
     }
