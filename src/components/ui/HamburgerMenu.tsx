@@ -5,7 +5,6 @@ import { Link } from "expo-router";
 import { LogOut, Menu, SettingsIcon, X } from "lucide-react-native";
 import { useState } from "react";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
-import DeleteConfirmation from "./DeleteConfirmation";
 
 type MoreMenuProps = {
     // Let the parent screen handle the deletion
@@ -70,14 +69,6 @@ export default function HamburgerMenu({ }: MoreMenuProps) {
                     </View>
                 </View>
             </Modal>
-            {
-                deleteDialogVisible && (
-                    <DeleteConfirmation typeOfDeletion={"journal"}
-                        visible={true}
-                        onCancel={cancelDelete}
-                        onConfirm={confirmDelete} />
-                )
-            }
         </>
     );
 }

@@ -21,6 +21,7 @@ export default function HomeScreen() {
     const userId = session?.user.id;
     const [greeting, setGreeting] = useState<string>("");
     const userName = session?.user.user_metadata["display_name"];
+    const [menuIsVisible, setMenuIsVisible] = useState<boolean>(false);
 
     useFocusEffect(
         useCallback(() => {
@@ -38,6 +39,7 @@ export default function HomeScreen() {
         }, [userId])
     );
 
+    // Calculates appropriate user greeting based on time of day
     function getGreeting() {
         const today = new Date(Date.now());
         const currentTimeInMinutes = today.getHours() * 60 + today.getMinutes();
@@ -51,7 +53,6 @@ export default function HomeScreen() {
         if (currentTimeInMinutes >= startOfMorning && currentTimeInMinutes <= endOfMorning) setGreeting("Good morning, " + userName);
         if (currentTimeInMinutes >= startOfAfternoon && currentTimeInMinutes <= endOfAfternoon) setGreeting("Good afternoon, " + userName);
         if (currentTimeInMinutes >= startOfEvening && currentTimeInMinutes <= endOfEvening) setGreeting("Good evening, " + userName);
-
     }
 
     return (
