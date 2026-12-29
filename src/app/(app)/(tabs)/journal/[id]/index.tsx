@@ -25,12 +25,11 @@ export default function JournalEntryDetails() {
     useEffect(() => {
         if (!userId) return;
 
-        const fetchEntry = async () => {
-            setError(null);
-            setIsLoading(false);
-
+        async function fetchEntry() {
             try {
-                const data = await getJournalEntry(userId, id);
+                setError(null);
+                setIsLoading(true);
+                const data = await getJournalEntry(userId!, id);
                 setJournalEntry(data);
             } catch (error) {
                 setError("Failed to fetch journal entry");
@@ -40,8 +39,6 @@ export default function JournalEntryDetails() {
                 setIsLoading(false);
             }
         };
-
-        setIsLoading(true);
         fetchEntry();
 
     }, [userId, id]);

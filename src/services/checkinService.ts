@@ -70,7 +70,7 @@ export async function createCheckin(userId: string, checkin: CreateCheckIn): Pro
 export async function editCheckin(userId: string, checkinId: string, checkinEdits: EditCheckIn): Promise<CheckIn> {
     const editData: EditCheckIn = {};
 
-    if (checkinEdits.mood !== undefined && checkinEdits.emotions !== undefined && checkinEdits.energy !== undefined && checkinEdits.physical_wellbeing !== undefined && checkinEdits.stress !== undefined) {
+    if (checkinEdits.mood !== undefined && checkinEdits.emotions && checkinEdits.emotions !== null !== undefined && checkinEdits.energy !== undefined && checkinEdits.physical_wellbeing !== undefined && checkinEdits.stress !== undefined) {
         if (checkinEdits.emotions.length === 0) {
             throw new Error("Please enter at least one emotion");
         };
@@ -106,4 +106,28 @@ export async function deleteCheckin(userId: string, checkinId: string) {
         console.log("Error deleting check-in: ", error.message);
         throw error;
     }
+}
+
+export async function hasCheckedInToday(userId: string): Promise<boolean> {
+    // Calculate start and end of day to avoid timezone issues
+    const startOfDay = new Date();
+    startOfDay.setHours(0, 0, 0, 0);
+
+    const endOfDay = new Date(startOfDay);
+    endOfDay.setDate(endOfDay.getDate() + 1);
+
+    // Check if a user has done a check-in after the start of today, but before the end of today
+    const { data, error } = await supabase
+        .from("checkins")
+        .select("id")
+        .eq("user_id", userId)
+        .gte("created_at", startOfDay.toISOString())
+        .lt("created_at", endOfDay.toISOString())
+        .limit(1);
+
+    if (error) {
+        throw error;
+    }
+
+    return data.length > 0;
 }

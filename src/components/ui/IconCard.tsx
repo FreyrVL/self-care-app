@@ -7,15 +7,16 @@ type IconCardProps = {
     title: string;
     icon: ReactNode;
     link: Href;
+    columns: number
 }
-export default function IconCard({ title, icon, link }: IconCardProps) {
+export default function IconCard({ title, icon, link, columns }: IconCardProps) {
     return (
-        <Pressable style={styles.card}
+        <Pressable style={[styles.card, columns === 2 && styles.twoColsCard, columns === 3 && styles.threeColsCard]}
             onPress={() => {
                 router.navigate(link)
             }}>
             <View style={styles.cardIcon}>{icon}</View>
-            <Text style={styles.cardTitle}>{title}</Text>
+            <Text style={[styles.cardTitle, columns === 2 && styles.twoColsTitle, columns === 3 && styles.threeColsTitle]}>{title}</Text>
         </Pressable>
     );
 }
@@ -28,8 +29,6 @@ const styles = StyleSheet.create({
         padding: spacing.lg,
         borderRadius: radii.md,
         flexGrow: 1,                    // fill remaining gaps automatically
-        width: `${(100 / 2) - 2.5}%`,   // 100% width / number of columns - some extra width
-        maxWidth: `${100 / 2}%`,        // don't allow rows with only one card to span too wide
         aspectRatio: 1,                 // keeps cards square
         justifyContent: 'center',
         alignItems: 'center',
@@ -38,9 +37,22 @@ const styles = StyleSheet.create({
     cardTitle: {
         ...typography.bodySmall,
         textAlign: 'center',
-        maxWidth: '90%',
     },
     cardIcon: {
         paddingTop: spacing.sm
+    },
+    twoColsCard: {
+        width: `${(100 / 2) - 2.5}%`,   // 100% width / number of columns - some extra width
+        maxWidth: `${100 / 2}%`,        // don't allow rows with only one card to span too wide
+    },
+    threeColsCard: {
+        width: `${(100 / 3) - 3}%`,   // 100% width / number of columns - some extra width
+        maxWidth: `${100 / 3}%`,        // don't allow rows with only one card to span too wide
+    },
+    twoColsTitle: {
+
+    },
+    threeColsTitle: {
+        fontSize: 11
     }
 });

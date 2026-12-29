@@ -49,7 +49,7 @@ export default function JournalScreen() {
     }
 
     return (
-        <ScreenContainer scrollable={false}>
+        <ScreenContainer>
             <ScreenHeader title="Journal" variant="page" rightAction={<AddButton onPress={redirectCreate} />} />
             {error && (
                 <View style={globalStyles.errorContainer}>
