@@ -19,9 +19,13 @@ export default function HomeScreen() {
     const [error, setError] = useState<string>();
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const userId = session?.user.id;
+    const [greeting, setGreeting] = useState<string>("");
+    const userName = session?.user.user_metadata["display_name"];
+    const [menuIsVisible, setMenuIsVisible] = useState<boolean>(false);
 
     useFocusEffect(
         useCallback(() => {
+            getGreeting();
             (async () => {
                 try {
                     setIsLoading(true);
@@ -35,10 +39,29 @@ export default function HomeScreen() {
         }, [userId])
     );
 
+    // Calculates appropriate user greeting based on time of day
+    function getGreeting() {
+        const today = new Date(Date.now());
+        const currentTimeInMinutes = today.getHours() * 60 + today.getMinutes();
+        const startOfMorning = 5 * 60 + 0;      // 5:00
+        const endOfMorning = 11 * 60 + 59;      // 11:59
+        const startOfAfternoon = 12 * 60 + 0;   // 12:00
+        const endOfAfternoon = 17 * 60 + 59;    // 17:59
+        const startOfEvening = 18 * 60 + 0;     // 18:00
+        const endOfEvening = 4 * 60 + 59;       // 4:59
+
+        if (currentTimeInMinutes >= startOfMorning && currentTimeInMinutes <= endOfMorning) setGreeting("Good morning, " + userName);
+        if (currentTimeInMinutes >= startOfAfternoon && currentTimeInMinutes <= endOfAfternoon) setGreeting("Good afternoon, " + userName);
+        if (currentTimeInMinutes >= startOfEvening && currentTimeInMinutes <= endOfEvening) setGreeting("Good evening, " + userName);
+    }
+
     return (
         <>
             <ScreenContainer>
                 <ScreenHeader title='Skjól' variant='home' rightAction={<HomeActions />} />
+                <Text style={styles.greeting}>
+                    {greeting}
+                </Text>
                 <View style={styles.homeContainer}>
                     <Image
                         style={styles.logo}
@@ -149,5 +172,10 @@ const styles = StyleSheet.create({
         flexWrap: 'wrap',
         padding: spacing.sm,
         gap: spacing.md
+    },
+    greeting: {
+        ...typography.heading2,
+        color: colors.text,
+        marginBottom: spacing.sm
     }
 });

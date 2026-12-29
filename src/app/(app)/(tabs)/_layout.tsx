@@ -23,6 +23,11 @@ export default function TabsLayout() {
             },
 
             tabBarStyle: {
+                position: 'absolute', // Allows screen content to render behind the rounded top corners
+                left: 0,
+                right: 0,
+                bottom: 0,
+
                 backgroundColor: colors.background,
                 borderTopWidth: 0,
                 borderTopLeftRadius: 24,
@@ -35,10 +40,11 @@ export default function TabsLayout() {
                 // ----------------------------------------------------------
 
                 elevation: 8,
-                shadowColor: '#000000',
+                shadowColor: colors.secondary,
                 shadowOffset: { width: 0, height: -3 },
-                shadowOpacity: 0.08,
+                shadowOpacity: 0.24,
                 shadowRadius: 8,
+
             },
         }}>
             <Tabs.Screen
