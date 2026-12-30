@@ -45,40 +45,57 @@ export default function SettingsScreen() {
         loadSettings();
     }, []);
 
-    async function updatePreferences(updatedPreferences: UserPreferences) {
+
+    async function updatePreferences(
+        updatedPreferences: UserPreferences
+    ) {
         setError(null);
+
+        if (!userId) {
+            setError("Please log in again to update your preferences.");
+            return;
+        }
+
         setIsSaving(true);
 
-        if (!userId) return;
-
         try {
-            // If user turns on reminders: schedule a notification
             if (updatedPreferences.dailyReminderEnabled) {
-                const scheduled = await scheduleDailyCheckinReminder(
+                const result = await scheduleDailyCheckinReminder(
                     updatedPreferences.dailyReminderTime
                 );
 
-                if (!scheduled) {
-                    setError(
-                        "Notifications are disabled. Please allow notifications in your device settings to enable reminders."
-                    );
+                if (!result.scheduled) {
+                    if (result.reason === "unsupported") {
+                        setError(
+                            "Notifications are not available on this platform."
+                        );
+                    } else {
+                        setError(
+                            "Notifications are disabled. Please allow notifications in your device settings to enable reminders."
+                        );
+                    }
+
                     return;
                 }
             } else {
-                // If user turns off reminders, get rid of all queued notifications for check-in
                 await cancelDailyCheckinReminder();
             }
 
             await savePreferences(userId, updatedPreferences);
+
             setPreferences(updatedPreferences);
 
         } catch (error) {
             console.error("Could not update preferences:", error);
-            setError("Error updating preferences, please try again");
+
+            setError(
+                "Error updating preferences, please try again."
+            );
         } finally {
             setIsSaving(false);
         }
     }
+
 
     function handleTimeChange(selectedTime?: Date) {
         if (!selectedTime) return;
