@@ -37,7 +37,7 @@ export default function CheckInEntry() {
                 if (data) setCheckin(data);
             } catch (error) {
                 console.error("Could not load check-in:", error);
-                throw error;
+                setError("Could not load this check-in. Please try again.");
             } finally {
                 setLoading(false);
             }
