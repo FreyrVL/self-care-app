@@ -7,7 +7,7 @@ export default function AppLayout() {
     <BiometricGate preference="appLockEnabled" title="Skjól">
       <View style={styles.container}>
         <Image
-          source={require("@/assets/images/backgrounds/skjol-background.png")}
+          source={require("@assets/images/backgrounds/skjol-background.png")}
           style={styles.background}
           resizeMode="cover"
           accessible={false}
