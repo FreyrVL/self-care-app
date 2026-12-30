@@ -85,7 +85,10 @@ export default function JournalEntryDetails() {
             <ScreenHeader title="Journal entry" variant="page" leftAction={<BackButton fallBackRoute={"/(app)/(tabs)/journal"} />} rightAction={<MoreMenu onDelete={handleDelete} screenCategory="journal entry" />} />
             {error && (
                 <View style={globalStyles.errorContainer}>
-                    <Text style={globalStyles.errorText}>{error}</Text>
+                    <Text style={globalStyles.errorText}
+                        accessibilityRole="alert"
+                        accessibilityLiveRegion="polite"
+                    >{error}</Text>
                 </View>
             )}
             {

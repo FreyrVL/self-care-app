@@ -11,7 +11,10 @@ const numberOptions = [1, 2, 3, 4, 5];
 export default function NumberPicker({ value, onChange }: NumberPickerProps) {
     return (
         <>
-            <View style={styles.numberpicker}>
+            <View
+                style={styles.numberpicker}
+                accessibilityRole="radiogroup"
+                accessibilityLabel="Select a rating from 1 to 5">
                 {numberOptions.map((option) => (
                     <Pressable
                         key={option}

@@ -12,7 +12,9 @@ export default function AddButton({ onPress }: AddButtonProps) {
             accessibilityRole="button"
             accessibilityLabel="Add new item"
             onPress={onPress}>
-            <CirclePlus size={20} />
+            <CirclePlus
+                size={20}
+                accessible={false} />
         </Pressable>
     );
 }

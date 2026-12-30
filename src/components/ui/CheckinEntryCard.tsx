@@ -17,7 +17,13 @@ export default function CheckinEntryCard({ checkin }: CardProps) {
     const timeString = entryCreatedAt.toLocaleTimeString();
 
     return (
-        <Link key={checkin.id} href={{ pathname: "/(app)/(tabs)/trackers/check-in/[id]", params: { id: checkin.id } }} asChild={true}>
+        <Link
+            key={checkin.id}
+            href={{ pathname: "/(app)/(tabs)/trackers/check-in/[id]", params: { id: checkin.id } }}
+            asChild={true}
+            accessibilityRole="link"
+            accessibilityLabel={`Check-in from ${dateString}. Mood: ${moodLabels[checkin.mood]}`}
+        >
             <Pressable style={styles.card}>
                 <View style={styles.cardHeader}>
                     <Text style={styles.date}>{dateString} at {timeString}</Text>

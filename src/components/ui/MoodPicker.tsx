@@ -11,7 +11,10 @@ type TagInputProps = {
 export default function MoodPicker({ value, onChange }: TagInputProps) {
     return (
         <>
-            <View style={styles.moodpicker}>
+            <View
+                style={styles.moodpicker}
+                accessibilityRole="radiogroup"
+                accessibilityLabel="Select your mood">
                 <Pressable
                     accessibilityRole="radio"
                     accessibilityState={{

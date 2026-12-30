@@ -150,7 +150,9 @@ export default function SettingsScreen() {
             <ScreenHeader title="Settings" variant="page" leftAction={<BackButton />} />
             <Text style={styles.categoryTitle}>Daily check-in</Text>
             {error && (
-                <Text style={{ color: colors.error }}>
+                <Text style={{ color: colors.error }}
+                    accessibilityRole="alert"
+                    accessibilityLiveRegion="polite">
                     {error}
                 </Text>
             )}
@@ -158,9 +160,14 @@ export default function SettingsScreen() {
                 <View style={styles.container}>
                     <View style={styles.settingContainer}>
                         <Text style={styles.label}>Enable reminders for daily check-in</Text>
-                        <Switch disabled={isLoading || isSaving} value={preferences?.dailyReminderEnabled ?? false} onValueChange={(value) => {
-                            handleReminderToggle(value);
-                        }} />
+                        <Switch
+                            accessibilityLabel="Toggle for daily check-in reminders"
+                            accessibilityHint="Turns daily check-in reminders on or off"
+                            disabled={isLoading || isSaving}
+                            value={preferences?.dailyReminderEnabled ?? false}
+                            onValueChange={(value) => {
+                                handleReminderToggle(value);
+                            }} />
                     </View>
                     {
                         preferences?.dailyReminderEnabled && (

@@ -34,7 +34,11 @@ export default function HamburgerMenu({ }: MoreMenuProps) {
         <>
             {/* More menu button to open menu */}
             {!menuVisible && (
-                <Pressable onPress={() => setMenuVisible(true)}>
+                <Pressable
+                    onPress={() => setMenuVisible(true)}
+                    accessibilityRole="button"
+                    accessibilityLabel="Open navigation menu"
+                    accessibilityState={{ expanded: menuVisible }}>
                     <Menu size={20} color={colors.text} />
                 </Pressable>
             )}
@@ -68,7 +72,12 @@ export default function HamburgerMenu({ }: MoreMenuProps) {
                             </Pressable>
                         </Link>
 
-                        <Pressable onPress={handleSignOut} style={styles.menuOption}>
+                        <Pressable
+                            onPress={handleSignOut}
+                            style={styles.menuOption}
+                            accessibilityRole="button"
+                            accessibilityLabel="Sign out"
+                        >
                             <LogOut size={15} />
                             <Text style={styles.menuText}>Sign out</Text>
                         </Pressable>

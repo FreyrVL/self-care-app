@@ -336,6 +336,7 @@ export default function ResetPasswordScreen() {
                                         autoCapitalize="none"
                                         autoCorrect={false}
                                         accessibilityLabel="Email address"
+                                        accessibilityHint="Enter your email address"
                                         onFocus={() =>
                                             setEmailIsFocused(true)
                                         }
@@ -390,6 +391,7 @@ export default function ResetPasswordScreen() {
                                         secureTextEntry
                                         autoComplete="new-password"
                                         accessibilityLabel="New password"
+                                        accessibilityHint="Choose a new password"
                                         onFocus={() =>
                                             setPassIsFocused(true)
                                         }
@@ -441,6 +443,7 @@ export default function ResetPasswordScreen() {
                                         secureTextEntry
                                         autoComplete="new-password"
                                         accessibilityLabel="Confirm new password"
+                                        accessibilityHint="Confirm your new password"
                                         onFocus={() =>
                                             setConfirmPassIsFocused(true)
                                         }

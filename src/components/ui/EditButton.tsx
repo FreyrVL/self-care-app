@@ -13,7 +13,10 @@ export default function EditButton({ onPress }: EditButtonProps) {
             accessibilityRole="button"
             accessibilityLabel="Edit item"
             onPress={onPress}>
-            <PenLine size={20} color={colors.text} />
+            <PenLine
+                size={20}
+                color={colors.text}
+                accessible={false} />
         </Pressable>
     );
 }

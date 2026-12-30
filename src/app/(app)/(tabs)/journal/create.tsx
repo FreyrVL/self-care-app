@@ -63,7 +63,9 @@ export default function JournalEntryCreate() {
                     rightAction={<SaveButton onPress={handleSave} isSubmitting={isSubmitting} disabled={saveDisabled} />}
                 />
                 {error && (
-                    <Text style={styles.error}>
+                    <Text style={styles.error}
+                        accessibilityRole="alert"
+                        accessibilityLiveRegion="polite">
                         {error}
                     </Text>
                 )}
@@ -80,6 +82,8 @@ export default function JournalEntryCreate() {
                             onFocus={() => setTitleIsFocused(true)}
                             onBlur={() => setTitleIsFocused(false)}
                             onChangeText={setTitle}
+                            accessibilityHint="Enter a journal title, or leave blank"
+                            accessibilityLabel="Journal title"
                         />
                     </View>
 
@@ -96,6 +100,8 @@ export default function JournalEntryCreate() {
                             onFocus={() => setContentIsFocused(true)}
                             onBlur={() => setContentIsFocused(false)}
                             onChangeText={setContent}
+                            accessibilityLabel="Journal text"
+                            accessibilityHint="Type your journal entry here"
                         />
                     </View>
                 </View>

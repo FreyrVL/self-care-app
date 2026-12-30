@@ -17,7 +17,9 @@ export default function IconCard({ title, icon, link, columns }: IconCardProps) 
             style={[styles.card, columns === 2 && styles.twoColsCard, columns === 3 && styles.threeColsCard]}
             onPress={() => {
                 router.navigate(link)
-            }}>
+            }}
+            accessibilityHint={`Opens ${title}`}
+        >
             <View style={styles.cardIcon}>{icon}</View>
             <Text style={[styles.cardTitle, columns === 2 && styles.twoColsTitle, columns === 3 && styles.threeColsTitle]}>{title}</Text>
         </Pressable>

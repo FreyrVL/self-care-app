@@ -77,7 +77,9 @@ export default function HomeScreen() {
                         source={logo}
                     />
                     {error && (
-                        <Text style={{ color: colors.error }}>
+                        <Text style={{ color: colors.error }}
+                            accessibilityRole="alert"
+                            accessibilityLiveRegion="polite">
                             {error}
                         </Text>
                     )}

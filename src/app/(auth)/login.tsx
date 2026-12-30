@@ -143,6 +143,7 @@ export default function LoginScreen() {
               autoCapitalize="none"
               autoCorrect={false}
               accessibilityLabel="Email address"
+              accessibilityHint="Enter your email adress"
               onFocus={() => setMailIsFocused(true)}
               value={email}
               onBlur={() => {
@@ -188,6 +189,7 @@ export default function LoginScreen() {
               placeholder="Enter your password"
               value={password}
               accessibilityLabel="Password"
+              accessibilityHint='Enter your password'
               onFocus={() => setPassIsFocused(true)}
               onBlur={() => {
                 setPassIsFocused(false);

@@ -18,7 +18,9 @@ export default function DeleteConfirmation({ typeOfDeletion, visible, onCancel, 
                 visible={visible}
                 onRequestClose={onCancel}
             >
-                <View style={styles.menuModal}>
+                <View style={styles.menuModal}
+                    accessibilityRole="alert"
+                    accessibilityViewIsModal={true}>
                     {/* Invisible backdrop to darken screen when menu open & to close menu if tapped */}
                     <Pressable
                         onPress={onCancel}
@@ -26,7 +28,8 @@ export default function DeleteConfirmation({ typeOfDeletion, visible, onCancel, 
                     />
 
                     {/* Cancel/confirm dialog for deleting an entry */}
-                    <View style={styles.menu}>
+                    <View style={styles.menu}
+                    >
                         <View style={styles.menuHeader}>
                             <Text style={styles.menuTitle}>
                                 Are you sure you want to delete this {typeOfDeletion}?
@@ -34,11 +37,18 @@ export default function DeleteConfirmation({ typeOfDeletion, visible, onCancel, 
                         </View>
 
                         <View style={styles.buttonGroup}>
-                            <Pressable accessibilityLabel="cancel" style={[styles.cancelDelete, styles.button]}
-                                onPress={onCancel}>
+                            <Pressable
+                                accessibilityRole="button"
+                                accessibilityLabel="Cancel deletion"
+                                onPress={onCancel}
+                                style={[styles.cancelDelete, styles.button]}
+                            >
                                 <Text style={styles.cancelText}>No, cancel</Text>
                             </Pressable>
-                            <Pressable accessibilityLabel="delete" style={[styles.confirmDelete, styles.button]}
+                            <Pressable
+                                accessibilityRole="button"
+                                accessibilityLabel={`Confirm deletion of ${typeOfDeletion}`}
+                                style={[styles.confirmDelete, styles.button]}
                                 onPress={onConfirm}>
                                 <Text style={styles.confirmText}>Yes, delete</Text>
                             </Pressable>

@@ -111,6 +111,8 @@ export default function JournalEntryEdit() {
                                 onFocus={() => setTitleIsFocused(true)}
                                 onBlur={() => setTitleIsFocused(false)}
                                 onChangeText={setTitle}
+                                accessibilityLabel="Journal title"
+                                accessibilityHint="Type a new journal title here, or leave blank"
                             />
                         </View>
 
@@ -127,6 +129,8 @@ export default function JournalEntryEdit() {
                                 onFocus={() => setContentIsFocused(true)}
                                 onBlur={() => setContentIsFocused(false)}
                                 onChangeText={setContent}
+                                accessibilityLabel="Journal text"
+                                accessibilityHint="Change your journal entry's text here"
                             />
                         </View>
                     </View>

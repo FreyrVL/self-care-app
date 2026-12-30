@@ -48,8 +48,17 @@ export default function MoreMenu({ onDelete, screenCategory }: MoreMenuProps) {
         <>
             {/* More menu button to open menu */}
             {!menuVisible && (
-                <Pressable onPress={() => setMenuVisible(true)}>
-                    <Ellipsis size={20} color={colors.text} />
+                <Pressable
+                    onPress={() => setMenuVisible(true)}
+                    accessibilityRole="button"
+                    accessibilityLabel="More options"
+                    accessibilityHint="Opens additional actions"
+                    accessibilityState={{ expanded: menuVisible }}>
+                    <Ellipsis
+                        size={20}
+                        color={colors.text}
+                        accessibilityRole="button"
+                        accessibilityLabel="Close menu" />
                 </Pressable>
             )}
 
@@ -58,6 +67,7 @@ export default function MoreMenu({ onDelete, screenCategory }: MoreMenuProps) {
                 transparent={true}
                 visible={menuVisible}
                 onRequestClose={closeMenu}
+                accessibilityViewIsModal={true}
             >
                 <View style={styles.menuModal}>
                     {/* Invisible backdrop to darken screen when menu open & to close menu if tapped */}

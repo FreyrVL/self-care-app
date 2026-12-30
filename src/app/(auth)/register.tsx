@@ -205,6 +205,7 @@ export default function RegisterScreen() {
                   value={name}
                   autoComplete="name"
                   accessibilityLabel="Your name"
+                  accessibilityHint='Enter your name'
                   onFocus={() => setNameIsFocused(true)}
                   onBlur={() => {
                     setNameIsFocused(false);
@@ -254,6 +255,7 @@ export default function RegisterScreen() {
                   keyboardType="email-address"
                   autoCapitalize="none"
                   accessibilityLabel="Email address"
+                  accessibilityHint='Enter your email'
                   onFocus={() => setEmailIsFocused(true)}
                   onBlur={() => {
                     setEmailIsFocused(false);
@@ -301,6 +303,7 @@ export default function RegisterScreen() {
                   secureTextEntry
                   autoComplete="new-password"
                   accessibilityLabel="Create a password"
+                  accessibilityHint='Choose a password'
                   onFocus={() => setPassIsFocused(true)}
                   onBlur={() => {
                     setPassIsFocused(false);
@@ -356,6 +359,7 @@ export default function RegisterScreen() {
                   secureTextEntry
                   autoComplete="new-password"
                   accessibilityLabel="Confirm your password"
+                  accessibilityHint='Confirm your chosen password'
                   onFocus={() =>
                     setConfirmPassIsFocused(true)
                   }

@@ -21,7 +21,10 @@ export default function BackButton({ fallBackRoute }: BackButtonProps) {
                     router.back();
                 }
             }}>
-            <ArrowLeft size={24} color={colors.text} />
+            <ArrowLeft
+                size={24}
+                color={colors.text}
+                accessible={false} />
         </Pressable>
     );
 }

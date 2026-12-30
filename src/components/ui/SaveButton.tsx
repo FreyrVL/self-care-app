@@ -17,9 +17,19 @@ export default function SaveButton({
         <Pressable
             onPress={onPress}
             disabled={disabled || isSubmitting}
+            hitSlop={10}
+            accessibilityRole="button"
+            accessibilityLabel="Save changes"
+            accessibilityState={{
+                disabled: disabled || isSubmitting,
+                busy: isSubmitting
+            }}
         >
             {isSubmitting ? (
-                <ActivityIndicator size="small" color={colors.primary} />
+                <ActivityIndicator
+                    size="small"
+                    color={colors.primary}
+                    accessibilityLabel="Saving changes" />
             ) : (
                 <Save size={20} color={colors.text} />
             )}
