@@ -144,10 +144,10 @@ export default function RegisterScreen() {
       if (data.session) {
         setAuthMessage("Your account was created succesfully!");
       }
-      // Temporarily turned off email verification for development only
-      /* else{
-      setAuthMessage("Registration succesfull! Please check your inbox to verify your account");
-    } */
+      // If email verification is turned on: 
+      else if (data.user) {
+        setAuthMessage("Registration succesfull! Please check your inbox to verify your account");
+      }
     }
     catch (error) {
       setAuthError("Oops, something went wrong. Please try again");

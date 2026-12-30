@@ -82,8 +82,14 @@ export default function LoginScreen() {
       });
 
       if (error) {
-        setAuthError("The email/password you entered is incorrect \nPlease try again");
-        setPassword('');
+        if (error.message.includes("Invalid login credentials")) {
+          setAuthError("The email or password is incorrect.");
+          setPassword('');
+        } else {
+          setAuthError("Unable to log in. Please try again.");
+          setPassword('');
+        }
+
         return;
       }
 
@@ -124,6 +130,8 @@ export default function LoginScreen() {
             inputMode='email'
             keyboardType='email-address'
             placeholder='Enter your email'
+            autoCapitalize="none"
+            autoCorrect={false}
             onFocus={() => setMailIsFocused(true)}
             value={email}
             onBlur={() => {
