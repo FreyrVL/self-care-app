@@ -50,14 +50,18 @@ export function RootProtection() {
   }
 
   return (
-    // Protect routes depending on session
     <Stack screenOptions={{ headerShown: false }}>
+      {/* Public password recovery route */}
+      <Stack.Screen name="reset-password" />
+
       {/* If user is logged out (no session), (auth) routes are available*/}
+      {/* Unauthenticated routes */}
       <Stack.Protected guard={!session}>
         <Stack.Screen name="(auth)" />
       </Stack.Protected>
 
       {/* If user is logged in (session exists), (app) routes are available */}
+      {/* Authenticated routes */}
       <Stack.Protected guard={!!session}>
         <Stack.Screen name="(app)" />
       </Stack.Protected>

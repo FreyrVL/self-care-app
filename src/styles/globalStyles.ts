@@ -60,6 +60,10 @@ export const globalStyles = StyleSheet.create({
     alignSelf: 'flex-end',
     borderBottomWidth: 1,
   },
+  linkText: {
+    ...typography.bodySmall,
+    color: colors.text
+  },
 
   // Inputs
   inputContainer: {
@@ -84,7 +88,7 @@ export const globalStyles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    ...typography.body,
+    fontFamily: typography.body.fontFamily,
     color: colors.text,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
@@ -116,7 +120,6 @@ export const globalStyles = StyleSheet.create({
   },
   successMessageText: {
     ...typography.body,
-    fontSize: 18
 
   },
   successButton: {
@@ -132,6 +135,7 @@ export const globalStyles = StyleSheet.create({
   },
   successMessageTitle: {
     ...typography.heading1,
+    color: colors.text,
     textAlign: 'center'
   },
 
@@ -165,5 +169,38 @@ export const globalStyles = StyleSheet.create({
   gapSm: {
     flex: 1,
     gap: spacing.sm
-  }
+  },
+
+  // Authentication screens
+  authContent: {
+    flexGrow: 1,
+    width: '100%',
+    maxWidth: 440,
+    alignSelf: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: spacing.xl,
+  },
+
+  authForm: {
+    width: '100%',
+    maxWidth: 360,
+    alignItems: 'center',
+    gap: spacing.md,
+    marginTop: spacing.xl,
+  },
+
+  authHeading: {
+    ...typography.display,
+    color: colors.text,
+    textAlign: 'center',
+  },
+
+  authSubtitle: {
+    ...typography.body,
+    color: colors.textSecondary,
+    textAlign: 'center',
+    marginTop: spacing.xs,
+  },
 });
+
