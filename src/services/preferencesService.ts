@@ -1,12 +1,17 @@
 
+import { useAuth } from "@/contexts/AuthContext";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+const { session } = useAuth();
+const userId = session?.user.id;
+
 
 export type UserPreferences = {
     dailyReminderEnabled: boolean;
     dailyReminderTime: string;
 };
 
-const PREFERENCES_KEY = "user_preferences";
+// Save preferences with userid attached in case a different person logs in
+const PREFERENCES_KEY = `user_preferences_${userId}`;
 
 export const defaultPreferences: UserPreferences = {
     // Reminders not enabled by default
