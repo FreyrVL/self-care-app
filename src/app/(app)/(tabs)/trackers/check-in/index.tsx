@@ -95,7 +95,7 @@ export default function CheckInScreen() {
 
 const styles = StyleSheet.create({
     checkinForm: {
-        gap: spacing.sm
+        gap: spacing.sm,
     },
     categoryTitle: {
         ...typography.heading3,
@@ -103,6 +103,7 @@ const styles = StyleSheet.create({
     },
     category: {
         gap: spacing.xs,
+
     },
     greeting: {
         ...typography.heading1,

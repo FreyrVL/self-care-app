@@ -134,7 +134,7 @@ export default function JournalEntryEdit() {
                             />
                         </View>
                     </View>
-                )};
+                )}
             </View>
 
         </ScreenContainer>
@@ -150,12 +150,13 @@ const styles = StyleSheet.create({
     inputContainer: {
         flexDirection: 'row',
         alignItems: 'center',
-        borderWidth: 1,
-        borderColor: colors.primary,
+        borderWidth: 2,
+        borderColor: colors.border,
         borderRadius: radii.md,
         paddingVertical: spacing.xs,
         paddingHorizontal: spacing.md,
         width: '100%',
+        backgroundColor: colors.background
     },
     inputFocused: {
         borderColor: colors.accent,

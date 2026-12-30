@@ -104,32 +104,32 @@ export default function HomeScreen() {
                             <IconCard
                                 columns={3}
                                 title="Check-in"
-                                icon={<FaceSlightlySmiling size={25} />}
+                                icon={<FaceSlightlySmiling color={colors.text} size={25} />}
                                 link={"/(app)/(tabs)/trackers/check-in"} />
                             <IconCard
                                 columns={3}
                                 title="Cycle"
-                                icon={<Droplet size={25} fill={colors.error} />}
+                                icon={<Droplet size={25} color={colors.text} fill={colors.error} />}
                                 link={"/(app)/(tabs)/trackers/cycle"} />
                             <IconCard
                                 columns={3}
                                 title="Hydration"
-                                icon={<Droplet size={25} />}
+                                icon={<Droplet size={25} color={colors.text} />}
                                 link={"/(app)/(tabs)/trackers/hydration"} />
                             <IconCard
                                 columns={3}
                                 title="Medication"
-                                icon={<Pill size={25} />}
+                                icon={<Pill size={25} color={colors.text} />}
                                 link={"/(app)/(tabs)/trackers/medication"} />
                             <IconCard
                                 columns={3}
                                 title="Sleep"
-                                icon={<Bed size={25} />}
+                                icon={<Bed size={25} color={colors.text} />}
                                 link={"/(app)/(tabs)/trackers/sleep"} />
                             <IconCard
                                 columns={3}
                                 title="Stats"
-                                icon={<ChartLine size={25} />}
+                                icon={<ChartLine size={25} color={colors.text} />}
                                 link={"/(app)/(tabs)/trackers/statistics"} />
                         </View>
                     </View>
@@ -154,7 +154,8 @@ const styles = StyleSheet.create({
         borderColor: colors.border,
         padding: spacing.md,
         borderRadius: radii.md,
-        marginTop: spacing.md
+        marginTop: spacing.md,
+        backgroundColor: colors.background
     },
     checkinTitle: {
         ...typography.heading2,
@@ -179,7 +180,8 @@ const styles = StyleSheet.create({
     },
     category: {
         ...typography.heading2,
-        marginTop: spacing.sm
+        marginTop: spacing.sm,
+        color: colors.text,
     },
     cardsContainer: {
         flex: 1,

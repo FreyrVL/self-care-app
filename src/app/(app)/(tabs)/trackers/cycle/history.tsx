@@ -62,7 +62,7 @@ export default function CycleHistoryScreen() {
 }
 
 const styles = StyleSheet.create({
-    intro: { ...typography.bodySmall, color: colors.textSecondary, marginBottom: spacing.md },
+    intro: { ...typography.heading2, color: colors.text, marginBottom: spacing.md },
     empty: { backgroundColor: colors.backgroundAlt, borderRadius: 16, padding: spacing.lg, gap: spacing.sm },
     emptyTitle: { ...typography.heading2, color: colors.text },
     message: { ...typography.bodySmall, color: colors.textSecondary },

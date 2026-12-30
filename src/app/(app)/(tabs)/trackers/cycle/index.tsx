@@ -78,11 +78,11 @@ export default function CycleScreen() {
 }
 
 const styles = StyleSheet.create({
-    intro: { ...typography.body, color: colors.textSecondary, marginBottom: spacing.lg },
+    intro: { ...typography.body, color: colors.text, marginBottom: spacing.lg, },
     actions: { gap: spacing.sm, marginBottom: spacing.lg },
-    primaryButton: { backgroundColor: colors.primary, borderRadius: radii.full, padding: spacing.md, alignItems: "center" },
+    primaryButton: { backgroundColor: colors.primary, borderRadius: radii.full, padding: spacing.md, alignItems: "center", fontWeight: '800' },
     primaryButtonText: { ...typography.button, color: colors.backgroundAlt },
-    secondaryButton: { borderWidth: 1, borderColor: colors.primary, borderRadius: radii.full, padding: spacing.md, alignItems: "center" },
+    secondaryButton: { borderWidth: 1, borderColor: colors.primary, borderRadius: radii.full, padding: spacing.md, alignItems: "center", backgroundColor: colors.background },
     secondaryButtonText: { ...typography.button, color: colors.text },
     summary: { backgroundColor: colors.backgroundAlt, borderRadius: radii.md, borderWidth: 1, borderColor: colors.border, padding: spacing.base, gap: spacing.sm },
     sectionTitle: { ...typography.heading2, color: colors.text },

@@ -38,7 +38,8 @@ const styles = StyleSheet.create({
         borderWidth: 2,
         borderColor: colors.border,
         borderRadius: radii.md,
-        padding: spacing.md
+        padding: spacing.md,
+        backgroundColor: colors.background
     },
     title: {
         ...typography.heading3
