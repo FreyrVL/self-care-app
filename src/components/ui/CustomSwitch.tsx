@@ -23,6 +23,7 @@ export default function CustomSwitch({
             disabled={disabled}
             accessibilityRole="switch"
             accessibilityLabel={label}
+            accessibilityHint={hint}
             accessibilityState={{
                 checked: value,
                 disabled

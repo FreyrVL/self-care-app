@@ -7,7 +7,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { saveCycleLog } from "@/services/cycleService";
 import { colors, radii, spacing, typography } from "@/theme";
 import { CreateCycleLog, CycleFlow } from "@/types/cycle";
-import DateTimePicker from "@react-native-community/datetimepicker";
+import DateTimePicker from "@expo/ui/community/datetime-picker";
 import { router } from "expo-router";
 import { useState } from "react";
 import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
@@ -94,11 +94,9 @@ export default function CycleLogScreen() {
                         mode="date"
                         display="default"
                         maximumDate={new Date()}
-                        onChange={(event, selectedDate) => {
+                        onValueChange={(event, selectedDate) => {
                             setShowDatePicker(false);
-                            if (event.type === "set" && selectedDate) {
-                                setDate(selectedDate);
-                            }
+                            setDate(selectedDate);
                         }}
                     />
                 )}

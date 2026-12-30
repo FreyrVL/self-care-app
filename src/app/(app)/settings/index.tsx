@@ -248,13 +248,12 @@ export default function SettingsScreen() {
                                     <DateTimePicker
                                         value={getPickerDate(preferences.dailyReminderTime)}
                                         mode="time"
+                                        is24Hour
                                         onValueChange={(event, selectedTime) => {
-                                            if (selectedTime) {
-                                                handleTimeChange(selectedTime);
-                                            } else {
-                                                setShowTimePicker(false);
-                                            }
+                                            setShowTimePicker(false);
+                                            handleTimeChange(selectedTime);
                                         }}
+                                        onDismiss={() => setShowTimePicker(false)}
                                     />
                                 )}
                             </>
