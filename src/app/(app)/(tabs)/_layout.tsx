@@ -14,7 +14,7 @@ export default function TabsLayout() {
 
             tabBarActiveTintColor: colors.text,
             tabBarInactiveTintColor: colors.textSecondary,
-
+            sceneStyle: { backgroundColor: "transparent" },
             tabBarLabelStyle: {
                 fontSize: 11,
                 fontWeight: '600',
