@@ -7,8 +7,14 @@ type AddButtonProps = {
 
 export default function AddButton({ onPress }: AddButtonProps) {
     return (
-        <Pressable onPress={onPress}>
-            <CirclePlus size={20} />
+        <Pressable
+            hitSlop={10}
+            accessibilityRole="button"
+            accessibilityLabel="Add new item"
+            onPress={onPress}>
+            <CirclePlus
+                size={20}
+                accessible={false} />
         </Pressable>
     );
 }

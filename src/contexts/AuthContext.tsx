@@ -6,6 +6,7 @@ import { createContext, useContext, useEffect, useState } from 'react';
 type AuthContextType = {
   session: Session | null;      // Either the authenticated session or null
   isLoading: boolean;           // Is the session still being loaded or not
+  userId: string | null        // Directly expose userId to shorten code in other places
   signOut: () => Promise<void>; // A function to log out the user
 };
 
@@ -16,6 +17,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [userId, setUserId] = useState<string | null>(null);
 
   // Restore session from storage
   useEffect(() => {
@@ -23,6 +25,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((event, session) => {
       setSession(session);
+      if (session) setUserId(session.user.id);
 
       if (event === 'INITIAL_SESSION') {
         // Session established, session no longer loading
@@ -47,7 +50,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   // Wraps React components to provide context with auth session & a way to log out to them
   return (
-    <AuthContext.Provider value={{ session, isLoading, signOut }}>
+    <AuthContext.Provider value={{ session, isLoading, userId, signOut }}>
       {children}
     </AuthContext.Provider>
   );

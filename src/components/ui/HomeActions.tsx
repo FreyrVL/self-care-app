@@ -1,12 +1,12 @@
 import { spacing } from "@/theme";
 import { StyleSheet, View } from "react-native";
 import HamburgerMenu from "./HamburgerMenu";
-import NotificationBell from "./NotificationBell";
 
 export default function HomeActions() {
     return (
         <View style={styles.actionContainer}>
-            <NotificationBell />
+            {/* Notification center to be implemented in next version */}
+            {/* <NotificationBell /> */}
             <HamburgerMenu />
         </View>
     );

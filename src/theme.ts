@@ -3,7 +3,7 @@ import type { TextStyle } from 'react-native';
 export const typography = {
   display: {
     fontFamily: 'Lora_400Regular',
-    fontSize: 32,
+    fontSize: 28,
     lineHeight: 42,
   },
 

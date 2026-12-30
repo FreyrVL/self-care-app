@@ -6,7 +6,7 @@ import BackButton from "@/components/ui/BackButton";
 
 export default function RewardCreate() {
     return (
-        <ScreenContainer>
+        <ScreenContainer hasTabBar>
             <ScreenHeader title="New reward" variant="page" leftAction={<BackButton />} />
         </ScreenContainer>
     );

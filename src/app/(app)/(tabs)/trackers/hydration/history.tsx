@@ -6,7 +6,7 @@ import BackButton from "@/components/ui/BackButton";
 
 export default function HydrationHistory() {
     return (
-        <ScreenContainer>
+        <ScreenContainer hasTabBar>
             <ScreenHeader title="Hydration history" variant="detail" leftAction={<BackButton />} />
         </ScreenContainer>
     );

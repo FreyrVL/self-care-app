@@ -36,7 +36,7 @@ export default function CycleLog() {
     }
 
     return (
-        <ScreenContainer>
+        <ScreenContainer hasTabBar>
             <ScreenHeader title="Log cycle" variant="detail" leftAction={<BackButton />} />
             <View style={styles.category}>
                 <View style={styles.categoryHeader}>

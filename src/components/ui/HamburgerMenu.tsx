@@ -1,35 +1,42 @@
-
-import { supabase } from "@/lib/supabase";
+import { useAuth } from "@/contexts/AuthContext";
 import { colors, radii, spacing, typography } from "@/theme";
 import { Link } from "expo-router";
 import { LogOut, Menu, SettingsIcon, X } from "lucide-react-native";
 import { useState } from "react";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-type MoreMenuProps = {
-    // Let the parent screen handle the deletion
-
-}
+type MoreMenuProps = {};
 
 export default function HamburgerMenu({ }: MoreMenuProps) {
     const [menuVisible, setMenuVisible] = useState(false);
-    const [deleteDialogVisible, setDeleteDialogVisible] = useState(false);
+    const { signOut } = useAuth();
+    const insets = useSafeAreaInsets();
 
     function closeMenu() {
-        // Close the more menu
         setMenuVisible(false);
     }
 
-    async function signOut() {
-        await supabase.auth.signOut();
+    async function handleSignOut() {
+        try {
+            await signOut();
+            closeMenu();
+        } catch (error) {
+            console.error("Could not sign out:", error);
+        }
     }
 
     return (
         <>
             {/* More menu button to open menu */}
             {!menuVisible && (
-                <Pressable onPress={() => setMenuVisible(true)}>
-                    <Menu size={20} color={colors.text} />
+                <Pressable
+                    onPress={() => setMenuVisible(true)}
+                    hitSlop={10}
+                    accessibilityRole="button"
+                    accessibilityLabel="Open navigation menu"
+                    accessibilityState={{ expanded: menuVisible }}>
+                    <Menu size={25} strokeWidth={2} color={colors.text} />
                 </Pressable>
             )}
 
@@ -38,32 +45,45 @@ export default function HamburgerMenu({ }: MoreMenuProps) {
                 transparent={true}
                 visible={menuVisible}
                 onRequestClose={closeMenu}
+                statusBarTranslucent={true}
             >
                 <View style={styles.menuModal}>
-                    {/* Invisible backdrop to darken screen when menu open & to close menu if tapped */}
                     <Pressable
                         onPress={closeMenu}
                         style={styles.invisibleBackdrop}
+                        accessibilityLabel="Close navigation menu"
                     />
-
-                    {/* Menu box with more menu options */}
-                    <View style={styles.menu}>
+                    {/* Menu with more options  */}
+                    <View style={[
+                        styles.menu,
+                        { top: insets.top + spacing.lg, right: spacing.lg }
+                    ]}>
                         <View style={styles.menuHeader}>
-                            <Pressable onPress={closeMenu}>
-                                <X size={20} color={colors.text} />
+                            <Pressable
+                                onPress={closeMenu}
+                                hitSlop={8}
+                                accessibilityRole="button"
+                                accessibilityLabel="Close navigation menu">
+                                <X size={25} color={colors.text} />
                             </Pressable>
                         </View>
 
                         <View style={styles.divider} />
-                        <Link href={"/(app)/settings"}>
-                            <Pressable style={styles.menuOption}>
-                                <SettingsIcon size={15} />
+                        {/* Settings */}
+                        <Link href="/(app)/settings" asChild>
+                            <Pressable style={styles.menuOption} onPress={closeMenu}>
+                                <SettingsIcon size={22} color={colors.text} />
                                 <Text style={styles.menuText}>Settings</Text>
                             </Pressable>
                         </Link>
-
-                        <Pressable onPress={signOut} style={styles.menuOption}>
-                            <LogOut size={15} />
+                        {/* Sign out */}
+                        <Pressable
+                            onPress={handleSignOut}
+                            style={styles.menuOption}
+                            accessibilityRole="button"
+                            accessibilityLabel="Sign out"
+                        >
+                            <LogOut size={22} color={colors.text} />
                             <Text style={styles.menuText}>Sign out</Text>
                         </Pressable>
                     </View>
@@ -83,40 +103,37 @@ const styles = StyleSheet.create({
     },
     menu: {
         position: "absolute",
-        top: spacing.xxxl,
-        right: spacing.sm,
         backgroundColor: colors.background,
         borderWidth: 2,
-        borderRadius: radii.sm,
+        borderRadius: radii.md,
         borderColor: colors.border,
         padding: spacing.md,
-        width: 220,
+        width: 250,
         elevation: 6,
+        gap: spacing.xs,
     },
     menuHeader: {
         flexDirection: "row",
-        justifyContent: 'flex-end',
-        alignItems: "flex-end",
-    },
-    menuTitle: {
-        ...typography.heading3,
-        fontSize: 14,
-        fontWeight: '600',
-        color: colors.text,
+        justifyContent: "flex-end",
+        alignItems: "center",
+        minHeight: 32,
     },
     divider: {
         height: 1,
         backgroundColor: colors.border,
-        marginVertical: spacing.sm,
+        marginVertical: spacing.xs,
     },
     menuText: {
-        ...typography.bodySmall,
+        ...typography.body,
         color: colors.text,
         includeFontPadding: false,
     },
     menuOption: {
-        alignItems: 'center',
-        flexDirection: 'row',
-        gap: spacing.xs,
+        minHeight: 48,
+        alignItems: "center",
+        flexDirection: "row",
+        gap: spacing.md,
+        paddingHorizontal: spacing.sm,
+        paddingVertical: spacing.sm,
     },
 });

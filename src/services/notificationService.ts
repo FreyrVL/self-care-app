@@ -1,15 +1,34 @@
 // Notification service
-// Handles permissions
+// Handles permissions and scheduling.
 import * as Notifications from "expo-notifications";
 import { Platform } from "react-native";
 
 const REMINDER_CHANNEL_ID = "skjol-reminders";
 const REMINDER_TYPE = "daily-checkin-reminder";
 
-// Request permission to send notifications
-export async function requestNotificationPermission(): Promise<boolean> {
+export type NotificationPermissionResult =
+    | { granted: true }
+    | {
+        granted: false;
+        reason: "denied" | "unsupported";
+    };
+
+export type NotificationScheduleResult =
+    | { scheduled: true }
+    | {
+        scheduled: false;
+        reason: "denied" | "unsupported";
+    };
+
+// Request permission to send notifications.
+export async function requestNotificationPermission():
+    Promise<NotificationPermissionResult> {
+
     if (Platform.OS === "web") {
-        return false;
+        return {
+            granted: false,
+            reason: "unsupported",
+        };
     }
 
     // Android requires a notification channel.
@@ -23,8 +42,9 @@ export async function requestNotificationPermission(): Promise<boolean> {
         );
     }
 
-    // Check for any existing permissions
-    const currentPermission = await Notifications.getPermissionsAsync();
+    // Check existing permissions first.
+    const currentPermission =
+        await Notifications.getPermissionsAsync();
 
     const alreadyAllowed =
         currentPermission.granted ||
@@ -32,21 +52,32 @@ export async function requestNotificationPermission(): Promise<boolean> {
         Notifications.IosAuthorizationStatus.PROVISIONAL;
 
     if (alreadyAllowed) {
-        return true;
+        return { granted: true };
     }
 
+    // Request permission if not already granted.
     const requestedPermission =
         await Notifications.requestPermissionsAsync();
 
-    return (
+    const permissionGranted =
         requestedPermission.granted ||
         requestedPermission.ios?.status ===
-        Notifications.IosAuthorizationStatus.PROVISIONAL
-    );
+        Notifications.IosAuthorizationStatus.PROVISIONAL;
+
+    if (!permissionGranted) {
+        return {
+            granted: false,
+            reason: "denied",
+        };
+    }
+
+    return { granted: true };
 }
 
-// Cancel previously scheduled check-in reminders
-export async function cancelDailyCheckinReminder(): Promise<void> {
+// Cancel previously scheduled check-in reminders.
+export async function cancelDailyCheckinReminder():
+    Promise<void> {
+
     const scheduledNotifications =
         await Notifications.getAllScheduledNotificationsAsync();
 
@@ -64,10 +95,11 @@ export async function cancelDailyCheckinReminder(): Promise<void> {
     );
 }
 
-// Schedule a repeating daily reminder
+// Schedule a repeating daily reminder.
 export async function scheduleDailyCheckinReminder(
     time: string
-): Promise<boolean> {
+): Promise<NotificationScheduleResult> {
+
     const [hours, minutes] = time.split(":").map(Number);
 
     if (
@@ -81,10 +113,14 @@ export async function scheduleDailyCheckinReminder(
         throw new Error("Invalid reminder time");
     }
 
-    const permissionGranted = await requestNotificationPermission();
+    const permission =
+        await requestNotificationPermission();
 
-    if (!permissionGranted) {
-        return false;
+    if (!permission.granted) {
+        return {
+            scheduled: false,
+            reason: permission.reason,
+        };
     }
 
     // Remove the previous reminder before scheduling another.
@@ -108,5 +144,5 @@ export async function scheduleDailyCheckinReminder(
         },
     });
 
-    return true;
+    return { scheduled: true };
 }

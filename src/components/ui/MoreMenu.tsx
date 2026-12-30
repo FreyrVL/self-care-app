@@ -9,7 +9,13 @@ import DeleteConfirmation from "./DeleteConfirmation";
 type MoreMenuProps = {
     // Let the parent screen handle the deletion
     onDelete: () => void;
-    screenCategory: string
+    screenCategory:
+    | "journal entry"
+    | "check-in"
+    | "task"
+    | "reward"
+    | "cycle entry"
+    | "sleep entry";
 }
 
 export default function MoreMenu({ onDelete, screenCategory }: MoreMenuProps) {
@@ -42,8 +48,17 @@ export default function MoreMenu({ onDelete, screenCategory }: MoreMenuProps) {
         <>
             {/* More menu button to open menu */}
             {!menuVisible && (
-                <Pressable onPress={() => setMenuVisible(true)}>
-                    <Ellipsis size={20} color={colors.text} />
+                <Pressable
+                    onPress={() => setMenuVisible(true)}
+                    accessibilityRole="button"
+                    accessibilityLabel="More options"
+                    accessibilityHint="Opens additional actions"
+                    accessibilityState={{ expanded: menuVisible }}>
+                    <Ellipsis
+                        size={20}
+                        color={colors.text}
+                        accessibilityRole="button"
+                        accessibilityLabel="Close menu" />
                 </Pressable>
             )}
 
@@ -52,6 +67,7 @@ export default function MoreMenu({ onDelete, screenCategory }: MoreMenuProps) {
                 transparent={true}
                 visible={menuVisible}
                 onRequestClose={closeMenu}
+                accessibilityViewIsModal={true}
             >
                 <View style={styles.menuModal}>
                     {/* Invisible backdrop to darken screen when menu open & to close menu if tapped */}
@@ -84,7 +100,7 @@ export default function MoreMenu({ onDelete, screenCategory }: MoreMenuProps) {
             </Modal>
             {
                 deleteDialogVisible && (
-                    <DeleteConfirmation typeOfDeletion={"journal"}
+                    <DeleteConfirmation typeOfDeletion={screenCategory}
                         visible={true}
                         onCancel={cancelDelete}
                         onConfirm={confirmDelete} />

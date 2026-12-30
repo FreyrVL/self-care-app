@@ -42,6 +42,7 @@ export default function ScreenHeader(props: ScreenHeaderProps) {
 
     return (
         <View
+            accessibilityRole="header"
             style={[
                 styles.container,
                 variant === 'home' && styles.homeContainer,
