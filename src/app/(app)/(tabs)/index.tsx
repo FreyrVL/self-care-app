@@ -52,7 +52,7 @@ export default function HomeScreen() {
 
         if (currentTimeInMinutes >= startOfMorning && currentTimeInMinutes <= endOfMorning) setGreeting("Good morning, " + userName);
         if (currentTimeInMinutes >= startOfAfternoon && currentTimeInMinutes <= endOfAfternoon) setGreeting("Good afternoon, " + userName);
-        if (currentTimeInMinutes >= startOfEvening && currentTimeInMinutes <= endOfEvening) setGreeting("Good evening, " + userName);
+        if (currentTimeInMinutes >= startOfEvening || currentTimeInMinutes <= endOfEvening) setGreeting("Good evening, " + userName);
     }
 
     return (
