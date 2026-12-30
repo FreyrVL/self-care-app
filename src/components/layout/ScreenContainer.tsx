@@ -10,18 +10,13 @@ type ScreenContainerProps = {
     hasTabBar?: boolean;
 }
 
-
-
 export default function ScreenContainer({
     children,
     scrollable = true,
     padding = true,
     hasTabBar = false
 }: ScreenContainerProps) {
-
     const insets = useSafeAreaInsets();
-
-
     const contentStyle = {
         flexGrow: 1,                                    // Content will fill up all available space if shorter than screen length, but scrolls if longer
         paddingHorizontal: padding ? spacing.lg : 0,    // Large horizontal padding
