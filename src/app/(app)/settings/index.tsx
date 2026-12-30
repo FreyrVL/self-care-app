@@ -17,6 +17,7 @@ import {
     View
 } from "react-native";
 
+import BiometricSettings from "@/components/security/BiometricSettings";
 import { useAuth } from "@/contexts/AuthContext";
 import { cancelDailyCheckinReminder, scheduleDailyCheckinReminder } from "@/services/notificationService";
 import { getPreferences, savePreferences, UserPreferences } from "@/services/preferencesService";
@@ -211,6 +212,8 @@ export default function SettingsScreen() {
                                 ios_backgroundColor={colors.border}
                             />
                         </View>
+                        <BiometricSettings />
+
 
                         {preferences?.dailyReminderEnabled && (
                             <>
