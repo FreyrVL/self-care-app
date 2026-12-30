@@ -1,6 +1,7 @@
 import ScreenContainer from "@/components/layout/ScreenContainer";
 import ScreenHeader from "@/components/layout/ScreenHeader";
 import BackButton from "@/components/ui/BackButton";
+import CustomSwitch from "@/components/ui/CustomSwitch";
 import SaveButton from "@/components/ui/SaveButton";
 import { useAuth } from "@/contexts/AuthContext";
 import { saveCycleLog } from "@/services/cycleService";
@@ -9,7 +10,7 @@ import { CreateCycleLog, CycleFlow } from "@/types/cycle";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { router } from "expo-router";
 import { useState } from "react";
-import { ActivityIndicator, Platform, Pressable, StyleSheet, Switch, Text, TextInput, View } from "react-native";
+import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 
 const flowOptions: { value: CycleFlow; label: string }[] = [
     { value: "spotting", label: "Spotting" },
@@ -109,14 +110,13 @@ export default function CycleLogScreen() {
                         <Text style={styles.sectionTitle}>Bleeding</Text>
                         <Text style={styles.helper}>Were you bleeding on this day?</Text>
                     </View>
-                    <Switch
+                    <CustomSwitch
                         value={bleeding}
                         onValueChange={setBleeding}
-                        accessibilityRole="switch"
-                        accessibilityLabel="Bleeding"
-                        accessibilityHint="Turn on if you were bleeding on the selected date."
-                        accessibilityState={{ checked: bleeding }}
+                        label="Bleeding"
+                        hint="Turn on if you were bleeding on the selected date."
                     />
+
                 </View>
             </View>
 

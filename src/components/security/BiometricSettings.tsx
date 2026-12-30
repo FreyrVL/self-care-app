@@ -3,7 +3,8 @@ import { getPreferences, savePreferences, UserPreferences } from "@/services/pre
 import { colors, radii, spacing, typography } from "@/theme";
 import * as LocalAuthentication from "expo-local-authentication";
 import { useEffect, useState } from "react";
-import { ActivityIndicator, StyleSheet, Switch, Text, View } from "react-native";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import CustomSwitch from "../ui/CustomSwitch";
 
 export default function BiometricSettings() {
     const { userId } = useAuth();
@@ -138,14 +139,12 @@ function SettingRow({ label, description, value, disabled, onChange }: SettingRo
                 <Text style={styles.label}>{label}</Text>
                 <Text style={styles.description}>{description}</Text>
             </View>
-            <Switch
+            <CustomSwitch
                 value={value}
                 onValueChange={onChange}
                 disabled={disabled}
-                accessibilityRole="switch"
-                accessibilityLabel={label}
-                accessibilityHint={description}
-                accessibilityState={{ checked: value, disabled }}
+                label={label}
+                hint={description}
             />
         </View>
     );

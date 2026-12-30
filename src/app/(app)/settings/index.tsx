@@ -12,12 +12,12 @@ import {
     Platform,
     Pressable,
     StyleSheet,
-    Switch,
     Text,
     View
 } from "react-native";
 
 import BiometricSettings from "@/components/security/BiometricSettings";
+import CustomSwitch from "@/components/ui/CustomSwitch";
 import { useAuth } from "@/contexts/AuthContext";
 import { cancelDailyCheckinReminder, scheduleDailyCheckinReminder } from "@/services/notificationService";
 import { getPreferences, savePreferences, UserPreferences } from "@/services/preferencesService";
@@ -197,19 +197,12 @@ export default function SettingsScreen() {
                                 </Text>
                             </View>
 
-                            <Switch
-                                accessibilityLabel="Daily check-in reminders"
-                                accessibilityHint="Turns daily check-in reminders on or off"
-                                accessibilityRole="switch"
+                            <CustomSwitch
+                                label="Daily check-in reminders"
+                                hint="Turns daily check-in reminders on or off"
                                 disabled={isLoading || isSaving || !preferences}
                                 value={preferences?.dailyReminderEnabled ?? false}
                                 onValueChange={handleReminderToggle}
-                                trackColor={{
-                                    false: colors.border,
-                                    true: colors.primary
-                                }}
-                                thumbColor={colors.backgroundAlt}
-                                ios_backgroundColor={colors.border}
                             />
                         </View>
                         <BiometricSettings />
