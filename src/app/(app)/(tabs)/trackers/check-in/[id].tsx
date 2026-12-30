@@ -1,9 +1,11 @@
 // Detail view for a saved daily check-in, including a confirmed delete action.
+
 import ScreenContainer from "@/components/layout/ScreenContainer";
 import ScreenHeader from "@/components/layout/ScreenHeader";
 import BackButton from "@/components/ui/BackButton";
 import DeleteButton from "@/components/ui/DeleteButton";
 import DeleteConfirmation from "@/components/ui/DeleteConfirmation";
+
 import { useAuth } from "@/contexts/AuthContext";
 import { deleteCheckin, getCheckin } from "@/services/checkinService";
 import { colors, radii, spacing, typography } from "@/theme";
@@ -18,8 +20,8 @@ const moodLabels: Record<Mood, string> = {
 
 export default function CheckInEntry() {
     const { id } = useLocalSearchParams<{ id: string }>();
-    const { session } = useAuth();
-    const userId = session?.user.id;
+    const { userId } = useAuth();
+
     const [checkin, setCheckin] = useState<CheckIn | null>(null);
     const [loading, setLoading] = useState(true);
     const [isDeleting, setIsDeleting] = useState(false);
@@ -34,7 +36,7 @@ export default function CheckInEntry() {
                 if (data) setCheckin(data);
             } catch (error) {
                 console.error("Could not load check-in:", error);
-                throw error;
+                setError("Could not load this check-in. Please try again.");
             } finally {
                 setLoading(false);
             }
@@ -66,7 +68,7 @@ export default function CheckInEntry() {
     const timeString = entryCreatedAt?.toLocaleTimeString() ?? "";
 
     return (
-        <ScreenContainer>
+        <ScreenContainer hasTabBar>
             <ScreenHeader
                 title="Check-in entry"
                 variant="detail"

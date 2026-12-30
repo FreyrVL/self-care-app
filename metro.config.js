@@ -4,7 +4,6 @@ const { getDefaultConfig } = require('expo/metro-config');
 /** @type {import('expo/metro-config').MetroConfig} */
 const config = getDefaultConfig(__dirname);
 
-module.exports = config;
 // Allow Metro to resolve WebAssembly files.
 config.resolver.assetExts.push('wasm');
 

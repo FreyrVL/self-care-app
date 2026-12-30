@@ -6,7 +6,7 @@ import BackButton from "@/components/ui/BackButton";
 
 export default function SleepHistory() {
     return (
-        <ScreenContainer>
+        <ScreenContainer hasTabBar>
             <ScreenHeader title="Sleep history" variant="detail" leftAction={<BackButton />} />
         </ScreenContainer>
     );

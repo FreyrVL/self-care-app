@@ -16,7 +16,9 @@ export default function JournalEntryCard({ entry }: CardProps) {
             <Link href={{
                 pathname: "/(app)/(tabs)/journal/[id]",
                 params: { id: entry.id }
-            }}>
+            }}
+                accessibilityRole="link"
+                accessibilityLabel={`Journal entry from ${dateString}.`}>
                 <Pressable style={{ gap: spacing.xs }}>
                     {entry.title && (
                         <Text style={styles.title}>{entry.title}</Text>

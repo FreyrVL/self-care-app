@@ -4,17 +4,17 @@ import ScreenContainer from "@/components/layout/ScreenContainer";
 import ScreenHeader from "@/components/layout/ScreenHeader";
 import BackButton from "@/components/ui/BackButton";
 import SaveButton from "@/components/ui/SaveButton";
+
 import { useAuth } from "@/contexts/AuthContext";
 import { createJournalEntry } from "@/services/journalService";
 import { colors, radii, spacing, typography } from "@/theme";
 import { CreateJournalEntry } from "@/types/journal";
 import { router } from "expo-router";
 import { useState } from "react";
-import { StyleSheet, TextInput, View } from "react-native";
+import { StyleSheet, Text, TextInput, View } from "react-native";
 
 export default function JournalEntryCreate() {
-    const { session } = useAuth();
-    const userId = session?.user.id;
+    const { userId } = useAuth();
 
     const [titleIsFocused, setTitleIsFocused] = useState(false);
     const [contentIsFocused, setContentIsFocused] = useState(false);
@@ -23,7 +23,6 @@ export default function JournalEntryCreate() {
     const [content, setContent] = useState('');
 
     const [isSubmitting, setIsSubmitting] = useState(false);
-    //const [saveDisabled, setSaveDisabled] = useState(false);
     const saveDisabled = content.trim().length === 0;
     const [error, setError] = useState<string | null>(null);
 
@@ -55,7 +54,7 @@ export default function JournalEntryCreate() {
     }
 
     return (
-        <ScreenContainer>
+        <ScreenContainer hasTabBar>
             <View style={styles.screenContent}>
                 <ScreenHeader
                     title="New journal entry"
@@ -63,6 +62,13 @@ export default function JournalEntryCreate() {
                     leftAction={<BackButton fallBackRoute={"/(app)/(tabs)/journal"} />}
                     rightAction={<SaveButton onPress={handleSave} isSubmitting={isSubmitting} disabled={saveDisabled} />}
                 />
+                {error && (
+                    <Text style={styles.error}
+                        accessibilityRole="alert"
+                        accessibilityLiveRegion="polite">
+                        {error}
+                    </Text>
+                )}
 
                 <View style={styles.inputGroup}>
                     <View style={[
@@ -76,6 +82,8 @@ export default function JournalEntryCreate() {
                             onFocus={() => setTitleIsFocused(true)}
                             onBlur={() => setTitleIsFocused(false)}
                             onChangeText={setTitle}
+                            accessibilityHint="Enter a journal title, or leave blank"
+                            accessibilityLabel="Journal title"
                         />
                     </View>
 
@@ -92,6 +100,8 @@ export default function JournalEntryCreate() {
                             onFocus={() => setContentIsFocused(true)}
                             onBlur={() => setContentIsFocused(false)}
                             onChangeText={setContent}
+                            accessibilityLabel="Journal text"
+                            accessibilityHint="Type your journal entry here"
                         />
                     </View>
                 </View>
@@ -139,4 +149,8 @@ const styles = StyleSheet.create({
     contentInput: {
         textAlignVertical: 'top',
     },
+    error: {
+        ...typography.bodySmall,
+        color: colors.error
+    }
 });

@@ -68,7 +68,9 @@ export default function TagInput({ value, onChange }: TagInputProps) {
                         <Text style={styles.tagText}>{tag}</Text>
                         <Pressable
                             onPress={() => removeTag(tag)}
+                            accessibilityRole="button"
                             accessibilityLabel={`Remove ${tag}`}
+                            accessibilityHint={`Removes the ${tag} emotion`}
                             hitSlop={8}
                         >
                             <Text>
@@ -86,6 +88,8 @@ export default function TagInput({ value, onChange }: TagInputProps) {
                 placeholder="Type an emotion..."
                 placeholderTextColor={colors.textSecondary}
                 onSubmitEditing={addTag}
+                accessibilityLabel="Add an emotion"
+                accessibilityHint="Enter an emotion and type space to add it to your check-in"
             />
         </View>
     );

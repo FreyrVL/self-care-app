@@ -6,9 +6,13 @@ import BackButton from "@/components/ui/BackButton";
 import MoreMenu from "@/components/ui/MoreMenu";
 
 export default function CycleEntry() {
+    function handleDelete() {
+        // placeholder event handler
+    }
+
     return (
-        <ScreenContainer>
-            <ScreenHeader title="Cycle entry" variant="detail" leftAction={<BackButton />} rightAction={<MoreMenu />} />
+        <ScreenContainer hasTabBar>
+            <ScreenHeader title="Cycle entry" variant="detail" leftAction={<BackButton />} rightAction={<MoreMenu screenCategory="cycle entry" onDelete={handleDelete} />} />
         </ScreenContainer>
     );
 }

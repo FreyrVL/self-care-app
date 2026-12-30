@@ -4,19 +4,19 @@ import ScreenContainer from "@/components/layout/ScreenContainer";
 import ScreenHeader from "@/components/layout/ScreenHeader";
 import BackButton from "@/components/ui/BackButton";
 import SaveButton from "@/components/ui/SaveButton";
+
 import { useAuth } from "@/contexts/AuthContext";
 import { editJournalEntry, getJournalEntry } from "@/services/journalService";
 import { colors, radii, spacing, typography } from "@/theme";
 import { EditJournalEntry, JournalEntry } from "@/types/journal";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { StyleSheet, TextInput, View } from "react-native";
+import { ActivityIndicator, StyleSheet, TextInput, View } from "react-native";
 
 export default function JournalEntryEdit() {
     const { id } = useLocalSearchParams<{ id: string }>();
 
-    const { session } = useAuth();
-    const userId = session?.user.id;
+    const { userId } = useAuth();
 
     const [titleIsFocused, setTitleIsFocused] = useState(false);
     const [contentIsFocused, setContentIsFocused] = useState(false);
@@ -84,7 +84,7 @@ export default function JournalEntryEdit() {
     }, [userId, id]);
 
     return (
-        <ScreenContainer>
+        <ScreenContainer hasTabBar>
             <View style={styles.screenContent}>
                 <ScreenHeader
                     title="Edit journal entry"
@@ -93,38 +93,50 @@ export default function JournalEntryEdit() {
                     rightAction={<SaveButton onPress={handleSave} isSubmitting={isSubmitting} disabled={saveDisabled} />}
                 />
 
-                <View style={styles.inputGroup}>
-                    <View style={[
-                        styles.inputContainer,
-                        titleIsFocused && styles.inputFocused
-                    ]}>
-                        <TextInput
-                            style={styles.input}
-                            placeholder="Title (optional)"
-                            value={title}
-                            onFocus={() => setTitleIsFocused(true)}
-                            onBlur={() => setTitleIsFocused(false)}
-                            onChangeText={setTitle}
-                        />
-                    </View>
+                {isLoading ? (
+                    <ActivityIndicator
+                        size="large"
+                        color={colors.primary}
+                    />
+                ) : (
+                    <View style={styles.inputGroup}>
+                        <View style={[
+                            styles.inputContainer,
+                            titleIsFocused && styles.inputFocused
+                        ]}>
+                            <TextInput
+                                style={styles.input}
+                                placeholder="Title (optional)"
+                                value={title}
+                                onFocus={() => setTitleIsFocused(true)}
+                                onBlur={() => setTitleIsFocused(false)}
+                                onChangeText={setTitle}
+                                accessibilityLabel="Journal title"
+                                accessibilityHint="Type a new journal title here, or leave blank"
+                            />
+                        </View>
 
-                    <View style={[
-                        styles.inputContainer,
-                        styles.contentContainer,
-                        contentIsFocused && styles.inputFocused
-                    ]}>
-                        <TextInput
-                            multiline
-                            style={[styles.input, styles.contentInput]}
-                            placeholder="A space for all your thoughts"
-                            value={content}
-                            onFocus={() => setContentIsFocused(true)}
-                            onBlur={() => setContentIsFocused(false)}
-                            onChangeText={setContent}
-                        />
+                        <View style={[
+                            styles.inputContainer,
+                            styles.contentContainer,
+                            contentIsFocused && styles.inputFocused
+                        ]}>
+                            <TextInput
+                                multiline
+                                style={[styles.input, styles.contentInput]}
+                                placeholder="A space for all your thoughts"
+                                value={content}
+                                onFocus={() => setContentIsFocused(true)}
+                                onBlur={() => setContentIsFocused(false)}
+                                onChangeText={setContent}
+                                accessibilityLabel="Journal text"
+                                accessibilityHint="Change your journal entry's text here"
+                            />
+                        </View>
                     </View>
-                </View>
+                )};
             </View>
+
         </ScreenContainer>
     );
 }

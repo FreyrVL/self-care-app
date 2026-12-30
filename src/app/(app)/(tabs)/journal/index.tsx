@@ -4,6 +4,7 @@ import ScreenContainer from "@/components/layout/ScreenContainer";
 import ScreenHeader from "@/components/layout/ScreenHeader";
 import AddButton from "@/components/ui/AddButton";
 import JournalEntryCard from "@/components/ui/JournalEntryCard";
+
 import { useAuth } from "@/contexts/AuthContext";
 import { getJournalEntries } from "@/services/journalService";
 import { globalStyles } from "@/styles/globalStyles";
@@ -14,8 +15,8 @@ import { useCallback, useState } from "react";
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function JournalScreen() {
-    const { session } = useAuth();
-    const userId = session?.user.id;
+    const { userId } = useAuth();
+
     const [journalEntries, setJournalEntries] = useState<JournalEntry[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -49,7 +50,7 @@ export default function JournalScreen() {
     }
 
     return (
-        <ScreenContainer>
+        <ScreenContainer scrollable={false} hasTabBar>
             <ScreenHeader title="Journal" variant="page" rightAction={<AddButton onPress={redirectCreate} />} />
             {error && (
                 <View style={globalStyles.errorContainer}>
@@ -82,7 +83,7 @@ export default function JournalScreen() {
                         <Text style={styles.infoText}>You have no journal entries yet!<br />
                             Create your first one using the button below and it will show up here.
                         </Text>
-                        <Link href={{
+                        <Link asChild={true} href={{
                             pathname: "/(app)/(tabs)/journal/create",
                         }}>
                             <Pressable style={[globalStyles.button, globalStyles.buttonPrimary]}>

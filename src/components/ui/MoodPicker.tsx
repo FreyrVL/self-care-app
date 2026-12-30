@@ -11,36 +11,74 @@ type TagInputProps = {
 export default function MoodPicker({ value, onChange }: TagInputProps) {
     return (
         <>
-            <View style={styles.moodpicker}>
-                <Pressable style={styles.mood} onPress={() => {
-                    onChange("very_low");
-                }}>
+            <View
+                style={styles.moodpicker}
+                accessibilityRole="radiogroup"
+                accessibilityLabel="Select your mood">
+                <Pressable
+                    accessibilityRole="radio"
+                    accessibilityState={{
+                        checked: value === "very_low"
+                    }}
+                    accessibilityLabel="Very low"
+                    style={styles.mood}
+                    onPress={() => {
+                        onChange("very_low");
+                    }}>
                     <View style={[styles.moodIcon, value === "very_low" && styles.selectedMood]}>
-                        <CloudLightning />
+                        <CloudLightning color={colors.text} />
                     </View>
                     <Text style={styles.moodText}>Very low</Text>
                 </Pressable>
-                <Pressable style={styles.mood} onPress={() => { onChange("low") }}>
+                <Pressable
+                    accessibilityRole="radio"
+                    accessibilityState={{
+                        checked: value === "low"
+                    }}
+                    accessibilityLabel="Low"
+                    style={styles.mood}
+                    onPress={() => { onChange("low") }}>
                     <View style={[styles.moodIcon, value === "low" && styles.selectedMood]}>
-                        <CloudRain />
+                        <CloudRain color={colors.text} />
                     </View>
                     <Text style={styles.moodText}>Low</Text>
                 </Pressable>
-                <Pressable style={styles.mood} onPress={() => { onChange("okay") }}>
+                <Pressable
+                    accessibilityRole="radio"
+                    accessibilityState={{
+                        checked: value === "okay"
+                    }}
+                    accessibilityLabel="Okay"
+                    style={styles.mood}
+                    onPress={() => { onChange("okay") }}>
                     <View style={[styles.moodIcon, value === "okay" && styles.selectedMood]}>
-                        <Cloud />
+                        <Cloud color={colors.text} />
                     </View>
                     <Text style={styles.moodText}>Okay</Text>
                 </Pressable>
-                <Pressable style={styles.mood} onPress={() => { onChange("good") }}>
+                <Pressable
+                    accessibilityRole="radio"
+                    accessibilityState={{
+                        checked: value === "good"
+                    }}
+                    accessibilityLabel="Good"
+                    style={styles.mood}
+                    onPress={() => { onChange("good") }}>
                     <View style={[styles.moodIcon, value === "good" && styles.selectedMood]}>
-                        <CloudSun />
+                        <CloudSun color={colors.text} />
                     </View>
                     <Text style={styles.moodText}>Good</Text>
                 </Pressable>
-                <Pressable style={styles.mood} onPress={() => { onChange("very_good") }}>
+                <Pressable
+                    accessibilityRole="radio"
+                    accessibilityState={{
+                        checked: value === "very_good"
+                    }}
+                    accessibilityLabel="Very good"
+                    style={styles.mood}
+                    onPress={() => { onChange("very_good") }}>
                     <View style={[styles.moodIcon, value === "very_good" && styles.selectedMood]}>
-                        <Sun />
+                        <Sun color={colors.text} />
                     </View>
                     <Text style={styles.moodText}>Very good</Text>
                 </Pressable>
@@ -66,7 +104,6 @@ const styles = StyleSheet.create({
         ...typography.label,
         fontSize: 10,
         color: colors.text,
-        wordWrap: 'wrap',
         textAlign: 'center'
     },
     moodIcon: {

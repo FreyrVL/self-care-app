@@ -4,6 +4,7 @@ import ScreenContainer from "@/components/layout/ScreenContainer";
 import ScreenHeader from "@/components/layout/ScreenHeader";
 import BackButton from "@/components/ui/BackButton";
 import CheckinEntryCard from "@/components/ui/CheckinEntryCard";
+
 import { useAuth } from "@/contexts/AuthContext";
 import { getCheckins } from "@/services/checkinService";
 import { globalStyles } from "@/styles/globalStyles";
@@ -14,8 +15,8 @@ import { useCallback, useState } from "react";
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function CheckInHistory() {
-    const { session } = useAuth();
-    const userId = session?.user.id;
+    const { userId } = useAuth();
+
     const [checkins, setCheckins] = useState<CheckIn[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -44,7 +45,7 @@ export default function CheckInHistory() {
     );
 
     return (
-        <ScreenContainer>
+        <ScreenContainer scrollable={false} hasTabBar>
             <ScreenHeader title="Check-in history" variant="detail" leftAction={<BackButton />} />
 
             {error && (
@@ -83,7 +84,7 @@ export default function CheckInHistory() {
                         }}>
                             <Pressable style={[globalStyles.button, globalStyles.buttonPrimary]}>
                                 <Text>
-                                    New journal entry
+                                    New check-in
                                 </Text>
                             </Pressable>
                         </Link>

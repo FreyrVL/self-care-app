@@ -6,7 +6,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import '../../../../global.css';
 
-
 export default function TabsLayout() {
     const insets = useSafeAreaInsets();
     return (
@@ -51,6 +50,7 @@ export default function TabsLayout() {
                 name="index"
                 options={{
                     title: 'Home',
+                    tabBarAccessibilityLabel: "Home tab",
                     tabBarIcon: ({ focused, color }) => (
                         <View style={[
                             styles.iconContainer,
@@ -66,6 +66,7 @@ export default function TabsLayout() {
                 name="trackers"
                 options={{
                     title: 'Trackers',
+                    tabBarAccessibilityLabel: "Trackers tab",
                     tabBarIcon: ({ focused, color }) => (
                         <View style={[
                             styles.iconContainer,
@@ -81,6 +82,7 @@ export default function TabsLayout() {
                 name="journal"
                 options={{
                     title: 'Journal',
+                    tabBarAccessibilityLabel: "Journal tab",
                     popToTopOnBlur: true,
                     tabBarIcon: ({ focused, color }) => (
                         <View style={[
@@ -97,6 +99,7 @@ export default function TabsLayout() {
                 name="rewards"
                 options={{
                     title: 'Rewards',
+                    tabBarAccessibilityLabel: "Rewards tab",
                     tabBarIcon: ({ focused, color }) => (
                         <View style={[
                             styles.iconContainer,

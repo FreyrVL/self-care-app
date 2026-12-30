@@ -6,9 +6,12 @@ import BackButton from "@/components/ui/BackButton";
 import MoreMenu from "@/components/ui/MoreMenu";
 
 export default function Reward() {
+    function handleDelete() {
+        // placeholder event handler
+    }
     return (
-        <ScreenContainer>
-            <ScreenHeader title="<reward name>" variant="page" leftAction={<BackButton />} rightAction={<MoreMenu />} />
+        <ScreenContainer hasTabBar>
+            <ScreenHeader title="<reward name>" variant="page" leftAction={<BackButton />} rightAction={<MoreMenu onDelete={handleDelete} screenCategory="reward" />} />
         </ScreenContainer>
     );
 }
