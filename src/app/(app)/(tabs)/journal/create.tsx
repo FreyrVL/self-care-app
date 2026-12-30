@@ -14,8 +14,7 @@ import { useState } from "react";
 import { StyleSheet, TextInput, View } from "react-native";
 
 export default function JournalEntryCreate() {
-    const { session } = useAuth();
-    const userId = session?.user.id;
+    const { userId } = useAuth();
 
     const [titleIsFocused, setTitleIsFocused] = useState(false);
     const [contentIsFocused, setContentIsFocused] = useState(false);

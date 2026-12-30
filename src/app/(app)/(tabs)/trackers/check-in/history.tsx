@@ -15,8 +15,8 @@ import { useCallback, useState } from "react";
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function CheckInHistory() {
-    const { session } = useAuth();
-    const userId = session?.user.id;
+    const { userId } = useAuth();
+
     const [checkins, setCheckins] = useState<CheckIn[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);

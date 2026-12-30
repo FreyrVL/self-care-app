@@ -16,8 +16,7 @@ import { useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 
 export default function JournalEntryDetails() {
-    const { session } = useAuth();
-    const userId = session?.user.id;
+    const { userId } = useAuth();
     const [journalEntry, setJournalEntry] = useState<JournalEntry>();
     const { id } = useLocalSearchParams<{ id: string }>();
     const [isLoading, setIsLoading] = useState(true);

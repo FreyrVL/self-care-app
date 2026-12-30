@@ -15,8 +15,7 @@ import { useCallback, useState } from "react";
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function JournalScreen() {
-    const { session } = useAuth();
-    const userId = session?.user.id;
+    const { userId } = useAuth();
 
     const [journalEntries, setJournalEntries] = useState<JournalEntry[]>([]);
     const [isLoading, setIsLoading] = useState(true);

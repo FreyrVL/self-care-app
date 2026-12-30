@@ -21,8 +21,7 @@ export default function SettingsScreen() {
     const [isSaving, setIsSaving] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
     const [preferences, setPreferences] = useState<UserPreferences>();
-    const { session } = useAuth();
-    const userId = session?.user.id;
+    const { userId } = useAuth();
 
     // Load preferences when opening page
     useEffect(() => {

@@ -20,8 +20,7 @@ const moodLabels: Record<Mood, string> = {
 
 export default function CheckInEntry() {
     const { id } = useLocalSearchParams<{ id: string }>();
-    const { session } = useAuth();
-    const userId = session?.user.id;
+    const { userId } = useAuth();
 
     const [checkin, setCheckin] = useState<CheckIn | null>(null);
     const [loading, setLoading] = useState(true);

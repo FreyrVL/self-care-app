@@ -15,10 +15,9 @@ import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 export default function HomeScreen() {
     const [checkedInToday, setCheckedInToday] = useState<boolean>(false);
-    const { signOut, session } = useAuth();
+    const { signOut, session, userId } = useAuth();
     const [error, setError] = useState<string>();
     const [isLoading, setIsLoading] = useState<boolean>(false);
-    const userId = session?.user.id;
     const [greeting, setGreeting] = useState<string>("");
     const userName = session?.user.user_metadata["display_name"];
     const [menuIsVisible, setMenuIsVisible] = useState<boolean>(false);

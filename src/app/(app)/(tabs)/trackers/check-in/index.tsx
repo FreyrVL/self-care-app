@@ -16,8 +16,7 @@ import { useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 
 export default function CheckInScreen() {
-    const { session } = useAuth();
-    const userId = session?.user.id;
+    const { session, userId } = useAuth();
 
     const [emotions, setEmotions] = useState<string[]>([]);
     const [mood, setMood] = useState<Mood | undefined>();

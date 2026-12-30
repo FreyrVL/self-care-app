@@ -6,9 +6,12 @@ import AddButton from "@/components/ui/AddButton";
 import BackButton from "@/components/ui/BackButton";
 
 export default function MedicationScreen() {
+    function handleAdd() {
+        // placeholder event handler
+    }
     return (
         <ScreenContainer>
-            <ScreenHeader title="Medication" variant="detail" leftAction={<BackButton />} rightAction={<AddButton />} />
+            <ScreenHeader title="Medication" variant="detail" leftAction={<BackButton />} rightAction={<AddButton onPress={handleAdd} />} />
         </ScreenContainer>
     );
 }
