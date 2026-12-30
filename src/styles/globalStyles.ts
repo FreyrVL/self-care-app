@@ -1,3 +1,4 @@
+
 import { colors, radii, spacing, typography } from "@/theme";
 import { StyleSheet } from "react-native";
 
@@ -45,7 +46,7 @@ export const globalStyles = StyleSheet.create({
     borderWidth: 2
   },
   buttonText: {
-    ...typography.bodySmall,
+    ...typography.button,
     color: colors.text
   },
   buttonGroup: {
@@ -89,6 +90,7 @@ export const globalStyles = StyleSheet.create({
   input: {
     flex: 1,
     fontFamily: typography.body.fontFamily,
+    fontSize: typography.body.fontSize,
     color: colors.text,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
@@ -203,4 +205,3 @@ export const globalStyles = StyleSheet.create({
     marginTop: spacing.xs,
   },
 });
-
