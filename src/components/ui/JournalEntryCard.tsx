@@ -18,7 +18,8 @@ export default function JournalEntryCard({ entry }: CardProps) {
                 params: { id: entry.id }
             }}
                 accessibilityRole="link"
-                accessibilityLabel={`Journal entry from ${dateString}.`}>
+                accessibilityLabel={`Journal entry from ${dateString}.`}
+                asChild={true}>
                 <Pressable style={{ gap: spacing.xs }}>
                     {entry.title && (
                         <Text style={styles.title}>{entry.title}</Text>
@@ -38,7 +39,8 @@ const styles = StyleSheet.create({
         borderWidth: 2,
         borderColor: colors.border,
         borderRadius: radii.md,
-        padding: spacing.md
+        padding: spacing.md,
+        backgroundColor: colors.background
     },
     title: {
         ...typography.heading3

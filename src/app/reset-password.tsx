@@ -329,6 +329,7 @@ export default function ResetPasswordScreen() {
                                     <TextInput
                                         style={globalStyles.input}
                                         placeholder="Enter your email"
+                                        placeholderTextColor={colors.text}
                                         value={email}
                                         autoComplete="email"
                                         inputMode="email"
@@ -387,6 +388,7 @@ export default function ResetPasswordScreen() {
                                     <TextInput
                                         style={globalStyles.input}
                                         placeholder="New password"
+                                        placeholderTextColor={colors.text}
                                         value={password}
                                         secureTextEntry
                                         autoComplete="new-password"
@@ -439,6 +441,7 @@ export default function ResetPasswordScreen() {
                                     <TextInput
                                         style={globalStyles.input}
                                         placeholder="Confirm new password"
+                                        placeholderTextColor={colors.text}
                                         value={confirmPassword}
                                         secureTextEntry
                                         autoComplete="new-password"

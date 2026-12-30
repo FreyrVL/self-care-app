@@ -30,8 +30,8 @@ const styles = StyleSheet.create({
     card: {
         borderWidth: 2,
         borderColor: colors.border,
-        backgroundColor: colors.backgroundAlt,
-        padding: spacing.lg,
+        backgroundColor: colors.background,
+        padding: spacing.sm,
         borderRadius: radii.md,
         flexGrow: 1,                    // fill remaining gaps automatically
         aspectRatio: 1,                 // keeps cards square

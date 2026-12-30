@@ -39,7 +39,8 @@ const styles = StyleSheet.create({
         padding: spacing.xs,
         flexDirection: 'row',
         justifyContent: 'space-evenly',
-        borderRadius: radii.md
+        borderRadius: radii.md,
+        backgroundColor: colors.background
     },
     number: {
         alignItems: "center",

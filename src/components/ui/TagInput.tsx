@@ -124,5 +124,6 @@ const styles = StyleSheet.create({
         borderColor: colors.border,
         borderRadius: radii.md,
         color: colors.text,
+        backgroundColor: colors.background
     },
 });

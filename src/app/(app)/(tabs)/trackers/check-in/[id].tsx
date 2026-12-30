@@ -107,7 +107,7 @@ export default function CheckInEntry() {
 }
 
 const styles = StyleSheet.create({
-    card: { backgroundColor: colors.backgroundAlt, borderColor: colors.border, borderWidth: 1, borderRadius: radii.md, padding: spacing.lg, gap: spacing.sm },
+    card: { backgroundColor: colors.background, borderColor: colors.border, borderWidth: 1, borderRadius: radii.md, padding: spacing.lg, gap: spacing.sm },
     date: { ...typography.heading2, color: colors.text, marginBottom: spacing.sm },
     heading: { ...typography.heading3, color: colors.text },
     text: { ...typography.body, color: colors.textSecondary },

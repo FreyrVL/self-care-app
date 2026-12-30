@@ -107,6 +107,7 @@ export default function JournalEntryEdit() {
                             <TextInput
                                 style={styles.input}
                                 placeholder="Title (optional)"
+                                placeholderTextColor={colors.text}
                                 value={title}
                                 onFocus={() => setTitleIsFocused(true)}
                                 onBlur={() => setTitleIsFocused(false)}
@@ -125,6 +126,7 @@ export default function JournalEntryEdit() {
                                 multiline
                                 style={[styles.input, styles.contentInput]}
                                 placeholder="A space for all your thoughts"
+                                placeholderTextColor={colors.text}
                                 value={content}
                                 onFocus={() => setContentIsFocused(true)}
                                 onBlur={() => setContentIsFocused(false)}
@@ -134,7 +136,7 @@ export default function JournalEntryEdit() {
                             />
                         </View>
                     </View>
-                )};
+                )}
             </View>
 
         </ScreenContainer>
@@ -150,12 +152,13 @@ const styles = StyleSheet.create({
     inputContainer: {
         flexDirection: 'row',
         alignItems: 'center',
-        borderWidth: 1,
-        borderColor: colors.primary,
+        borderWidth: 2,
+        borderColor: colors.border,
         borderRadius: radii.md,
         paddingVertical: spacing.xs,
         paddingHorizontal: spacing.md,
         width: '100%',
+        backgroundColor: colors.background
     },
     inputFocused: {
         borderColor: colors.accent,

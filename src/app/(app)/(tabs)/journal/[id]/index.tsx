@@ -125,7 +125,8 @@ const styles = StyleSheet.create({
         borderWidth: 2,
         borderColor: colors.border,
         padding: spacing.md,
-        borderRadius: radii.md
+        borderRadius: radii.md,
+        backgroundColor: colors.background
     },
     title: {
         ...typography.heading2

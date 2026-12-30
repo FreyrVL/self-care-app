@@ -94,7 +94,8 @@ const styles = StyleSheet.create({
         padding: spacing.sm,
         flexDirection: 'row',
         justifyContent: 'space-evenly',
-        borderRadius: radii.md
+        borderRadius: radii.md,
+        backgroundColor: colors.background
     },
     mood: {
         alignItems: "center",

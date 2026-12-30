@@ -4,11 +4,20 @@ import ScreenContainer from "@/components/layout/ScreenContainer";
 import ScreenHeader from "@/components/layout/ScreenHeader";
 import BackButton from "@/components/ui/BackButton";
 
-import DateTimePicker from "@react-native-community/datetimepicker";
+import DateTimePicker from "@expo/ui/community/datetime-picker";
 
 import { useEffect, useState } from "react";
-import { ActivityIndicator, Platform, Pressable, StyleSheet, Switch, Text, View } from "react-native";
+import {
+    ActivityIndicator,
+    Platform,
+    Pressable,
+    StyleSheet,
+    Text,
+    View
+} from "react-native";
 
+import BiometricSettings from "@/components/security/BiometricSettings";
+import CustomSwitch from "@/components/ui/CustomSwitch";
 import { useAuth } from "@/contexts/AuthContext";
 import { cancelDailyCheckinReminder, scheduleDailyCheckinReminder } from "@/services/notificationService";
 import { getPreferences, savePreferences, UserPreferences } from "@/services/preferencesService";
@@ -157,103 +166,194 @@ export default function SettingsScreen() {
     return (
         <ScreenContainer>
             <ScreenHeader title="Settings" variant="page" leftAction={<BackButton />} />
-            <Text style={styles.categoryTitle}>Daily check-in</Text>
-            {error && (
-                <Text style={styles.error}
-                    accessibilityRole="alert"
-                    accessibilityLiveRegion="polite">
-                    {error}
+
+            <View style={styles.section}>
+                <Text style={styles.categoryTitle}>Daily check-in</Text>
+                <Text style={styles.sectionDescription}>
+                    A gentle reminder to take a moment for yourself and check in.
                 </Text>
-            )}
 
-            {isLoading ? (
-                <ActivityIndicator size="large" color={colors.primary} />
-            ) : (
-                <View style={styles.container}>
-                    <View style={styles.settingContainer}>
-                        <Text style={styles.label}>Enable reminders for daily check-in</Text>
-                        <Switch
-                            accessibilityLabel="Toggle for daily check-in reminders"
-                            accessibilityHint="Turns daily check-in reminders on or off"
-                            disabled={isLoading || isSaving}
-                            value={preferences?.dailyReminderEnabled ?? false}
-                            onValueChange={handleReminderToggle}
-                        />
-                    </View>
+                {error && (
+                    <Text
+                        style={styles.error}
+                        accessibilityRole="alert"
+                        accessibilityLiveRegion="polite"
+                    >
+                        {error}
+                    </Text>
+                )}
 
-                    {preferences?.dailyReminderEnabled && (
-                        <View style={styles.settingContainer}>
-                            <Text style={styles.label}>Reminder time</Text>
-                            {Platform.OS === "web" ? (
-                                <input
-                                    type="time"
-                                    value={preferences.dailyReminderTime}
-                                    onChange={handleWebTimeChange}
-                                    disabled={isLoading || isSaving}
-                                />
-                            ) : (
-                                <>
-                                    <Pressable
-                                        style={styles.timeButton}
-                                        onPress={() => setShowTimePicker(true)}
-                                        disabled={isLoading || isSaving}
-                                        accessibilityRole="button"
-                                        accessibilityLabel={`Reminder time ${preferences.dailyReminderTime}. Tap to change.`}
-                                    >
-                                        <Text style={styles.timeButtonText}>{preferences.dailyReminderTime}</Text>
-                                    </Pressable>
-                                    {showTimePicker && (
-                                        <DateTimePicker
-                                            value={getPickerDate(preferences.dailyReminderTime)}
-                                            mode="time"
-                                            onValueChange={(event, selectedTime) => {
-                                                if (selectedTime) {
-                                                    handleTimeChange(selectedTime);
-                                                }
-                                            }}
-                                        />
-                                    )}
-                                </>
-                            )}
+                {isLoading ? (
+                    <ActivityIndicator size="large" color={colors.primary} />
+                ) : (
+                    <View style={styles.settingsCard}>
+                        <View style={styles.settingRow}>
+                            <View style={styles.settingTextContainer}>
+                                <Text style={styles.label}>
+                                    Daily check-in reminders
+                                </Text>
+                                <Text style={styles.description}>
+                                    Receive a notification to remind you to complete your daily check-in.
+                                </Text>
+                            </View>
+
+                            <CustomSwitch
+                                label="Daily check-in reminders"
+                                hint="Turns daily check-in reminders on or off"
+                                disabled={isLoading || isSaving || !preferences}
+                                value={preferences?.dailyReminderEnabled ?? false}
+                                onValueChange={handleReminderToggle}
+                            />
                         </View>
-                    )}
-                </View>
-            )}
+                        <BiometricSettings />
+
+
+                        {preferences?.dailyReminderEnabled && (
+                            <>
+                                <View style={styles.divider} />
+
+                                <View style={styles.timeRow}>
+                                    <View style={styles.timeTextContainer}>
+                                        <Text style={styles.label}>
+                                            Reminder time
+                                        </Text>
+                                        <Text style={styles.description}>
+                                            Choose when you&apos;d like to be reminded.
+                                        </Text>
+                                    </View>
+
+                                    {Platform.OS === "web" ? (
+                                        <input
+                                            type="time"
+                                            value={preferences.dailyReminderTime}
+                                            onChange={handleWebTimeChange}
+                                            disabled={isLoading || isSaving}
+                                        />
+                                    ) : (
+                                        <Pressable
+                                            style={styles.timeButton}
+                                            onPress={() => setShowTimePicker(true)}
+                                            disabled={isLoading || isSaving}
+                                            accessibilityRole="button"
+                                            accessibilityLabel={`Reminder time ${preferences.dailyReminderTime}. Tap to change.`}
+                                        >
+                                            <Text style={styles.timeButtonText}>
+                                                {preferences.dailyReminderTime}
+                                            </Text>
+                                        </Pressable>
+                                    )}
+                                </View>
+
+                                {showTimePicker && Platform.OS !== "web" && (
+                                    <DateTimePicker
+                                        value={getPickerDate(preferences.dailyReminderTime)}
+                                        mode="time"
+                                        is24Hour
+                                        onValueChange={(event, selectedTime) => {
+                                            setShowTimePicker(false);
+                                            handleTimeChange(selectedTime);
+                                        }}
+                                        onDismiss={() => setShowTimePicker(false)}
+                                    />
+                                )}
+                            </>
+                        )}
+
+                        {isSaving && (
+                            <View style={styles.savingIndicator}>
+                                <ActivityIndicator size="small" color={colors.primary} />
+                                <Text style={styles.savingText}>
+                                    Saving your preferences...
+                                </Text>
+                            </View>
+                        )}
+                    </View>
+                )}
+            </View>
         </ScreenContainer>
     );
 }
 
 const styles = StyleSheet.create({
-    label: {
-        ...typography.label,
-        color: colors.text
+    section: {
+        gap: spacing.sm
     },
     categoryTitle: {
         ...typography.heading2,
         color: colors.text
     },
-    container: {
-        flex: 1,
-        gap: spacing.sm
+    sectionDescription: {
+        ...typography.bodySmall,
+        color: colors.textSecondary,
+        marginBottom: spacing.sm
     },
-    settingContainer: {
-        maxWidth: "80%",
+    settingsCard: {
+        width: "100%",
+        backgroundColor: colors.backgroundAlt,
+        borderRadius: radii.lg,
+        padding: spacing.base,
+        gap: spacing.base,
+        borderWidth: 1,
+        borderColor: colors.border
+    },
+    settingRow: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: spacing.md
+    },
+    settingTextContainer: {
+        flex: 1,
+        gap: spacing.xs
+    },
+    label: {
+        ...typography.body,
+        color: colors.text,
+        fontWeight: "700"
+    },
+    description: {
+        ...typography.bodySmall,
+        color: colors.textSecondary
+    },
+    divider: {
+        height: 1,
+        backgroundColor: colors.border,
+        opacity: 0.6
+    },
+    timeRow: {
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between",
+        flexWrap: "wrap",
+        gap: spacing.md
+    },
+    timeTextContainer: {
+        flex: 1,
+        minWidth: 140,
         gap: spacing.xs
     },
     timeButton: {
-        alignSelf: "flex-start",
         borderWidth: 1,
         borderColor: colors.primary,
         borderRadius: radii.md,
-        backgroundColor: colors.backgroundAlt,
-        paddingHorizontal: spacing.md,
+        backgroundColor: colors.background,
+        paddingHorizontal: spacing.base,
         paddingVertical: spacing.sm,
-        minWidth: 100,
+        minWidth: 90,
         alignItems: "center"
     },
     timeButtonText: {
         ...typography.body,
-        color: colors.text
+        color: colors.text,
+        fontWeight: "700"
+    },
+    savingIndicator: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: spacing.sm
+    },
+    savingText: {
+        ...typography.bodySmall,
+        color: colors.textSecondary
     },
     error: {
         ...typography.bodySmall,
