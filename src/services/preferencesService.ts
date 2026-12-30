@@ -1,11 +1,9 @@
-import { useAuth } from "@/contexts/AuthContext";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const { session } = useAuth();
-const userId = session?.user.id;
-
 // Save preferences with userid attached in case a different person logs in
-const PREFERENCES_KEY = `user_preferences_${userId}`;
+function getPreferencesKey(userId: string) {
+    return `user_preferences_${userId}`;
+}
 
 export type UserPreferences = {
     dailyReminderEnabled: boolean;
@@ -20,9 +18,9 @@ export const defaultPreferences: UserPreferences = {
 };
 
 // Load preferences from local storage
-export async function getPreferences(): Promise<UserPreferences> {
+export async function getPreferences(userId: string): Promise<UserPreferences> {
     try {
-        const storedPreferences = await AsyncStorage.getItem(PREFERENCES_KEY);
+        const storedPreferences = await AsyncStorage.getItem(getPreferencesKey(userId));
 
         // Use defaults if user hasn't set any preferences yet
         if (storedPreferences === null) {
@@ -40,12 +38,12 @@ export async function getPreferences(): Promise<UserPreferences> {
 }
 
 // Save preferences to local storage
-export async function savePreferences(
+export async function savePreferences(userId: string,
     preferences: UserPreferences
 ): Promise<void> {
     try {
         await AsyncStorage.setItem(
-            PREFERENCES_KEY,
+            getPreferencesKey(userId),
             JSON.stringify(preferences)
         );
     } catch (error) {

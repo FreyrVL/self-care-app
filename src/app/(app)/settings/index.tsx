@@ -10,6 +10,7 @@ import { ActivityIndicator, Platform, StyleSheet, Switch, Text, View } from "rea
 
 import { useEffect, useState } from "react";
 
+import { useAuth } from "@/contexts/AuthContext";
 import { cancelDailyCheckinReminder, scheduleDailyCheckinReminder } from "@/services/notificationService";
 import { getPreferences, savePreferences, UserPreferences } from "@/services/preferencesService";
 import { colors, spacing, typography } from "@/theme";
@@ -20,13 +21,16 @@ export default function SettingsScreen() {
     const [isSaving, setIsSaving] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
     const [preferences, setPreferences] = useState<UserPreferences>();
+    const { session } = useAuth();
+    const userId = session?.user.id;
 
     // Load preferences when opening page
     useEffect(() => {
         async function loadSettings() {
             setIsLoading(true);
+            if (!userId) return;
             try {
-                const savedPreferences = await getPreferences();
+                const savedPreferences = await getPreferences(userId);
                 if (savedPreferences) {
                     setPreferences(savedPreferences);
                 }
@@ -46,6 +50,8 @@ export default function SettingsScreen() {
         setError(null);
         setIsSaving(true);
 
+        if (!userId) return;
+
         try {
             // If user turns on reminders: schedule a notification
             if (updatedPreferences.dailyReminderEnabled) {
@@ -64,7 +70,7 @@ export default function SettingsScreen() {
                 await cancelDailyCheckinReminder();
             }
 
-            await savePreferences(updatedPreferences);
+            await savePreferences(userId, updatedPreferences);
             setPreferences(updatedPreferences);
 
         } catch (error) {
