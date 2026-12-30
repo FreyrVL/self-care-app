@@ -56,9 +56,7 @@ export default function MoreMenu({ onDelete, screenCategory }: MoreMenuProps) {
                     accessibilityState={{ expanded: menuVisible }}>
                     <Ellipsis
                         size={20}
-                        color={colors.text}
-                        accessibilityRole="button"
-                        accessibilityLabel="Close menu" />
+                        color={colors.text} />
                 </Pressable>
             )}
 
