@@ -6,7 +6,7 @@ import BackButton from "@/components/ui/BackButton";
 
 export default function CycleScreen() {
     return (
-        <ScreenContainer>
+        <ScreenContainer hasTabBar>
             <ScreenHeader title="Cycle" variant="detail" leftAction={<BackButton />} />
         </ScreenContainer>
     );

@@ -9,7 +9,7 @@ import { StyleSheet, View } from "react-native";
 
 export default function TrackersScreen() {
     return (
-        <ScreenContainer>
+        <ScreenContainer hasTabBar>
             <ScreenHeader title="Trackers" variant="page" />
 
             <View style={styles.cardsContainer}>

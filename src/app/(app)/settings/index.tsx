@@ -26,9 +26,13 @@ export default function SettingsScreen() {
     // Load preferences when opening page
     useEffect(() => {
         async function loadSettings() {
-            setIsLoading(true);
-            if (!userId) return;
+            if (!userId) {
+                setIsLoading(false);
+                return;
+            }
+
             try {
+                setIsLoading(true);
                 const savedPreferences = await getPreferences(userId);
                 if (savedPreferences) {
                     setPreferences(savedPreferences);
@@ -43,7 +47,7 @@ export default function SettingsScreen() {
         }
 
         loadSettings();
-    }, []);
+    }, [userId]);
 
 
     async function updatePreferences(

@@ -66,7 +66,7 @@ export default function HomeScreen() {
 
     return (
         <>
-            <ScreenContainer>
+            <ScreenContainer hasTabBar>
                 <ScreenHeader title='Skjól' variant='home' rightAction={<HomeActions />} />
                 <Text style={styles.greeting}>
                     {greeting}

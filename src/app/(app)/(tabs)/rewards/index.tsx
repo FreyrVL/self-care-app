@@ -10,7 +10,7 @@ export default function RewardsScreen() {
     }
 
     return (
-        <ScreenContainer>
+        <ScreenContainer hasTabBar>
             <ScreenHeader title="Rewards" variant="page" rightAction={<AddButton onPress={handleAdd} />} />
         </ScreenContainer>
     );

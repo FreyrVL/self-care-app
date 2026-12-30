@@ -45,7 +45,7 @@ export default function CheckInHistory() {
     );
 
     return (
-        <ScreenContainer scrollable={false}>
+        <ScreenContainer scrollable={false} hasTabBar>
             <ScreenHeader title="Check-in history" variant="detail" leftAction={<BackButton />} />
 
             {error && (

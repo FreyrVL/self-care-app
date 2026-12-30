@@ -10,7 +10,7 @@ export default function MedicationScreen() {
         // placeholder event handler
     }
     return (
-        <ScreenContainer>
+        <ScreenContainer hasTabBar>
             <ScreenHeader title="Medication" variant="detail" leftAction={<BackButton />} rightAction={<AddButton onPress={handleAdd} />} />
         </ScreenContainer>
     );

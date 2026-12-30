@@ -84,7 +84,7 @@ export default function JournalEntryEdit() {
     }, [userId, id]);
 
     return (
-        <ScreenContainer>
+        <ScreenContainer hasTabBar>
             <View style={styles.screenContent}>
                 <ScreenHeader
                     title="Edit journal entry"

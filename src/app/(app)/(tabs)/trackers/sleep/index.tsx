@@ -10,7 +10,7 @@ export default function SleepScreen() {
         // placeholder event handler
     }
     return (
-        <ScreenContainer>
+        <ScreenContainer hasTabBar>
             <ScreenHeader title="Sleep" variant="detail" leftAction={<BackButton />} rightAction={<AddButton onPress={handleAdd} />} />
         </ScreenContainer>
     );

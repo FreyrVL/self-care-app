@@ -6,7 +6,7 @@ import BackButton from "@/components/ui/BackButton";
 
 export default function StatsScreen() {
     return (
-        <ScreenContainer>
+        <ScreenContainer hasTabBar>
             <ScreenHeader title="Stats" variant="detail" leftAction={<BackButton />} />
         </ScreenContainer>
     );

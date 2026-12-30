@@ -6,7 +6,7 @@ import BackButton from "@/components/ui/BackButton";
 
 export default function SleepLog() {
     return (
-        <ScreenContainer>
+        <ScreenContainer hasTabBar>
             <ScreenHeader title="Log sleep" variant="detail" leftAction={<BackButton />} />
         </ScreenContainer>
     );

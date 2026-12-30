@@ -6,7 +6,7 @@ import BackButton from "@/components/ui/BackButton";
 
 export default function MedicationSchedule() {
     return (
-        <ScreenContainer>
+        <ScreenContainer hasTabBar>
             <ScreenHeader title="Medication schedule" variant="detail" leftAction={<BackButton />} />
         </ScreenContainer>
     );

@@ -10,7 +10,7 @@ export default function SleepEntry() {
         // placeholder event handler
     }
     return (
-        <ScreenContainer>
+        <ScreenContainer hasTabBar>
             <ScreenHeader title="Sleep entry" variant="detail" leftAction={<BackButton />} rightAction={<MoreMenu onDelete={handleDelete} screenCategory="sleep entry" />} />
         </ScreenContainer>
     );

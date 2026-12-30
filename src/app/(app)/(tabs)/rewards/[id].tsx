@@ -10,7 +10,7 @@ export default function Reward() {
         // placeholder event handler
     }
     return (
-        <ScreenContainer>
+        <ScreenContainer hasTabBar>
             <ScreenHeader title="<reward name>" variant="page" leftAction={<BackButton />} rightAction={<MoreMenu onDelete={handleDelete} screenCategory="reward" />} />
         </ScreenContainer>
     );

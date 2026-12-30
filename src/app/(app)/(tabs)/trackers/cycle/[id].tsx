@@ -11,7 +11,7 @@ export default function CycleEntry() {
     }
 
     return (
-        <ScreenContainer>
+        <ScreenContainer hasTabBar>
             <ScreenHeader title="Cycle entry" variant="detail" leftAction={<BackButton />} rightAction={<MoreMenu screenCategory="cycle entry" onDelete={handleDelete} />} />
         </ScreenContainer>
     );

@@ -6,7 +6,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import '../../../../global.css';
 
-
 export default function TabsLayout() {
     const insets = useSafeAreaInsets();
     return (

@@ -58,7 +58,7 @@ export default function CheckInScreen() {
     }
 
     return (
-        <ScreenContainer>
+        <ScreenContainer hasTabBar>
             <ScreenHeader title="Check-in" variant="detail" leftAction={<BackButton />} />
             <Text style={styles.greeting}>Hey {username}, let&apos;s check-in for a moment</Text>
             <View style={styles.checkinForm}>

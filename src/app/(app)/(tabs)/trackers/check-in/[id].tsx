@@ -68,7 +68,7 @@ export default function CheckInEntry() {
     const timeString = entryCreatedAt?.toLocaleTimeString() ?? "";
 
     return (
-        <ScreenContainer>
+        <ScreenContainer hasTabBar>
             <ScreenHeader
                 title="Check-in entry"
                 variant="detail"

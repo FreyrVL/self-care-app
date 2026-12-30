@@ -10,7 +10,7 @@ export default function HydrationScreen() {
         // placeholder event handler
     }
     return (
-        <ScreenContainer>
+        <ScreenContainer hasTabBar>
             <ScreenHeader title="Hydration" variant="detail" leftAction={<BackButton />} rightAction={<AddButton onPress={handleAdd} />} />
         </ScreenContainer>
     );
