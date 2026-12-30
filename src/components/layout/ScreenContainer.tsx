@@ -1,4 +1,4 @@
-import { colors, spacing } from "@/theme";
+import { spacing } from "@/theme";
 import { ReactNode } from "react";
 import { ScrollView, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -32,7 +32,7 @@ export default function ScreenContainer({
     };
 
     return (
-        <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
+        <SafeAreaView style={{ flex: 1, backgroundColor: "transparent" }}>
             {
                 scrollable ? (
                     <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={contentStyle}>

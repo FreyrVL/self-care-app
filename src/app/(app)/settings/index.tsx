@@ -222,7 +222,7 @@ export default function SettingsScreen() {
                                             Reminder time
                                         </Text>
                                         <Text style={styles.description}>
-                                            Choose when you'd like to be reminded.
+                                            Choose when you&apos;d like to be reminded.
                                         </Text>
                                     </View>
 

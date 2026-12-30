@@ -6,9 +6,8 @@ import { useState } from "react";
 import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-type MoreMenuProps = {};
 
-export default function HamburgerMenu({ }: MoreMenuProps) {
+export default function HamburgerMenu({ }) {
     const [menuVisible, setMenuVisible] = useState(false);
     const { signOut } = useAuth();
     const insets = useSafeAreaInsets();

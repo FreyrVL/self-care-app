@@ -97,7 +97,7 @@ export default function BiometricGate({ preference, children, title }: Biometric
         return () => {
             isActive = false;
         };
-    }, [userId, preference]);
+    }, [userId, preference, authenticate]);
 
     if (isLoaded && (!isRequired || isUnlocked)) {
         return <>{children}</>;

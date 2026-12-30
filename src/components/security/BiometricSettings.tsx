@@ -86,7 +86,7 @@ export default function BiometricSettings() {
         <View style={styles.container}>
             <Text style={styles.heading}>Privacy & security</Text>
             <Text style={styles.description}>
-                Choose whether to protect the app or private sections with your device's biometric or screen-lock authentication. All locks are off by default.
+                Choose whether to protect the app or private sections with your device&apos;s biometric or screen-lock authentication. All locks are off by default.
             </Text>
 
             {isLoading ? (

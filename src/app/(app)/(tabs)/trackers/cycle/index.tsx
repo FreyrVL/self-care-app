@@ -67,11 +67,11 @@ export default function CycleScreen() {
                         <Text style={styles.body}>Most recent day marked as bleeding.</Text>
                     </>
                 ) : (
-                    <Text style={styles.body}>No period logs yet. When you're ready, you can add your first one.</Text>
+                    <Text style={styles.body}>No period logs yet. When you&apos;re ready, you can add your first one.</Text>
                 )}
             </View>
             <Text style={styles.note}>
-                Skjól records what you log. It doesn't predict ovulation, fertility or future periods.
+                Skjól records what you log. It doesn&apos;t predict ovulation, fertility or future periods.
             </Text>
         </ScreenContainer>
     );
