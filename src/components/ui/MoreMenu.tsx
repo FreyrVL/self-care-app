@@ -9,7 +9,13 @@ import DeleteConfirmation from "./DeleteConfirmation";
 type MoreMenuProps = {
     // Let the parent screen handle the deletion
     onDelete: () => void;
-    screenCategory: string
+    screenCategory:
+    | "journal entry"
+    | "check-in"
+    | "task"
+    | "reward"
+    | "cycle entry"
+    | "sleep entry";
 }
 
 export default function MoreMenu({ onDelete, screenCategory }: MoreMenuProps) {
@@ -84,7 +90,7 @@ export default function MoreMenu({ onDelete, screenCategory }: MoreMenuProps) {
             </Modal>
             {
                 deleteDialogVisible && (
-                    <DeleteConfirmation typeOfDeletion={"journal"}
+                    <DeleteConfirmation typeOfDeletion={screenCategory}
                         visible={true}
                         onCancel={cancelDelete}
                         onConfirm={confirmDelete} />

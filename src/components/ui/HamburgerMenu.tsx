@@ -1,5 +1,5 @@
 
-import { supabase } from "@/lib/supabase";
+import { useAuth } from "@/contexts/AuthContext";
 import { colors, radii, spacing, typography } from "@/theme";
 import { Link } from "expo-router";
 import { LogOut, Menu, SettingsIcon, X } from "lucide-react-native";
@@ -14,14 +14,20 @@ type MoreMenuProps = {
 export default function HamburgerMenu({ }: MoreMenuProps) {
     const [menuVisible, setMenuVisible] = useState(false);
     const [deleteDialogVisible, setDeleteDialogVisible] = useState(false);
+    const { signOut } = useAuth();
 
     function closeMenu() {
         // Close the more menu
         setMenuVisible(false);
     }
 
-    async function signOut() {
-        await supabase.auth.signOut();
+    async function handleSignOut() {
+        try {
+            await signOut();
+            closeMenu();
+        } catch (error) {
+            console.error("Could not sign out:", error);
+        }
     }
 
     return (
@@ -62,7 +68,7 @@ export default function HamburgerMenu({ }: MoreMenuProps) {
                             </Pressable>
                         </Link>
 
-                        <Pressable onPress={signOut} style={styles.menuOption}>
+                        <Pressable onPress={handleSignOut} style={styles.menuOption}>
                             <LogOut size={15} />
                             <Text style={styles.menuText}>Sign out</Text>
                         </Pressable>

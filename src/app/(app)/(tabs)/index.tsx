@@ -14,44 +14,54 @@ import { useCallback, useState } from "react";
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 export default function HomeScreen() {
-    const [checkedInToday, setCheckedInToday] = useState<boolean>(false);
-    const { signOut, session, userId } = useAuth();
-    const [error, setError] = useState<string>();
-    const [isLoading, setIsLoading] = useState<boolean>(false);
-    const [greeting, setGreeting] = useState<string>("");
+    const { session, userId } = useAuth();
     const userName = session?.user.user_metadata["display_name"];
-    const [menuIsVisible, setMenuIsVisible] = useState<boolean>(false);
+
+    const [checkedInToday, setCheckedInToday] = useState<boolean>(false);
+    const [greeting, setGreeting] = useState<string>("");
+
+    const [error, setError] = useState<string>();
+    const [isLoading, setIsLoading] = useState<boolean>(true);
 
     useFocusEffect(
         useCallback(() => {
+
             getGreeting();
-            (async () => {
+            async function fetchCheckinStatus() {
                 try {
+                    if (!userId) return;
+
                     setIsLoading(true);
-                    setCheckedInToday(await hasCheckedInToday(userId!));
+                    setError(undefined);
+
+                    setCheckedInToday(await hasCheckedInToday(userId));
                 } catch (error) {
                     setError("Problem getting check-in status for today");
                 } finally {
                     setIsLoading(false);
                 }
-            })();
+            }
+
+            fetchCheckinStatus();
         }, [userId])
     );
 
     // Calculates appropriate user greeting based on time of day
     function getGreeting() {
-        const today = new Date(Date.now());
-        const currentTimeInMinutes = today.getHours() * 60 + today.getMinutes();
-        const startOfMorning = 5 * 60 + 0;      // 5:00
-        const endOfMorning = 11 * 60 + 59;      // 11:59
-        const startOfAfternoon = 12 * 60 + 0;   // 12:00
-        const endOfAfternoon = 17 * 60 + 59;    // 17:59
-        const startOfEvening = 18 * 60 + 0;     // 18:00
-        const endOfEvening = 4 * 60 + 59;       // 4:59
+        const hour = new Date().getHours();
 
-        if (currentTimeInMinutes >= startOfMorning && currentTimeInMinutes <= endOfMorning) setGreeting("Good morning, " + userName);
-        if (currentTimeInMinutes >= startOfAfternoon && currentTimeInMinutes <= endOfAfternoon) setGreeting("Good afternoon, " + userName);
-        if (currentTimeInMinutes >= startOfEvening || currentTimeInMinutes <= endOfEvening) setGreeting("Good evening, " + userName);
+        let greeting = "Good evening";
+
+        if (hour >= 5 && hour < 12) {
+            greeting = "Good morning";
+        } else if (hour >= 12 && hour < 18) {
+            greeting = "Good afternoon";
+        }
+
+        // Add "there" as a fallback in case username can't be loaded
+        setGreeting(
+            `${greeting}, ${userName || "there"}`
+        );
     }
 
     return (
@@ -66,6 +76,11 @@ export default function HomeScreen() {
                         style={styles.logo}
                         source={logo}
                     />
+                    {error && (
+                        <Text style={{ color: colors.error }}>
+                            {error}
+                        </Text>
+                    )}
                     {
                         !checkedInToday && !isLoading ?
                             <View style={styles.checkinContainer}>

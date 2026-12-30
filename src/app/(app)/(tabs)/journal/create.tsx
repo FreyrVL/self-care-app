@@ -11,7 +11,7 @@ import { colors, radii, spacing, typography } from "@/theme";
 import { CreateJournalEntry } from "@/types/journal";
 import { router } from "expo-router";
 import { useState } from "react";
-import { StyleSheet, TextInput, View } from "react-native";
+import { StyleSheet, Text, TextInput, View } from "react-native";
 
 export default function JournalEntryCreate() {
     const { userId } = useAuth();
@@ -54,7 +54,7 @@ export default function JournalEntryCreate() {
     }
 
     return (
-        <ScreenContainer>
+        <ScreenContainer hasTabBar>
             <View style={styles.screenContent}>
                 <ScreenHeader
                     title="New journal entry"
@@ -62,6 +62,11 @@ export default function JournalEntryCreate() {
                     leftAction={<BackButton fallBackRoute={"/(app)/(tabs)/journal"} />}
                     rightAction={<SaveButton onPress={handleSave} isSubmitting={isSubmitting} disabled={saveDisabled} />}
                 />
+                {error && (
+                    <Text style={styles.error}>
+                        {error}
+                    </Text>
+                )}
 
                 <View style={styles.inputGroup}>
                     <View style={[
@@ -138,4 +143,8 @@ const styles = StyleSheet.create({
     contentInput: {
         textAlignVertical: 'top',
     },
+    error: {
+        ...typography.bodySmall,
+        color: colors.error
+    }
 });

@@ -21,6 +21,7 @@ export default function JournalEntryDetails() {
     const { id } = useLocalSearchParams<{ id: string }>();
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+    const [isDeleting, setIsDeleting] = useState<boolean>(false);
 
     useEffect(() => {
         if (!userId) return;
@@ -29,7 +30,9 @@ export default function JournalEntryDetails() {
             try {
                 setError(null);
                 setIsLoading(true);
+
                 const data = await getJournalEntry(userId!, id);
+
                 setJournalEntry(data);
             } catch (error) {
                 setError("Failed to fetch journal entry");
@@ -52,28 +55,34 @@ export default function JournalEntryDetails() {
     }
 
     function handleEdit() {
+        if (!journalEntry) return;
         router.push({
             pathname: "/(app)/(tabs)/journal/[id]/edit",
-            params: { id: journalEntry!.id },
+            params: { id: journalEntry.id },
         });
     }
 
     async function handleDelete() {
-        if (!userId || !journalEntry) return
+        if (!userId || !journalEntry) return;
+        if (isDeleting) return;
 
         try {
-            await deleteJournalEntry(userId!, journalEntry!.id);
+            setIsDeleting(true);
+            await deleteJournalEntry(userId, journalEntry.id);
             router.dismissTo("/(app)/(tabs)/journal");
         }
         catch (error) {
             setError("Failed to delete the journal entry");
             console.error("Failed to delete the journal entry: ", error);
         }
+        finally {
+            setIsDeleting(false);
+        }
     }
 
     return (
-        <ScreenContainer>
-            <ScreenHeader title="Journal entry" variant="page" leftAction={<BackButton fallBackRoute={"/(app)/(tabs)/journal"} />} rightAction={<MoreMenu onDelete={handleDelete} screenCategory="journal" />} />
+        <ScreenContainer hasTabBar>
+            <ScreenHeader title="Journal entry" variant="page" leftAction={<BackButton fallBackRoute={"/(app)/(tabs)/journal"} />} rightAction={<MoreMenu onDelete={handleDelete} screenCategory="journal entry" />} />
             {error && (
                 <View style={globalStyles.errorContainer}>
                     <Text style={globalStyles.errorText}>{error}</Text>

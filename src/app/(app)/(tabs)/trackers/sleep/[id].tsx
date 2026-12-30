@@ -11,7 +11,7 @@ export default function SleepEntry() {
     }
     return (
         <ScreenContainer>
-            <ScreenHeader title="Sleep entry" variant="detail" leftAction={<BackButton />} rightAction={<MoreMenu onDelete={handleDelete} screenCategory="slee" />} />
+            <ScreenHeader title="Sleep entry" variant="detail" leftAction={<BackButton />} rightAction={<MoreMenu onDelete={handleDelete} screenCategory="sleep entry" />} />
         </ScreenContainer>
     );
 }

@@ -9,7 +9,11 @@ type DeleteButtonProps = {
 
 export default function DeleteButton({ onPress, text }: DeleteButtonProps) {
     return (
-        <Pressable onPress={onPress} style={styles.optionContainer}>
+        <Pressable
+            hitSlop={10}
+            accessibilityRole="button"
+            accessibilityLabel="Delete item"
+            onPress={onPress} style={styles.optionContainer}>
             <Trash color={colors.text} size={18} />
             {text && <Text style={styles.optionText}>Delete {text}</Text>}
         </Pressable>

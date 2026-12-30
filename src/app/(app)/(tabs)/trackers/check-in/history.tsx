@@ -45,7 +45,7 @@ export default function CheckInHistory() {
     );
 
     return (
-        <ScreenContainer>
+        <ScreenContainer scrollable={false}>
             <ScreenHeader title="Check-in history" variant="detail" leftAction={<BackButton />} />
 
             {error && (
@@ -84,7 +84,7 @@ export default function CheckInHistory() {
                         }}>
                             <Pressable style={[globalStyles.button, globalStyles.buttonPrimary]}>
                                 <Text>
-                                    New journal entry
+                                    New check-in
                                 </Text>
                             </Pressable>
                         </Link>

@@ -7,6 +7,7 @@ type ScreenContainerProps = {
     children: ReactNode;
     scrollable?: boolean;
     padding?: boolean;
+    hasTabBar?: boolean;
 }
 
 
@@ -15,6 +16,7 @@ export default function ScreenContainer({
     children,
     scrollable = true,
     padding = true,
+    hasTabBar = false
 }: ScreenContainerProps) {
 
     const insets = useSafeAreaInsets();
@@ -24,7 +26,9 @@ export default function ScreenContainer({
         flexGrow: 1,                                    // Content will fill up all available space if shorter than screen length, but scrolls if longer
         paddingHorizontal: padding ? spacing.lg : 0,    // Large horizontal padding
         paddingVertical: spacing.lg,                    // Large vertical padding
-        paddingBottom: 72 + insets.bottom + 16          // Add padding to bottom now that tab bar is positioned absolute so content isn't hidden
+        paddingBottom: hasTabBar                        // Add padding to bottom now that tab bar is positioned absolute so content isn't hidden
+            ? 72 + insets.bottom + 16                   // (only on screens with a tab bar, not on settings for ex.)
+            : spacing.lg,
     };
 
     return (

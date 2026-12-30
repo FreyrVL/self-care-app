@@ -50,7 +50,7 @@ export default function JournalScreen() {
     }
 
     return (
-        <ScreenContainer>
+        <ScreenContainer scrollable={false} hasTabBar>
             <ScreenHeader title="Journal" variant="page" rightAction={<AddButton onPress={redirectCreate} />} />
             {error && (
                 <View style={globalStyles.errorContainer}>
@@ -83,7 +83,7 @@ export default function JournalScreen() {
                         <Text style={styles.infoText}>You have no journal entries yet!<br />
                             Create your first one using the button below and it will show up here.
                         </Text>
-                        <Link href={{
+                        <Link asChild={true} href={{
                             pathname: "/(app)/(tabs)/journal/create",
                         }}>
                             <Pressable style={[globalStyles.button, globalStyles.buttonPrimary]}>

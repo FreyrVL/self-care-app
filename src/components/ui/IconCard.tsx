@@ -11,7 +11,10 @@ type IconCardProps = {
 }
 export default function IconCard({ title, icon, link, columns }: IconCardProps) {
     return (
-        <Pressable style={[styles.card, columns === 2 && styles.twoColsCard, columns === 3 && styles.threeColsCard]}
+        <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={title}
+            style={[styles.card, columns === 2 && styles.twoColsCard, columns === 3 && styles.threeColsCard]}
             onPress={() => {
                 router.navigate(link)
             }}>

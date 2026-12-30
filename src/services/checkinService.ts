@@ -1,6 +1,12 @@
 import { supabase } from "@/lib/supabase";
 import { CheckIn, CreateCheckIn, EditCheckIn } from "@/types/check-in";
 
+function validateRating(value: number, field: string) {
+    if (!Number.isInteger(value) || value < 1 || value > 5) {
+        throw new Error(`${field} must be between 1 and 5`);
+    }
+}
+
 export async function getCheckins(userId: string): Promise<CheckIn[]> {
     const { data, error } = await supabase
         .from("checkins")
@@ -37,7 +43,7 @@ export async function createCheckin(userId: string, checkin: CreateCheckIn): Pro
     const stress = checkin.stress;
     const wellbeing = checkin.physical_wellbeing;
 
-    if (emotions === undefined) {
+    if (!emotions || emotions.length === 0) {
         throw new Error("Please enter at least one emotion");
     }
     if (stress === undefined) {
@@ -52,6 +58,10 @@ export async function createCheckin(userId: string, checkin: CreateCheckIn): Pro
     if (wellbeing === undefined) {
         throw new Error("Please pick today's level of wellbeing");
     }
+
+    validateRating(energy, "Energy");
+    validateRating(stress, "Stress");
+    validateRating(wellbeing, "Physical wellbeing");
 
     const { data, error } = await supabase
         .from("checkins")
@@ -97,6 +107,8 @@ export async function editCheckin(userId: string, checkinId: string, checkinEdit
         editData.physical_wellbeing =
             checkinEdits.physical_wellbeing;
     }
+
+
     const { data, error } = await supabase
         .from("checkins")
         .update(editData)

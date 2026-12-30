@@ -12,7 +12,7 @@ export default function CycleEntry() {
 
     return (
         <ScreenContainer>
-            <ScreenHeader title="Cycle entry" variant="detail" leftAction={<BackButton />} rightAction={<MoreMenu screenCategory="cyle" onDelete={handleDelete} />} />
+            <ScreenHeader title="Cycle entry" variant="detail" leftAction={<BackButton />} rightAction={<MoreMenu screenCategory="cycle entry" onDelete={handleDelete} />} />
         </ScreenContainer>
     );
 }

@@ -11,7 +11,7 @@ import { colors, radii, spacing, typography } from "@/theme";
 import { EditJournalEntry, JournalEntry } from "@/types/journal";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { StyleSheet, TextInput, View } from "react-native";
+import { ActivityIndicator, StyleSheet, TextInput, View } from "react-native";
 
 export default function JournalEntryEdit() {
     const { id } = useLocalSearchParams<{ id: string }>();
@@ -93,38 +93,46 @@ export default function JournalEntryEdit() {
                     rightAction={<SaveButton onPress={handleSave} isSubmitting={isSubmitting} disabled={saveDisabled} />}
                 />
 
-                <View style={styles.inputGroup}>
-                    <View style={[
-                        styles.inputContainer,
-                        titleIsFocused && styles.inputFocused
-                    ]}>
-                        <TextInput
-                            style={styles.input}
-                            placeholder="Title (optional)"
-                            value={title}
-                            onFocus={() => setTitleIsFocused(true)}
-                            onBlur={() => setTitleIsFocused(false)}
-                            onChangeText={setTitle}
-                        />
-                    </View>
+                {isLoading ? (
+                    <ActivityIndicator
+                        size="large"
+                        color={colors.primary}
+                    />
+                ) : (
+                    <View style={styles.inputGroup}>
+                        <View style={[
+                            styles.inputContainer,
+                            titleIsFocused && styles.inputFocused
+                        ]}>
+                            <TextInput
+                                style={styles.input}
+                                placeholder="Title (optional)"
+                                value={title}
+                                onFocus={() => setTitleIsFocused(true)}
+                                onBlur={() => setTitleIsFocused(false)}
+                                onChangeText={setTitle}
+                            />
+                        </View>
 
-                    <View style={[
-                        styles.inputContainer,
-                        styles.contentContainer,
-                        contentIsFocused && styles.inputFocused
-                    ]}>
-                        <TextInput
-                            multiline
-                            style={[styles.input, styles.contentInput]}
-                            placeholder="A space for all your thoughts"
-                            value={content}
-                            onFocus={() => setContentIsFocused(true)}
-                            onBlur={() => setContentIsFocused(false)}
-                            onChangeText={setContent}
-                        />
+                        <View style={[
+                            styles.inputContainer,
+                            styles.contentContainer,
+                            contentIsFocused && styles.inputFocused
+                        ]}>
+                            <TextInput
+                                multiline
+                                style={[styles.input, styles.contentInput]}
+                                placeholder="A space for all your thoughts"
+                                value={content}
+                                onFocus={() => setContentIsFocused(true)}
+                                onBlur={() => setContentIsFocused(false)}
+                                onChangeText={setContent}
+                            />
+                        </View>
                     </View>
-                </View>
+                )};
             </View>
+
         </ScreenContainer>
     );
 }

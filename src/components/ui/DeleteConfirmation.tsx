@@ -34,11 +34,11 @@ export default function DeleteConfirmation({ typeOfDeletion, visible, onCancel, 
                         </View>
 
                         <View style={styles.buttonGroup}>
-                            <Pressable style={[styles.cancelDelete, styles.button]}
+                            <Pressable accessibilityLabel="cancel" style={[styles.cancelDelete, styles.button]}
                                 onPress={onCancel}>
                                 <Text style={styles.cancelText}>No, cancel</Text>
                             </Pressable>
-                            <Pressable style={[styles.confirmDelete, styles.button]}
+                            <Pressable accessibilityLabel="delete" style={[styles.confirmDelete, styles.button]}
                                 onPress={onConfirm}>
                                 <Text style={styles.confirmText}>Yes, delete</Text>
                             </Pressable>
