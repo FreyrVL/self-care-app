@@ -70,15 +70,33 @@ export async function createCheckin(userId: string, checkin: CreateCheckIn): Pro
 export async function editCheckin(userId: string, checkinId: string, checkinEdits: EditCheckIn): Promise<CheckIn> {
     const editData: EditCheckIn = {};
 
-    if (checkinEdits.mood !== undefined && checkinEdits.emotions && checkinEdits.emotions !== null !== undefined && checkinEdits.energy !== undefined && checkinEdits.physical_wellbeing !== undefined && checkinEdits.stress !== undefined) {
-        if (checkinEdits.emotions.length === 0) {
-            throw new Error("Please enter at least one emotion");
-        };
-    }
-    else {
-        throw new Error("Please fill in all fields")
+    if (checkinEdits.mood !== undefined) {
+        editData.mood = checkinEdits.mood;
     }
 
+    if (checkinEdits.emotions !== undefined) {
+        if (
+            checkinEdits.emotions === null ||
+            checkinEdits.emotions.length === 0
+        ) {
+            throw new Error("Please enter at least one emotion");
+        }
+
+        editData.emotions = checkinEdits.emotions;
+    }
+
+    if (checkinEdits.energy !== undefined) {
+        editData.energy = checkinEdits.energy;
+    }
+
+    if (checkinEdits.stress !== undefined) {
+        editData.stress = checkinEdits.stress;
+    }
+
+    if (checkinEdits.physical_wellbeing !== undefined) {
+        editData.physical_wellbeing =
+            checkinEdits.physical_wellbeing;
+    }
     const { data, error } = await supabase
         .from("checkins")
         .update(editData)
