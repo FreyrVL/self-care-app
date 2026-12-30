@@ -12,7 +12,7 @@ export default function AppLayout() {
           resizeMode="cover"
           accessible={false}
         />
-        <Stack screenOptions={{ headerShown: false }}>
+        <Stack screenOptions={{ headerShown: false, contentStyle: styles.screen }}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="tasks" />
           <Stack.Screen name="companion" />
