@@ -4,6 +4,7 @@ import ScreenContainer from "@/components/layout/ScreenContainer";
 import ScreenHeader from "@/components/layout/ScreenHeader";
 import BackButton from "@/components/ui/BackButton";
 import SaveButton from "@/components/ui/SaveButton";
+
 import { useAuth } from "@/contexts/AuthContext";
 import { createJournalEntry } from "@/services/journalService";
 import { colors, radii, spacing, typography } from "@/theme";
@@ -23,7 +24,6 @@ export default function JournalEntryCreate() {
     const [content, setContent] = useState('');
 
     const [isSubmitting, setIsSubmitting] = useState(false);
-    //const [saveDisabled, setSaveDisabled] = useState(false);
     const saveDisabled = content.trim().length === 0;
     const [error, setError] = useState<string | null>(null);
 

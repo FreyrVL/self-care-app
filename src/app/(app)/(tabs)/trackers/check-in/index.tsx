@@ -6,6 +6,7 @@ import BackButton from "@/components/ui/BackButton";
 import MoodPicker from "@/components/ui/MoodPicker";
 import NumberPicker from "@/components/ui/NumberPicker";
 import TagInput from "@/components/ui/TagInput";
+
 import { useAuth } from "@/contexts/AuthContext";
 import { createCheckin } from "@/services/checkinService";
 import { colors, radii, spacing, typography } from "@/theme";

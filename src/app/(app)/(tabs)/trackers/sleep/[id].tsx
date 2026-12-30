@@ -6,9 +6,12 @@ import BackButton from "@/components/ui/BackButton";
 import MoreMenu from "@/components/ui/MoreMenu";
 
 export default function SleepEntry() {
+    function handleDelete() {
+        // placeholder event handler
+    }
     return (
         <ScreenContainer>
-            <ScreenHeader title="Sleep entry" variant="detail" leftAction={<BackButton />} rightAction={<MoreMenu />} />
+            <ScreenHeader title="Sleep entry" variant="detail" leftAction={<BackButton />} rightAction={<MoreMenu onDelete={handleDelete} screenCategory="slee" />} />
         </ScreenContainer>
     );
 }

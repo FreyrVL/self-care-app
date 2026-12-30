@@ -4,6 +4,7 @@ import ScreenContainer from "@/components/layout/ScreenContainer";
 import ScreenHeader from "@/components/layout/ScreenHeader";
 import BackButton from "@/components/ui/BackButton";
 import CheckinEntryCard from "@/components/ui/CheckinEntryCard";
+
 import { useAuth } from "@/contexts/AuthContext";
 import { getCheckins } from "@/services/checkinService";
 import { globalStyles } from "@/styles/globalStyles";

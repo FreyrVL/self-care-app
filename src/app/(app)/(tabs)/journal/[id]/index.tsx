@@ -5,6 +5,7 @@ import ScreenHeader from "@/components/layout/ScreenHeader";
 import BackButton from "@/components/ui/BackButton";
 import EditButton from "@/components/ui/EditButton";
 import MoreMenu from "@/components/ui/MoreMenu";
+
 import { useAuth } from "@/contexts/AuthContext";
 import { deleteJournalEntry, getJournalEntry } from "@/services/journalService";
 import { globalStyles } from "@/styles/globalStyles";

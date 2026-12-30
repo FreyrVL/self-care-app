@@ -4,6 +4,7 @@ import ScreenContainer from "@/components/layout/ScreenContainer";
 import ScreenHeader from "@/components/layout/ScreenHeader";
 import AddButton from "@/components/ui/AddButton";
 import JournalEntryCard from "@/components/ui/JournalEntryCard";
+
 import { useAuth } from "@/contexts/AuthContext";
 import { getJournalEntries } from "@/services/journalService";
 import { globalStyles } from "@/styles/globalStyles";
@@ -16,6 +17,7 @@ import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from "
 export default function JournalScreen() {
     const { session } = useAuth();
     const userId = session?.user.id;
+
     const [journalEntries, setJournalEntries] = useState<JournalEntry[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);

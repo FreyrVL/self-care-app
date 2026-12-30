@@ -4,6 +4,7 @@ import ScreenContainer from "@/components/layout/ScreenContainer";
 import ScreenHeader from "@/components/layout/ScreenHeader";
 import BackButton from "@/components/ui/BackButton";
 import SaveButton from "@/components/ui/SaveButton";
+
 import { useAuth } from "@/contexts/AuthContext";
 import { editJournalEntry, getJournalEntry } from "@/services/journalService";
 import { colors, radii, spacing, typography } from "@/theme";
