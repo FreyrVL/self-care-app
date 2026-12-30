@@ -79,6 +79,7 @@ export default function JournalEntryCreate() {
                             style={styles.input}
                             placeholder="Title (optional)"
                             value={title}
+                            placeholderTextColor={colors.text}
                             onFocus={() => setTitleIsFocused(true)}
                             onBlur={() => setTitleIsFocused(false)}
                             onChangeText={setTitle}
@@ -96,6 +97,7 @@ export default function JournalEntryCreate() {
                             multiline
                             style={[styles.input, styles.contentInput]}
                             placeholder="A space for all your thoughts"
+                            placeholderTextColor={colors.text}
                             value={content}
                             onFocus={() => setContentIsFocused(true)}
                             onBlur={() => setContentIsFocused(false)}
@@ -119,8 +121,9 @@ const styles = StyleSheet.create({
     inputContainer: {
         flexDirection: 'row',
         alignItems: 'center',
-        borderWidth: 1,
-        borderColor: colors.primary,
+        borderWidth: 2,
+        borderColor: colors.border,
+        backgroundColor: colors.background,
         borderRadius: radii.md,
         paddingVertical: spacing.xs,
         paddingHorizontal: spacing.md,

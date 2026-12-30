@@ -107,6 +107,7 @@ export default function JournalEntryEdit() {
                             <TextInput
                                 style={styles.input}
                                 placeholder="Title (optional)"
+                                placeholderTextColor={colors.text}
                                 value={title}
                                 onFocus={() => setTitleIsFocused(true)}
                                 onBlur={() => setTitleIsFocused(false)}
@@ -125,6 +126,7 @@ export default function JournalEntryEdit() {
                                 multiline
                                 style={[styles.input, styles.contentInput]}
                                 placeholder="A space for all your thoughts"
+                                placeholderTextColor={colors.text}
                                 value={content}
                                 onFocus={() => setContentIsFocused(true)}
                                 onBlur={() => setContentIsFocused(false)}

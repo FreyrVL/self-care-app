@@ -164,7 +164,7 @@ export default function CycleLogScreen() {
                 <Text style={styles.sectionTitle}>Notes (optional)</Text>
                 <TextInput accessibilityLabel="Notes, optional" accessibilityHint="Add any additional details about this day." value={notes} onChangeText={setNotes} multiline
                     placeholder="Anything else you'd like to note..."
-                    placeholderTextColor={colors.textSecondary}
+                    placeholderTextColor={colors.text}
                     style={styles.notes} textAlignVertical="top" />
             </View>
 
