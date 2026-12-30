@@ -23,6 +23,24 @@ export default function HomeScreen() {
     const [error, setError] = useState<string>();
     const [isLoading, setIsLoading] = useState<boolean>(true);
 
+    // Calculates appropriate user greeting based on time of day
+    function getGreeting() {
+        const hour = new Date().getHours();
+
+        let greeting = "Good evening";
+
+        if (hour >= 5 && hour < 12) {
+            greeting = "Good morning";
+        } else if (hour >= 12 && hour < 18) {
+            greeting = "Good afternoon";
+        }
+
+        // Add "there" as a fallback in case username can't be loaded
+        setGreeting(
+            `${greeting}, ${userName || "there"}`
+        );
+    }
+
     useFocusEffect(
         useCallback(() => {
 
@@ -45,24 +63,6 @@ export default function HomeScreen() {
             fetchCheckinStatus();
         }, [userId])
     );
-
-    // Calculates appropriate user greeting based on time of day
-    function getGreeting() {
-        const hour = new Date().getHours();
-
-        let greeting = "Good evening";
-
-        if (hour >= 5 && hour < 12) {
-            greeting = "Good morning";
-        } else if (hour >= 12 && hour < 18) {
-            greeting = "Good afternoon";
-        }
-
-        // Add "there" as a fallback in case username can't be loaded
-        setGreeting(
-            `${greeting}, ${userName || "there"}`
-        );
-    }
 
     return (
         <>
@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
         flex: 1,
     },
     logo: {
-        aspectRatio: '1',
+        aspectRatio: 1,
         width: 120,
         height: 120,
         alignSelf: 'center'

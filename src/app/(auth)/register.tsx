@@ -162,13 +162,13 @@ export default function RegisterScreen() {
         </Text>
 
         <Text style={globalStyles.authSubtitle}>
-          Let's make a little space for you.
+          Let&apos;s make a little space for you.
         </Text>
 
         {authMessage ? (
           <View style={globalStyles.successMessage}>
             <Text style={globalStyles.successMessageTitle}>
-              You're all set
+              You&apos;re all set
             </Text>
 
             <Text style={globalStyles.successMessageText}>

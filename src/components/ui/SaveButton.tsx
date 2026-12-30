@@ -1,6 +1,6 @@
 import { colors } from "@/theme";
 import { Save } from "lucide-react-native";
-import { ActivityIndicator, Pressable, StyleSheet } from "react-native";
+import { ActivityIndicator, Pressable } from "react-native";
 
 type SaveButtonProps = {
     isSubmitting: boolean,
@@ -36,7 +36,3 @@ export default function SaveButton({
         </Pressable>
     );
 }
-
-const styles = StyleSheet.create({
-
-});

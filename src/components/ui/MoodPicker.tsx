@@ -104,7 +104,6 @@ const styles = StyleSheet.create({
         ...typography.label,
         fontSize: 10,
         color: colors.text,
-        wordWrap: 'wrap',
         textAlign: 'center'
     },
     moodIcon: {

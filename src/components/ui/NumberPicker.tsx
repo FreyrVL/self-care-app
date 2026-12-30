@@ -48,11 +48,10 @@ const styles = StyleSheet.create({
     numberText: {
         ...typography.label,
         color: colors.text,
-        wordWrap: 'wrap',
         textAlign: 'center',
         padding: spacing.sm,
         borderRadius: radii.full,
-        aspectRatio: '1'
+        aspectRatio: 1
     },
     selectedNumber: {
         backgroundColor: colors.primary,
