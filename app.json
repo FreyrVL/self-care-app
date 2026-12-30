@@ -4,16 +4,16 @@
     "slug": "skjol",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/images/skjol_logo_placeholder.png",
+    "icon": "./assets/images/skjol_logo_placeholder.png",
     "scheme": "selfcareapp",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/images/images/skjol_logo_placeholder.png",
+      "icon": "./assets/images/skjol_logo_placeholder.png",
       "bundleIdentifier": "com.anonymous.skjol"
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#F9E5DC",
         "foregroundImage": "./assets/images/skjol_logo_placeholder.png",
         "backgroundImage": "./assets/images/skjol_logo_placeholder.png",
         "monochromeImage": "./assets/images/skjol_logo_placeholder.png"

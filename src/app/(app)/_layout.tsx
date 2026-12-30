@@ -11,6 +11,7 @@ export default function AppLayout() {
           style={styles.background}
           resizeMode="cover"
           accessible={false}
+          pointerEvents="none"
         />
         <Stack screenOptions={{ headerShown: false, contentStyle: styles.screen }}>
           <Stack.Screen name="(tabs)" />
@@ -26,11 +27,13 @@ export default function AppLayout() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: "transparent"
   },
   background: {
     ...StyleSheet.absoluteFill,
-    width: undefined,
-    height: undefined,
+
+    width: '100%',
+    height: '100%',
   },
   screen: {
     backgroundColor: "transparent",
